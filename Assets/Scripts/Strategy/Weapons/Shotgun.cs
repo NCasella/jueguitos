@@ -10,9 +10,11 @@ public class Shotgun : Gun
         {
             for (int i = 0; i < BulletsPerFire; i++)
             {
-                GameObject bullet = Instanciate(Bullet, transform.position + Random.insideUnitSphere * _bulletsPerRadius, transform.rotation, Parent);
-                _bulletCount--;
+                GameObject bullet = Instantiate(Bullet, transform.position + Random.insideUnitSphere * _bulletsPerRadius, transform.rotation, Parent);
+                
             }
+            _bulletCount--;
+            base.Attack();
         }
     }
 }

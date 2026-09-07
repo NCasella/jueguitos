@@ -31,6 +31,9 @@ public class PlayerInputManager : MonoBehaviour
         _run=GetComponent<Run>();
         _turn=GetComponent<Turn>();
         _walkAndRun=_walk;
+
+        _gunIndex = 0;
+        _gun = _guns[_gunIndex];
     }
     // Update is called once per frame
     void Update()
@@ -44,7 +47,7 @@ public class PlayerInputManager : MonoBehaviour
         if(Input.GetKeyUp(_shiftRun)) _walkAndRun=_walk;
 
 
-        if (Input.GetMouseDown(0)) _gun.Attack();
+        if (Input.GetMouseButtonDown(0)) _gun.Attack();
         if(Input.GetKeyDown(_reload)) _gun.Reload();
     }
 }

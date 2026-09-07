@@ -27,18 +27,15 @@ public class Gun : MonoBehaviour, IGun
     [SerializeField] protected int _bulletsPerFire;
 
     [SerializeField] protected int _bulletCount;
-    public void Attack()
-    {
-        
-    }
+    public virtual void Attack(){}
     public void Reload()
     {
         _bulletCount=Capacity;
     }
-    public void Unequip();
-    public void Pickup();
-    public void Drop();
-    public void Sell();    
+    public void Unequip(){}
+    public void Pickup(){}
+    public void Drop(){}
+    public void Sell(){} 
     void Start()
     {
         

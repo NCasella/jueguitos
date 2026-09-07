@@ -11,10 +11,9 @@ public interface IGun
     int BulletsPerFire{get;}
 
     void Attack();
-
-   void Reload();
-    void Unequip();
-    void Pickup();
-    void Drop();
-    void Sell();
+    void Reload();
+   void Unequip();
+   // void Pickup();
+   // void Drop();
+   //void Sell();
 }

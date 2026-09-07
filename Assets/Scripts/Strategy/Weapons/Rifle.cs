@@ -3,6 +3,7 @@ using UnityEngine;
 
 
 public class Rifle: Gun{
+    [SerializeField] private float _bulletsDistance = .5f;
     public override void Attack()
     {
         
@@ -10,7 +11,7 @@ public class Rifle: Gun{
         {
             for(int i=0; i< BulletsPerFire; i++)
             {
-            GameObject bullet=Instanciate(Bullet,transform.position+transform.forward*i*0.5f*_bulletDistance ,transform.rotation, Parent);
+            GameObject bullet=Instantiate(Bullet,transform.position+transform.forward*i*0.5f*_bulletsDistance ,transform.rotation, Parent);
             _bulletCount--;
             }
         }

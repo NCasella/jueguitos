@@ -1,13 +1,14 @@
 using UnityEngine;
 
-public class Pistol:Gun{
+public class Pistol : Gun
+{
     public override void Attack()
     {
         if (_bulletCount > 0)
         {
-            GameObject bullet=Instanciate(Bullet,transform.position,transform.rotation, Parent);
+            GameObject bullet=Instantiate(Bullet,transform.position,transform.rotation, Parent);
             _bulletCount--;
-            bullet.GetComponent<IBullet>().setGunOwner(this);
+            bullet.GetComponent<IBullet>().SetGunOwner(this);
         }
     }
 
