@@ -14,6 +14,7 @@ public class Rifle: Gun{
             GameObject bullet=Instantiate(Bullet,transform.position+transform.forward*i*0.5f*_bulletsDistance ,transform.rotation, Parent);
             _bulletCount--;
             }
+            base.Attack();
         }
     }
 }

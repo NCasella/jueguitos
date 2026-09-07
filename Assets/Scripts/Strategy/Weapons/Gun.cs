@@ -27,18 +27,23 @@ public class Gun : MonoBehaviour, IGun
     [SerializeField] protected int _bulletsPerFire;
 
     [SerializeField] protected int _bulletCount;
-    public virtual void Attack(){}
+
+    [SerializeField] private SoundEffectController _shootSfx;
+    [SerializeField] private SoundEffectController _reloadSfx;
+
+    public virtual void Attack() => _shootSfx.PlayOnShot();
     public void Reload()
     {
         _bulletCount=Capacity;
+        _reloadSfx.PlayOnShot();
     }
     public void Unequip(){}
     public void Pickup(){}
     public void Drop(){}
-    public void Sell(){} 
+    public void Sell(){}
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame

@@ -9,6 +9,7 @@ public class Pistol : Gun
             GameObject bullet=Instantiate(Bullet,transform.position,transform.rotation, Parent);
             _bulletCount--;
             bullet.GetComponent<IBullet>().SetGunOwner(this);
+            base.Attack();
         }
     }
 

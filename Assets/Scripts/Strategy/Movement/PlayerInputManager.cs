@@ -9,7 +9,7 @@ public class PlayerInputManager : MonoBehaviour
     private IMovable _walkAndRun;
 
     private Gun _gun;
-    private Gun[] _guns;
+    [SerializeField] private Gun[] _guns;
     private int _gunIndex;
 
 
