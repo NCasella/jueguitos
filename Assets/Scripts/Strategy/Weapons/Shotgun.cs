@@ -1,0 +1,18 @@
+using UnityEngine;
+
+
+public class Shotgun : Gun
+{
+    [SerializeField] private float _bulletsPerRadius = 1.1f;
+    public override void Attack()
+    {
+        if (_bulletCount > 0)
+        {
+            for (int i = 0; i < BulletsPerFire; i++)
+            {
+                GameObject bullet = Instanciate(Bullet, transform.position + Random.insideUnitSphere * _bulletsPerRadius, transform.rotation, Parent);
+                _bulletCount--;
+            }
+        }
+    }
+}
