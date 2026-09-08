@@ -8,7 +8,7 @@ using UnityEngine;
 public class SoundEffectController : MonoBehaviour, IListenable
 {
     #region IListenable_Properties
-    // El audio quedará asignado por inspector
+    // El audio quedarï¿½ asignado por inspector
     public AudioClip AudioClip => _audioClip;
     /// SerializeField nos permite exponer una propiedad privada en el inspector
     [SerializeField] private AudioClip _audioClip;
@@ -29,10 +29,10 @@ public class SoundEffectController : MonoBehaviour, IListenable
     // Reproducir de esta manera evita tener que asignar un clip al source
     public void PlayOnShot() => AudioSource.PlayOneShot(AudioClip);
 
-    // Esta reproducción necesita tener que asignar un clip al source
+    // Esta reproducciï¿½n necesita tener que asignar un clip al source
     public void Play() => AudioSource.Play();
 
-    // Detiene un clip si esta asignado y en reproducción
+    // Detiene un clip si esta asignado y en reproducciï¿½n
     public void Stop() => AudioSource.Stop();
     #endregion
 
@@ -46,9 +46,7 @@ public class SoundEffectController : MonoBehaviour, IListenable
     // Update is called once per frame
     void Update()
     {
-        // Al presionar una tecla le damos play al audio clip
-        if (Input.GetKeyDown(KeyCode.O)) PlayOnShot();
-        if (Input.GetKeyDown(KeyCode.P)) Play();
+
     }
     #endregion
 }
