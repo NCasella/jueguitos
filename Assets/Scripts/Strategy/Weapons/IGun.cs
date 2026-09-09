@@ -12,6 +12,7 @@ public interface IGun
 
     void Attack();
     void Reload();
+   void Equip();
    void Unequip();
    // void Pickup();
    // void Drop();

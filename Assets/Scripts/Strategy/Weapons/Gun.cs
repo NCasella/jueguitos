@@ -37,7 +37,8 @@ public class Gun : MonoBehaviour, IGun
         _bulletCount=Capacity;
         _reloadSfx.PlayOnShot();
     }
-    public void Unequip(){}
+    public void Equip() => gameObject.SetActive(true);
+    public void Unequip() => gameObject.SetActive(false);
     public void Pickup(){}
     public void Drop(){}
     public void Sell(){}

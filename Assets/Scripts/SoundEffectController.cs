@@ -24,6 +24,9 @@ public class SoundEffectController : MonoBehaviour, IListenable
         _audioSource = GetComponent<AudioSource>();
         // Asignamos el audio clip al AudioSource
         _audioSource.clip = AudioClip;
+        // Un SFX nunca debe sonar solo al activarse el objeto: al reequipar
+        // un arma el GameObject se reactiva y dispararia el clip.
+        _audioSource.playOnAwake = false;
     }
 
     // Reproducir de esta manera evita tener que asignar un clip al source
@@ -37,8 +40,8 @@ public class SoundEffectController : MonoBehaviour, IListenable
     #endregion
 
     #region Unity_Events
-    // Start is called before the first frame update
-    void Start()
+    // Awake y no Start: corre antes de que la AudioSource pueda auto-reproducirse
+    void Awake()
     {
         InitAudioSource();
     }
