@@ -74,6 +74,10 @@ sysinfo.txt
 # Mono auto generated files
 mono_crash.*
 
+# macOS Finder metadata
+.DS_Store
+*.DS_Store
+
 # Builds
 *.apk
 *.aab
