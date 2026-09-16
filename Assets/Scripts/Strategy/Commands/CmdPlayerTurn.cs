@@ -11,9 +11,7 @@ namespace Strategy.Commands
             _movable = movable;
             _direction = direction;
         }
-        public void UnExecute()
-        {
-        }
+
     }
     
 }

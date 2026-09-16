@@ -15,9 +15,6 @@ namespace Strategy.Commands
             _direction = direction;
         }
 
-        public void UnExecute()
-        {
 
-        }
     }
 }

@@ -11,9 +11,6 @@
 
         public void Execute()=>_owner.Reload();
 
-        public void UnExecute()
-        {
-            throw new System.NotImplementedException();
-        }
+
     }
 }

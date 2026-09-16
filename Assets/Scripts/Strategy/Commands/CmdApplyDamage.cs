@@ -16,9 +16,6 @@ namespace Strategy.Commands
 
         public void Execute()=> _owner.ApplyDamage(_damageValue);
 
-        public void UnExecute()
-        {
-            throw new System.NotImplementedException();
-        }
+
     }
 }
