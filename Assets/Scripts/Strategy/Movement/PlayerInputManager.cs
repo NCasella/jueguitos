@@ -88,7 +88,7 @@ public class PlayerInputManager : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Alpha1 + i)) EquipGun(i);
 
         if (_gun == null) return;
-        if (Input.GetMouseButtonDown(0)) _cmdAttack.Execute();
-        if(Input.GetKeyDown(_reload)) _cmdReload.Execute();
+        if (Input.GetMouseButtonDown(0)) EventQueueManager.instance.AddCommand(_cmdAttack);
+        if(Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(_cmdReload);
     }
 }
