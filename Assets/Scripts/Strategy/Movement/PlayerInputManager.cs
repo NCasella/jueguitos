@@ -32,7 +32,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private KeyCode _previousWeapon = KeyCode.Q;
 
 
-    void Start(){
+    private void Start(){
         _walk=GetComponent<Walk>();
         _run=GetComponent<Run>();
         _turn=GetComponent<Turn>();
@@ -64,7 +64,7 @@ public class PlayerInputManager : MonoBehaviour
         _cmdReload = new CmdReload(_gun);
     }
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if(Input.GetKey(_moveForward)) EnqueueMove(Vector3.forward);
         if(Input.GetKey(_moveBack)) EnqueueMove(-Vector3.forward);

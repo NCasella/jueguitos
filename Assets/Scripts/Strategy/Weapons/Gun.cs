@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Gun : MonoBehaviour, IGun
+public abstract class Gun : MonoBehaviour, IGun
 {
     public GameObject Bullet =>_bullet;
     [SerializeField] private GameObject _bullet;
@@ -15,7 +15,7 @@ public class Gun : MonoBehaviour, IGun
     [SerializeField] private int _damage;
 
     public int Capacity => _capacity;
-    [SerializeField] private int _capacity;
+    [SerializeField] protected int _capacity;
     
     public int FireRate => _fireRate;
     [SerializeField] private int _fireRate;
@@ -34,9 +34,13 @@ public class Gun : MonoBehaviour, IGun
     public virtual void Attack() => _shootSfx.PlayOnShot();
     public void Reload()
     {
-        _bulletCount=Capacity;
+        if(_bulletCount >= _capacity)
+            return;
+        ReloadMechanism();
         _reloadSfx.PlayOnShot();
     }
+
+    protected abstract void ReloadMechanism();
     public void Equip() => gameObject.SetActive(true);
     public void Unequip() => gameObject.SetActive(false);
     public void Pickup(){}

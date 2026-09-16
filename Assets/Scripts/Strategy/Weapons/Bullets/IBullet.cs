@@ -3,7 +3,7 @@ using UnityEngine;
 
 public interface IBullet
 {
-    Gun GunOwner{get;}
+    IGun GunOwner{get;}
     Material Material {get;}
     float Speed {get;}
     float LifeTime {get;}
@@ -12,5 +12,5 @@ public interface IBullet
     void Move();
     void Die();
     void OnCollisionEnter(Collision collision);
-    void SetGunOwner(Gun owner);
+    void SetGunOwner(IGun owner);
 }

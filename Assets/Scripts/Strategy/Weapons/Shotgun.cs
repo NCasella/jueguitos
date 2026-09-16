@@ -17,4 +17,9 @@ public class Shotgun : Gun
             base.Attack();
         }
     }
+
+    protected override void ReloadMechanism()
+    {
+        _bulletCount++;
+    }
 }

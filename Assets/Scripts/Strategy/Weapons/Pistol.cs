@@ -12,5 +12,8 @@ public class Pistol : Gun
             base.Attack();
         }
     }
-
+    protected override void ReloadMechanism()
+    {
+        _bulletCount = _capacity;
+    }
 }

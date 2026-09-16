@@ -6,8 +6,8 @@ namespace Strategy.Weapons.Bullets
 {
     public class NormalBullet : MonoBehaviour, IBullet
     {
-        public Gun GunOwner => _gunOwner;
-        [SerializeField] private Gun _gunOwner;
+        public IGun GunOwner => _gunOwner;
+        [SerializeField] private IGun _gunOwner;
         public Material Material => _material;
         [SerializeField] private Material _material;
         public float Speed => _speed;
@@ -17,7 +17,7 @@ namespace Strategy.Weapons.Bullets
         public  float DamageMultiplier => _damageMultiplier;
         [SerializeField] private float _damageMultiplier;
 
-        public void SetGunOwner(Gun owner) => _gunOwner = owner;
+        public void SetGunOwner(IGun owner) => _gunOwner = owner;
 
         public void Move() => transform.Translate(Vector3.forward * Time.deltaTime * Speed);
         public void Die() => Destroy(gameObject);
