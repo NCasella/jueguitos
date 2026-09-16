@@ -1,13 +1,19 @@
+using Strategy.Commands;
+using Strategy.Movement;
 using UnityEngine;
 
 public class PlayerInputManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private Walk _walk;
     private Run _run;
     private Turn _turn;
     private IMovable _walkAndRun;
 
+    private CmdPlayerMove _cmdPlayerMove;
+    private CmdPlayerTurn _cmdPlayerTurnLeft;
+    private CmdPlayerTurn _cmdPlayerTurnRight;
+    private CmdAttack _cmdAttack;
+    private CmdReload _cmdReload;
     private Gun _gun;
     [SerializeField] private Gun[] _guns;
     private int _gunIndex;
@@ -31,15 +37,19 @@ public class PlayerInputManager : MonoBehaviour
         _run=GetComponent<Run>();
         _turn=GetComponent<Turn>();
         _walkAndRun=_walk;
-
+        
+        _cmdPlayerTurnLeft=new CmdPlayerTurn(_turn,-Vector3.up);
+        _cmdPlayerTurnRight=new CmdPlayerTurn(_turn,Vector3.up);
+        
         EquipGun(0);
     }
+
+    private void EnqueueMove(Vector3 direction) => EventQueueManager.instance.AddCommand(new CmdPlayerMove(_walkAndRun, direction));
 
     private void EquipGun(int index)
     {
         if (_guns == null || _guns.Length == 0) return;
 
-        // Envuelve el indice para que ciclar sea circular (-1 -> ultima, Length -> primera)
         _gunIndex = ((index % _guns.Length) + _guns.Length) % _guns.Length;
 
         for (int i = 0; i < _guns.Length; i++)
@@ -50,14 +60,16 @@ public class PlayerInputManager : MonoBehaviour
         }
 
         _gun = _guns[_gunIndex];
+        _cmdAttack = new CmdAttack(_gun);
+        _cmdReload = new CmdReload(_gun);
     }
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKey(_moveForward)) _walkAndRun.Move(Vector3.forward);
-        if(Input.GetKey(_moveBack)) _walkAndRun.Move(-Vector3.forward);
-        if(Input.GetKey(_moveRight)) _turn.Move(Vector3.up);
-        if(Input.GetKey(_moveLeft)) _turn.Move(-Vector3.up);
+        if(Input.GetKey(_moveForward)) EnqueueMove(Vector3.forward);
+        if(Input.GetKey(_moveBack)) EnqueueMove(-Vector3.forward);
+        if(Input.GetKey(_moveRight)) EventQueueManager.instance.AddCommand(_cmdPlayerTurnRight);
+        if(Input.GetKey(_moveLeft)) EventQueueManager.instance.AddCommand(_cmdPlayerTurnLeft);
 
         if(Input.GetKeyDown(_shiftRun)) _walkAndRun=_run;
         if(Input.GetKeyUp(_shiftRun)) _walkAndRun=_walk;
@@ -76,7 +88,7 @@ public class PlayerInputManager : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Alpha1 + i)) EquipGun(i);
 
         if (_gun == null) return;
-        if (Input.GetMouseButtonDown(0)) _gun.Attack();
-        if(Input.GetKeyDown(_reload)) _gun.Reload();
+        if (Input.GetMouseButtonDown(0)) _cmdAttack.Execute();
+        if(Input.GetKeyDown(_reload)) _cmdReload.Execute();
     }
 }
