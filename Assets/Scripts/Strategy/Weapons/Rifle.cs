@@ -18,9 +18,6 @@ public class Rifle: Gun{
         }
     }
 
-    protected override void ReloadMechanism()
-    {
-        _bulletCount = _capacity;
-    }
+
 }
 

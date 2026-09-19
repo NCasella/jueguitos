@@ -172,7 +172,8 @@ PrefabInstance:
       value: grupointerno (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8297671004592788426, guid: fe6cbc850a3a4a246a9e028b5a0d8edf, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5104422604894135095, guid: fe6cbc850a3a4a246a9e028b5a0d8edf, type: 3}
@@ -546,10 +547,10 @@ GameObject:
   - component: {fileID: 504476576}
   - component: {fileID: 504476575}
   - component: {fileID: 504476574}
-  - component: {fileID: 504476573}
   - component: {fileID: 504476579}
   - component: {fileID: 504476578}
   - component: {fileID: 504476580}
+  - component: {fileID: 504476581}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -557,31 +558,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &504476573
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 504476572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b3d07335df6d904180cde44bd980c25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputManager
-  _guns:
-  - {fileID: 1581976931}
-  - {fileID: 1452201373}
-  _moveForward: 119
-  _moveBack: 115
-  _moveLeft: 97
-  _moveRight: 100
-  _shiftRun: 304
-  _reload: 114
-  _attack: 323
-  _store: 116
-  _nextWeapon: 101
-  _previousWeapon: 113
 --- !u!136 &504476574
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -693,7 +669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dc9f1d40a8cb6e4fbab635c845d529a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Walk
-  _speed: 5
+  _stats: {fileID: 11400000, guid: 9739bb62449a32b43b86af9453bc3d91, type: 2}
 --- !u!114 &504476579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -706,7 +682,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d893638a746a1934eb02330032d922a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Run
-  _speed: 20
+  _stats: {fileID: 11400000, guid: 9739bb62449a32b43b86af9453bc3d91, type: 2}
 --- !u!114 &504476580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -719,7 +695,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2106a16b90edd504cbc93a6f89971158, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turn
-  _speed: 15
+  _stats: {fileID: 11400000, guid: 9739bb62449a32b43b86af9453bc3d91, type: 2}
+--- !u!114 &504476581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504476572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae83d457213122a4aa6a0eab5c9d6706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.PlayerInputManager
+  _guns:
+  - {fileID: 1581976931}
+  - {fileID: 1452201373}
+  _moveForward: 119
+  _moveBack: 115
+  _moveLeft: 97
+  _moveRight: 100
+  _triggerRun: 304
+  _attack: 323
+  _reload: 114
+  _store: 116
+  _nextWeapon: 101
+  _previousWeapon: 113
 --- !u!1 &535256127
 GameObject:
   m_ObjectHideFlags: 0
@@ -810,7 +811,8 @@ PrefabInstance:
       value: grupointerno (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8297671004592788426, guid: fe6cbc850a3a4a246a9e028b5a0d8edf, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe6cbc850a3a4a246a9e028b5a0d8edf, type: 3}
@@ -1152,14 +1154,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f9f06ee70e62c243a66be88c23a97fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pistol
-  _bullet: {fileID: 2230061259805787022, guid: c657a673b479d6649a2a8e62a30fd7cd, type: 3}
+  _stats: {fileID: 11400000, guid: 8a7cc600b1128544aa8eb0c9b550634a, type: 2}
   _parent: {fileID: 1897338807}
-  _lifetime: 0
-  _damage: 0
-  _capacity: 7
-  _fireRate: 0
-  _quickFireMode: 0
-  _bulletsPerFire: 1
   _bulletCount: 7
   _shootSfx: {fileID: 1452201374}
   _reloadSfx: {fileID: 1452201372}
@@ -1431,14 +1427,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a993a24a6032ff040a793289e0612adb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shotgun
-  _bullet: {fileID: 2230061259805787022, guid: c657a673b479d6649a2a8e62a30fd7cd, type: 3}
+  _stats: {fileID: 11400000, guid: 262cfecfaa6ddb648815541d5ef8688d, type: 2}
   _parent: {fileID: 1897338807}
-  _lifetime: 1
-  _damage: 10
-  _capacity: 5
-  _fireRate: 0
-  _quickFireMode: 0
-  _bulletsPerFire: 10
   _bulletCount: 10
   _shootSfx: {fileID: 1581976929}
   _reloadSfx: {fileID: 1581976932}

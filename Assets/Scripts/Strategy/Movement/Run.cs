@@ -3,5 +3,6 @@ using UnityEngine;
 
 public class Run : Movement
 {
-    private void Reset() => _speed = 20f;
+
+    public override float Speed => Stats.RunSpeed;
 }

@@ -18,8 +18,11 @@ public class Shotgun : Gun
         }
     }
 
-    protected override void ReloadMechanism()
+    public override void Reload()
     {
+        if (_bulletCount >= Capacity)
+            return;
         _bulletCount++;
+        _reloadSfx.Play();
     }
 }

@@ -1,15 +1,15 @@
+using Actors;
 using UnityEngine;
 
 namespace Strategy.Movement
 {
-    public abstract class Movement : MonoBehaviour, IMovable
+    public abstract class Movement : Actor, IMovable
     {
-        public float Speed => _speed;
-        [SerializeField] protected float _speed = 5f;
+        public virtual float Speed => Stats.WalkSpeed;
 
         public void Move(Vector3 direction)
         {
-            transform.Translate(direction * Time.deltaTime * _speed);
+            transform.Translate(direction * Time.deltaTime * Speed);
         }
     }
 }
