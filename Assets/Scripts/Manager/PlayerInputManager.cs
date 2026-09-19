@@ -6,7 +6,7 @@ using UnityEngine;
 using Manager;
 using Strategy.Movement;
 
-namespace Actors
+namespace Manager
 {
     public class PlayerInputManager : MonoBehaviour
     {

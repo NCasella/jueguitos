@@ -8,7 +8,7 @@ namespace Manager
 
         private void Awake()
         {
-            if(instance == null)Destroy(instance);
+            if(instance != null)Destroy(instance);
             instance = this;
         }
         
