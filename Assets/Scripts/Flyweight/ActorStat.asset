@@ -15,6 +15,6 @@ MonoBehaviour:
   _actorStruct:
     MaxLife: 100
     MaxShield: 0
-    WalkSpeed: 5
-    RunSpeed: 10
-    TurnSpeed: 5
+    WalkSpeed: 1.4
+    RunSpeed: 5
+    TurnSpeed: 150
