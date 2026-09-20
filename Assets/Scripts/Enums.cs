@@ -12,3 +12,8 @@ public enum WeaponSounds
 {
     PISTOL,SHOTGUN, PISTOL_RELOAD
 }
+
+public enum GameMode
+{
+    THIRD_PERSON, FIRST_PERSON
+}

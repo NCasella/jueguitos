@@ -8,7 +8,7 @@ using Strategy.Movement;
 
 namespace Manager
 {
-    public class PlayerInputManager : MonoBehaviour
+    public class PlayerInputManager : ModeBehaviour
     {
         // Manager -> leer un imput -> administrarlo -> derivar a estrategia correspondiente
 
@@ -54,8 +54,10 @@ namespace Manager
         [SerializeField] private KeyCode _previousWeapon = KeyCode.Q;
 
         #region UNITY_EVENTS
-        void Start()
+        protected override void Start()
         {
+            base.Start();
+
             // Movement Strategies
             _walk = GetComponent<Walk>();
             _run = GetComponent<Run>();
@@ -79,6 +81,8 @@ namespace Manager
 
         void Update()
         {
+            if (!IsActive) return;
+
             // MOVEMENT REQUESTS
             //if (Input.GetKey(_moveForward)) EventQueueManager.instance.AddMoveCommand(_cmdWalkForward);
             //if (Input.GetKey(_moveBack)) EventQueueManager.instance.AddMoveCommand(_cmdWalkBack);

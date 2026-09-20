@@ -8,7 +8,7 @@ namespace Strategy.Commands
         public static EventQueueManager instance;
         private void Awake()
         {
-            if (instance != null) Destroy(instance);
+            if (instance != null && instance != this) { Destroy(gameObject); return; }
             instance = this;
         }
 
