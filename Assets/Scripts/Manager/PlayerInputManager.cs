@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Items;
 using Strategy.Commands;
 using UnityEngine;
 using Manager;
@@ -27,16 +28,6 @@ namespace Manager
         private CmdPlayerMove _cmdTurnLeft;
         private CmdPlayerMove _cmdTurnRight;
 
-        // WEAPONS PROPERTIES
-        [Header("PROPERTIES - WEAPONS")]
-        private Gun _gun; // gun actual equipada
-        [SerializeField] private Gun[] _guns;
-        private int _gunIndex;
-
-        // WEAPONS COMMANDS
-        private CmdAttack _cmdAttack;
-        private CmdReload _cmdReload;
-
         // KEY BINDINGS -> MOVEMENT
         [Header("KEY BINDING - MOVEMENT")]
         [SerializeField] private KeyCode _moveForward = KeyCode.W;
@@ -49,9 +40,13 @@ namespace Manager
         [Header("KEY BINDING - WEAPONS")]
         [SerializeField] private KeyCode _attack = KeyCode.Mouse0;
         [SerializeField] private KeyCode _reload = KeyCode.R;
-        [SerializeField] private KeyCode _store = KeyCode.T;
-        [SerializeField] private KeyCode _nextWeapon = KeyCode.E;
-        [SerializeField] private KeyCode _previousWeapon = KeyCode.Q;
+
+        [SerializeField] private KeyCode _nextItem = KeyCode.E;
+        [SerializeField] private KeyCode _previousItem = KeyCode.Q;
+        [Header("KEY BINDING - INVENTORY")]
+        [SerializeField] private KeyCode _useItem = KeyCode.F;
+
+        private Inventory _inventory;
 
         #region UNITY_EVENTS
         protected override void Start()
@@ -76,7 +71,7 @@ namespace Manager
                 { _moveRight,   () => Vector3.up }
             };
 
-            EquipGun(0);
+            _inventory = InventoryManager.instance.GetBag(ActiveMode);
         }
 
         void Update()
@@ -100,59 +95,26 @@ namespace Manager
                 EventQueueManager.instance.AddCommand(new CmdPlayerMove(_turn, key.Value));
 
             // WEAOPONS REQUESTS
-            if (Input.GetMouseButtonDown(0)) EventQueueManager.instance.AddCommand(_cmdAttack);
-            if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(_cmdReload);
-            if (Input.GetKeyDown(_nextWeapon)) NextWeapon();
-            if (Input.GetKeyDown(_previousWeapon)) PreviousWeapon();
+            var equipment = Equipment.instance;
+            if (equipment != null && equipment.ActiveGun != null)
+            {
+                if (Input.GetMouseButtonDown(0)) EventQueueManager.instance.AddCommand(equipment.AttackCommand);
+                if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(equipment.ReloadCommand);
+            }
 
-            
             // Rueda del mouse
             float scroll = Input.GetAxis("Mouse ScrollWheel");
-            if(scroll > 0f) EquipGun(_gunIndex + 1);
-            if(scroll < 0f) EquipGun(_gunIndex - 1);
+            if (_inventory != null)
+            {
+                if (scroll > 0f || Input.GetKeyDown(_nextItem)) _inventory.Select(_inventory.SelectedIndex + 1);
+                if (scroll < 0f || Input.GetKeyDown(_previousItem)) _inventory.Select(_inventory.SelectedIndex - 1);
+                if (Input.GetKeyDown(_useItem)) _inventory.UseSelected();
+            }
 
-            // Teclas numericas 1..9 para seleccion directa
-            for (int i = 0; i < _guns.Length && i < 9; i++)
-                if (Input.GetKeyDown(KeyCode.Alpha1 + i)) EquipGun(i);
             // ENDGAME REQUESTS
             if (Input.GetKeyDown(KeyCode.F11)) ActionsManager.instance.ActionGameOver(true);
             if (Input.GetKeyDown(KeyCode.F12)) ActionsManager.instance.ActionGameOver(false);
         }
-        #endregion
-
-        #region PRIVATE_METHDOS
-        private void NextWeapon() 
-        { 
-            _gunIndex = (_gunIndex + 1) < _guns.Count() ? _gunIndex + 1 : 0;
-            Debug.Log($"Next Weapon: {_gunIndex}");
-            EquipGun(_gunIndex);
-        }
-
-        private void PreviousWeapon() 
-        {
-            _gunIndex = (_gunIndex - 1) >= 0 ? _gunIndex - 1 : _guns.Count()-1;
-            Debug.Log($"Previous Weapon: {_gunIndex}");
-            EquipGun(_gunIndex);
-        }
-
-        private void EquipGun(int index)
-        {
-            if (_guns == null || _guns.Length == 0) return;
-
-            _gunIndex = ((index % _guns.Length) + _guns.Length) % _guns.Length;
-
-            for (int i = 0; i < _guns.Length; i++)
-            {
-                if (_guns[i] == null) continue;
-                if (i == _gunIndex) _guns[i].Equip();
-                else _guns[i].Unequip();
-            }
-
-            _gun = _guns[_gunIndex];
-            _cmdAttack = new CmdAttack(_gun);
-            _cmdReload = new CmdReload(_gun);
-        }
-
         #endregion
     }
 }

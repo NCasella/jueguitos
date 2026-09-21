@@ -1,9 +1,13 @@
+using Items;
 using UnityEngine;
 
 public abstract class Gun : MonoBehaviour, IGun
 {
     [SerializeField] private WeaponStats _stats;
     public GameObject Bullet =>_stats.Bullet;
+
+    [SerializeField] private WeaponItem _item;
+    public WeaponItem Item => _item;
 
     public Transform Parent => _parent;
     [SerializeField] private Transform _parent;

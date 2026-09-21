@@ -182,9 +182,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actors.PlayerInputManager
   _activeMode: 0
-  _guns:
-  - {fileID: 3444678715842755338}
-  - {fileID: 8822791169673552195}
   _moveForward: 119
   _moveBack: 115
   _moveLeft: 97
@@ -192,9 +189,9 @@ MonoBehaviour:
   _triggerRun: 304
   _attack: 323
   _reload: 114
-  _store: 116
-  _nextWeapon: 101
-  _previousWeapon: 113
+  _nextItem: 101
+  _previousItem: 113
+  _useItem: 102
 --- !u!114 &773814341358428027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343,10 +340,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5602691670155376548}
+  - component: {fileID: 7150615540358716041}
   - component: {fileID: 3444678715842755338}
   - component: {fileID: 6683307036984244211}
   - component: {fileID: 7563147232759970793}
-  - component: {fileID: 7150615540358716041}
   m_Layer: 0
   m_Name: Shotgun
   m_TagString: Untagged
@@ -370,6 +367,19 @@ Transform:
   - {fileID: 1441758816031342317}
   m_Father: {fileID: 6066202889869450985}
   m_LocalEulerAnglesHint: {x: -13.066, y: 96.884, z: -52.454}
+--- !u!114 &7150615540358716041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3871819996449163568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebd3ed0baf0ce8a4085d0259a67cd566, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundEffectController
+  _audioClip: {fileID: 8300000, guid: d426d9ed6df114c4c9e40efe57f5d6a8, type: 3}
 --- !u!114 &3444678715842755338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -383,6 +393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shotgun
   _stats: {fileID: 11400000, guid: 262cfecfaa6ddb648815541d5ef8688d, type: 2}
+  _item: {fileID: 0}
   _parent: {fileID: 0}
   _bulletCount: 10
   _shootSfx: {fileID: 7563147232759970793}
@@ -499,19 +510,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffectController
   _audioClip: {fileID: 8300000, guid: d17e4f6eba0598d4191c3f7b5ced0f63, type: 3}
---- !u!114 &7150615540358716041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3871819996449163568}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebd3ed0baf0ce8a4085d0259a67cd566, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundEffectController
-  _audioClip: {fileID: 8300000, guid: d426d9ed6df114c4c9e40efe57f5d6a8, type: 3}
 --- !u!1 &7993254516377803053
 GameObject:
   m_ObjectHideFlags: 0
@@ -994,6 +992,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pistol
   _stats: {fileID: 11400000, guid: 8a7cc600b1128544aa8eb0c9b550634a, type: 2}
+  _item: {fileID: 0}
   _parent: {fileID: 0}
   _bulletCount: 7
   _shootSfx: {fileID: 4853894804631405990}

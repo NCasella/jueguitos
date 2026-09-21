@@ -1,4 +1,5 @@
 ﻿using System;
+using Items;
 using UnityEngine;
 
 namespace Manager
@@ -18,5 +19,8 @@ namespace Manager
 
         public event Action<GameMode> OnModeChanged;
         public void ActionModeChanged(GameMode mode) => OnModeChanged?.Invoke(mode);
+
+        public event Action<GameMode, Inventory> OnInventoryChanged;
+        public void ActionInventoryChanged(GameMode mode, Inventory inventory) => OnInventoryChanged?.Invoke(mode, inventory);
     }
 }

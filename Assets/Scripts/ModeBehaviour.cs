@@ -10,6 +10,7 @@ public abstract class ModeBehaviour : MonoBehaviour
 {
     [SerializeField] private GameMode _activeMode;
 
+    protected GameMode ActiveMode => _activeMode;
     protected bool IsActive { get; private set; }
 
     protected virtual void Start()
