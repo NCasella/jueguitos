@@ -1,13 +1,10 @@
-using Items;
+using Manager;
 using UnityEngine;
 
 public abstract class Gun : MonoBehaviour, IGun
 {
     [SerializeField] private WeaponStats _stats;
     public GameObject Bullet =>_stats.Bullet;
-
-    [SerializeField] private WeaponItem _item;
-    public WeaponItem Item => _item;
 
     public Transform Parent => _parent;
     [SerializeField] private Transform _parent;
@@ -20,21 +17,21 @@ public abstract class Gun : MonoBehaviour, IGun
     public int BulletsPerFire=>_stats.BulletsPerFire;
     [SerializeField] protected int _bulletCount;
 
-    [SerializeField] private SoundEffectController _shootSfx;
-    [SerializeField] protected SoundEffectController _reloadSfx;
-
     [Header("AGARRE")]
     [Tooltip("Punto por donde la mano toma el arma. Se alinea contra el WeaponSocket del personaje.")]
     [SerializeField] private Transform _grip;
     public Transform Grip => _grip;
 
-    public virtual void Attack() => _shootSfx.PlayOnShot();
+    protected void PlayShoot() => AudioManager.instance.Play(_stats.ShootSound, transform.position);
+    protected void PlayReload() => AudioManager.instance.Play(_stats.ReloadSound, transform.position);
+
+    public virtual void Attack() => PlayShoot();
     public virtual void Reload()
     {
         if(_bulletCount >= Capacity)
             return;
         _bulletCount = Capacity;
-        _reloadSfx.PlayOnShot();
+        PlayReload();
     }
 
     public void Equip() => gameObject.SetActive(true);

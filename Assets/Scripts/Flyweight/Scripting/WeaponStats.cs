@@ -1,3 +1,4 @@
+using Audio;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "WeaponStat", menuName = "Stats/Weapon", order = 0)]
@@ -11,6 +12,8 @@ public class WeaponStats : ScriptableObject
     public int FireRate => _statsStruct.FireRate;
     public bool QuickFireMod => _statsStruct.QuickFireMod;
     public int BulletsPerFire => _statsStruct.BulletsPerFire;
+    public SoundEvent ShootSound => _statsStruct.ShootSound;
+    public SoundEvent ReloadSound => _statsStruct.ReloadSound;
 }
 
 [System.Serializable]
@@ -22,4 +25,6 @@ public struct WeaponStruct
     public int FireRate;
     public bool QuickFireMod;
     public int BulletsPerFire;
-} 
+    public SoundEvent ShootSound;
+    public SoundEvent ReloadSound;
+}

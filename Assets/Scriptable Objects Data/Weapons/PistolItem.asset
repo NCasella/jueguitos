@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa8f5019eab7cb744aee7cd4481bd20c, type: 3}
-  m_Name: ShotgunItem
+  m_Name: PistolItem
   m_EditorClassIdentifier: Assembly-CSharp::Items.WeaponItem
   _displayName: 
   _icon: {fileID: 0}
@@ -18,3 +18,4 @@ MonoBehaviour:
   _stackable: 0
   _autoUseOnPickup: 0
   _consumeOnUse: 1
+  _gunPrefab: {fileID: 7828175399898902144, guid: 21e8cdc787a0491489f2119d66bc7751, type: 3}

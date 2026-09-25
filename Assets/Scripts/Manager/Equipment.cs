@@ -7,31 +7,21 @@ namespace Manager
 {
     public class Equipment : MonoBehaviour
     {
-        public static Equipment instance;
+        [SerializeField] private Transform _socket;
 
-        [SerializeField] private Gun[] _guns;
-
-        private Dictionary<WeaponItem, Gun> _map;
+        private readonly Dictionary<WeaponItem, Gun> _instances = new();
 
         public Gun ActiveGun { get; private set; }
         public CmdAttack AttackCommand { get; private set; }
         public CmdReload ReloadCommand { get; private set; }
 
-        private void Awake()
-        {
-            if (instance != null && instance != this) { Destroy(gameObject); return; }
-            instance = this;
-
-            _map = new Dictionary<WeaponItem, Gun>();
-            foreach (var gun in _guns)
-                if (gun != null && gun.Item != null) _map[gun.Item] = gun;
-        }
-
         private void Start()
         {
             ActionsManager.instance.OnInventoryChanged += HandleInventoryChanged;
-            foreach (var gun in _map.Values) gun.Unequip();
-            HandleInventoryChanged(GameMode.THIRD_PERSON, InventoryManager.instance.GetBag(GameMode.THIRD_PERSON));
+
+            var bag = InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
+            Preload(bag);
+            HandleInventoryChanged(GameMode.THIRD_PERSON, bag);
         }
 
         private void OnDestroy()
@@ -40,10 +30,28 @@ namespace Manager
                 ActionsManager.instance.OnInventoryChanged -= HandleInventoryChanged;
         }
 
-        private void Equip(WeaponItem item)
+        private void Preload(Inventory bag)
         {
-            if (!_map.TryGetValue(item, out var gun)) return;
-            if (ActiveGun == gun) return;
+            foreach (var slot in bag.Slots)
+                if (!slot.IsEmpty && slot.Definition is WeaponItem weapon) GetOrCreate(weapon);
+        }
+
+        private Gun GetOrCreate(WeaponItem weapon)
+        {
+            if (_instances.TryGetValue(weapon, out var existing)) return existing;
+            if (weapon.GunPrefab == null) return null;
+
+            var gun = Instantiate(weapon.GunPrefab);
+            gun.SnapToSocket(_socket);
+            gun.Unequip();
+            _instances[weapon] = gun;
+            return gun;
+        }
+
+        private void Equip(WeaponItem weapon)
+        {
+            var gun = GetOrCreate(weapon);
+            if (gun == null || ActiveGun == gun) return;
 
             Holster();
             gun.Equip();

@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e6b77052c2647f1b73dd05afdb0474e, type: 3}
-  m_Name: PistoStat
+  m_Name: ShotgunStat
   m_EditorClassIdentifier: Assembly-CSharp::WeaponStats
   _statsStruct:
     Bullet: {fileID: 2230061259805787022, guid: c657a673b479d6649a2a8e62a30fd7cd, type: 3}
     Damage: 10
-    Capacity: 7
-    FireRate: 0
+    Capacity: 8
+    FireRate: 1
     QuickFireMod: 0
-    BulletsPerFire: 1
+    BulletsPerFire: 8
+    ShootSound: {fileID: 11400000, guid: 60d9561ac9a6b6b409125bdf5d0210b9, type: 2}
+    ReloadSound: {fileID: 11400000, guid: f3366a45747d88f42841a6cf0c2cdfd0, type: 2}

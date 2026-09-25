@@ -9,6 +9,8 @@ namespace Manager
 {
     public class PlayerInputManager : MovementInputManager
     {
+        [Header("REFERENCES")]
+        [SerializeField] private Equipment _equipment;
 
         private IMovable _turn;
 
@@ -60,11 +62,10 @@ namespace Manager
             ProcessMovement(_moveMapping, ActiveMovement);
             ProcessMovement(_turnMapping, _turn);
 
-            var equipment = Equipment.instance;
-            if (equipment != null && equipment.ActiveGun != null)
+            if (_equipment != null && _equipment.ActiveGun != null)
             {
-                if (Input.GetMouseButtonDown(0)) EventQueueManager.instance.AddCommand(equipment.AttackCommand);
-                if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(equipment.ReloadCommand);
+                if (Input.GetMouseButtonDown(0)) EventQueueManager.instance.AddCommand(_equipment.AttackCommand);
+                if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(_equipment.ReloadCommand);
             }
 
             float scroll = Input.GetAxis("Mouse ScrollWheel");

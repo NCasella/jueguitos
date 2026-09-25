@@ -23,6 +23,6 @@ public class Shotgun : Gun
         if (_bulletCount >= Capacity)
             return;
         _bulletCount++;
-        _reloadSfx.PlayOnShot();
+        PlayReload();
     }
 }

@@ -1,0 +1,148 @@
+# CLAUDE.md
+
+Guidance for AI agents working in this repository.
+
+## Guiding principle
+
+Favor clean, well-designed code over code that merely "makes it work." Quality is
+the point of this document. When a quick fix would conflict with good design, flag
+it or ask rather than bolting it on.
+
+This project is a Unity game (Unity 6, `6000.5.7f1`). Your own code lives in
+`Assets/Scripts/`.
+
+## Game concept
+
+The game has two worlds — a **third-person** world (Resident Evil–style fixed
+camera angles) and a **first-person** world. They **share the same geometry but
+nothing else**. Each world has its own:
+
+- enemies
+- items
+- props (their textures/materials may differ per mode)
+- gameplay rules
+- inventory
+- player position
+
+A new enemy, prop, or item belongs to **one** world's root, not both. Materials are
+mode-specific.
+
+Swapping perspective is **event-driven**: `ModeManager.Toggle()` broadcasts
+`ActionsManager.OnModeChanged`, and systems (`CameraSwitcher`, `WorldSwitcher`,
+mode-gated `ModeBehaviour` components) react. Nothing is hard-wired to the swap.
+
+**Target: per-world persistent state** — each world remembers the player position
+and its own state across swaps. (The current reset-on-swap behavior is a temporary
+simplification to be replaced.)
+
+Items use **one unified `Item` abstraction** — "a gun is an item that could shoot."
+`Use()` is the stable seam. There are no per-category managers and no enum
+type-tags; identify variants by type or direct reference.
+
+## Conventions
+
+- `I`-prefixed interfaces (`IGun`, `IDamageable`, `ICommand`).
+- `_camelCase` for private fields.
+- Expose serialized state as a `[SerializeField]` field paired with an
+  expression-bodied property (`public int Damage => _damage;`).
+- **Interface-first**: depend on abstractions, not concrete types. Do not leak a
+  concretion through an interface (e.g. an interface method should take `IGun`,
+  not `Gun`).
+- Every file has a **namespace** matching its folder path.
+- **No explanatory comments.** Write self-documenting code — clear names over
+  commentary.
+
+Existing code may not follow all of these yet. Follow this document, not the
+surrounding code, and do not propagate patterns that contradict it.
+
+## Project layout
+
+`Assets/Scripts/` holds **only code** (`.cs`, and later `.asmdef`s). Authored
+ScriptableObject instances do **not** live under `Scripts/` — they go in
+`Assets/Scriptable Objects Data/`, organized by domain.
+
+Script *definitions* stay in `Scripts/` (e.g. `Scripts/Audio/SoundEvent.cs`);
+only the `.asset` instances live in the data folder. Imported media (raw
+`AudioClip`s, models, textures) stays in its media folder (`Sonidos/`, etc.); a
+`SoundEvent` references its clips by GUID across folders. Move and rename assets
+in the Unity Editor so references and `.meta` GUIDs are preserved.
+
+## SOLID
+
+Apply SOLID pragmatically, within Unity's grain — do not fight the engine. Aim for
+the ideal:
+
+- **S** — one reason to change per class. Keep input, state, and behavior separate.
+- **O** — extend via new types/strategies, not by editing branching logic.
+- **L** — subtypes honor their base/interface contract; no `NotImplementedException`
+  in an implemented interface.
+- **I** — small, focused interfaces; do not force empty implementations.
+- **D** — high-level code depends on abstractions; keep pure logic out of engine
+  glue where practical.
+
+## Design patterns
+
+Follow and extend the patterns already in use. Consider a pattern only when it
+removes real coupling or duplication — never for its own sake.
+
+- **Command** — `ICommand`, `EventQueueManager` (actions/input).
+- **Strategy** — movement and weapon-fire behavior.
+- **Observer** — events via `ActionsManager` (`OnModeChanged`, `OnGameOver`,
+  `OnInventoryChanged`).
+- **State** — the world/mode swap.
+- **Component** — composable `MonoBehaviour` behaviors (Unity's model).
+- **Type Object** — `Item : ScriptableObject` and its subclasses (data-defined
+  variants).
+
+**Singletons / global access.** A singleton is a reasonable choice for genuinely
+single, cross-cutting infrastructure — the event queue, a global event hub
+(`ActionsManager`), UI, audio. For stateful *gameplay*, prefer explicit references
+(`[SerializeField]`) or ScriptableObject event channels, so behavior isn't locked to
+an "exactly one" assumption that fights the two-worlds design.
+
+## Guardrails
+
+Never directly edit Unity-generated or managed files:
+
+- `.meta` files
+- `*.csproj`, `*.sln`
+- `Library/`, `Temp/`, `obj/`
+
+Do **not** hand-edit serialized `.unity` (scene), `.prefab`, or `.asset` data — fix
+those in the Unity Editor.
+
+**Materials (`.mat`):** Unity nulls texture links on reimport. If material texture
+references break, `git restore` the `.mat` files — do not reimport-all.
+
+You are **not** confined to `Assets/Scripts/`. Work elsewhere in the project when the
+task needs it or when asked.
+
+## Verification
+
+You **cannot build or run** the game — verification happens in the Unity Editor,
+which the user runs. Compensate:
+
+- Re-read your changes before finishing.
+- Check that symbols and namespaces resolve against existing code.
+- Avoid half-finished edits.
+- **Flag anything you could not verify.** Never claim code runs or compiles when you
+  have not confirmed it.
+
+## Architecture: emerging / TBD
+
+The architecture is still forming. When an architectural or design decision is made,
+record it here so the doc stays the source of truth.
+
+- **Weapon loadout is data-driven.** A `WeaponItem` owns its `Gun` prefab
+  (`WeaponItem.GunPrefab`). The player's loadout is declared once, as the starting
+  items seeded into each world's `Inventory`; `Equipment` instantiates a gun per
+  `WeaponItem` present in the bag, snaps it to a serialized `_socket`, and equips the
+  selected slot. There is no parallel gun list on `Equipment` and no `WeaponItem`
+  back-reference on `Gun` — the item is the single source of truth.
+
+- **Testability refactor (future).** Split game logic into a pure-C# core (plain
+  objects, no `UnityEngine` dependency) with thin `MonoBehaviour` adapters (Humble
+  Object pattern). This unlocks fast EditMode testing and aligns with the unified
+  `Item`/`Use()` model. `com.unity.test-framework` is already installed; the work
+  needed is assembly definitions plus moving logic out of `MonoBehaviour`s. **Tests
+  are out of scope for now.**
