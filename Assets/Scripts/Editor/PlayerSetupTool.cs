@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Combat.Weapons;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

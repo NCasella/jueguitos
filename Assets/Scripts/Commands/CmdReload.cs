@@ -1,4 +1,6 @@
-﻿namespace Strategy.Commands
+﻿using Combat.Weapons;
+
+namespace Commands
 {
     public class CmdReload:ICommand
     {

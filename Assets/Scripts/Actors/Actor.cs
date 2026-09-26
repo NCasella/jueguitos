@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Flyweight;
+using UnityEngine;
 
 namespace Actors
 {

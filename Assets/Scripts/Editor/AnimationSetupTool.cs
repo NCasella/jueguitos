@@ -1,5 +1,6 @@
 using System.Linq;
 using Actors;
+using Flyweight;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;

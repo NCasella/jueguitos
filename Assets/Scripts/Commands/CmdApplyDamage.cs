@@ -1,7 +1,7 @@
-﻿using Strategy.Life;
+﻿using Life;
 using UnityEngine;
 
-namespace Strategy.Commands
+namespace Commands
 {
     public class CmdApplyDamage:ICommand
     {

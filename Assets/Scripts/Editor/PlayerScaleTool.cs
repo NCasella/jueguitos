@@ -1,5 +1,6 @@
 using System.Linq;
-using Strategy.Movement;
+using Flyweight;
+using Movement;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

@@ -49,7 +49,9 @@ type-tags; identify variants by type or direct reference.
 - **Interface-first**: depend on abstractions, not concrete types. Do not leak a
   concretion through an interface (e.g. an interface method should take `IGun`,
   not `Gun`).
-- Every file has a **namespace** matching its folder path.
+- Every file has a **namespace** matching its folder path. A folder name must not
+  collide with a type it contains or a heavily-used engine type; when it would, pick
+  a distinct name (see the naming notes under *Architecture*).
 - **No explanatory comments.** Write self-documenting code — clear names over
   commentary.
 
@@ -136,7 +138,7 @@ record it here so the doc stays the source of truth.
 
 - **Weapon loadout is data-driven.** A `WeaponItem` owns its `Gun` prefab
   (`WeaponItem.GunPrefab`). The player's loadout is declared once, as the starting
-  items seeded into each world's `Inventory`; `Equipment` instantiates a gun per
-  `WeaponItem` present in the bag, snaps it to a serialized `_socket`, and equips the
-  selected slot. There is no parallel gun list on `Equipment` and no `WeaponItem`
+  items seeded into each world's `PlayerInventory`; `Equipment` instantiates a gun
+  per `WeaponItem` present in the bag, snaps it to a serialized `_socket`, and equips
+  the selected slot. There is no parallel gun list on `Equipment` and no `WeaponItem`
   back-reference on `Gun` — the item is the single source of truth.

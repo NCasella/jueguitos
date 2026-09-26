@@ -1,7 +1,8 @@
 using System;
+using Movement;
 using UnityEngine;
 
-namespace Strategy.Commands
+namespace Commands
 {
     public class CmdPlayerMove:ICommand
     {
