@@ -23,6 +23,7 @@ nothing else**. Each world has its own:
 - gameplay rules
 - inventory
 - player position
+- ambience (lighting, sounds)
 
 A new enemy, prop, or item belongs to **one** world's root, not both. Materials are
 mode-specific.
@@ -139,10 +140,3 @@ record it here so the doc stays the source of truth.
   `WeaponItem` present in the bag, snaps it to a serialized `_socket`, and equips the
   selected slot. There is no parallel gun list on `Equipment` and no `WeaponItem`
   back-reference on `Gun` — the item is the single source of truth.
-
-- **Testability refactor (future).** Split game logic into a pure-C# core (plain
-  objects, no `UnityEngine` dependency) with thin `MonoBehaviour` adapters (Humble
-  Object pattern). This unlocks fast EditMode testing and aligns with the unified
-  `Item`/`Use()` model. `com.unity.test-framework` is already installed; the work
-  needed is assembly definitions plus moving logic out of `MonoBehaviour`s. **Tests
-  are out of scope for now.**
