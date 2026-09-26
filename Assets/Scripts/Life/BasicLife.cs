@@ -1,14 +1,14 @@
 ﻿using System;
+using Actors;
 using UnityEngine;
 
 namespace Life
 {
-    public class BasicLife:MonoBehaviour, IDamageable
+    public class BasicLife:Actor, IDamageable
     {
         public int Life => _life;
         [SerializeField]private int _life;
-        public int MaxLife => _maxLife;
-        [SerializeField]private int _maxLife;
+        public int MaxLife => Stats.MaxLife;
 
         public virtual void ApplyDamage(int damage)
         {
