@@ -1,4 +1,4 @@
-﻿namespace Strategy.Commands
+﻿namespace Commands
 {
     public interface ICommand
     {

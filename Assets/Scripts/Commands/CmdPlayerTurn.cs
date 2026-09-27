@@ -1,5 +1,6 @@
-﻿using UnityEngine;   
-namespace Strategy.Commands
+﻿using Movement;
+using UnityEngine;
+namespace Commands
 {
     public class CmdPlayerTurn:ICommand
     {

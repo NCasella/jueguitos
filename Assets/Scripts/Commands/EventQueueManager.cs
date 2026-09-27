@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Strategy.Commands
+namespace Commands
 {
     public class EventQueueManager:MonoBehaviour
     {
