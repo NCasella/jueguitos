@@ -140,3 +140,34 @@ record it here so the doc stays the source of truth.
   `WeaponItem` present in the bag, snaps it to a serialized `_socket`, and equips the
   selected slot. There is no parallel gun list on `Equipment` and no `WeaponItem`
   back-reference on `Gun` — the item is the single source of truth.
+
+- **World membership, not mode gating, is how a world-owned object turns off.** A
+  first-person-only actor lives under the `First Person World` root and
+  `WorldSwitcher` deactivates it on swap. `ModeBehaviour` is for components on
+  *shared* objects (the Player), where the GameObject must stay alive in both
+  worlds. Don't do both for the same object — that gives the swap two authorities.
+- **AI drives the same movement strategies as input does.** `Actors.AI` enqueues
+  `CmdPlayerTurn` / `CmdPlayerMove` on `EventQueueManager`, exactly as
+  `MovementInputManager` does for the Player. No AI-only movement code and no
+  `Update` that moves a transform directly. `Steering` is the shared seam: plain
+  C#, it turns the body toward a world point and advances with whatever `IMovable`
+  gait it is handed.
+- **Enemy behaviour is a State machine, and the gait comes from the state.**
+  `Follower` owns `IAIState` instances and one transition rule: `ConeVision` sees
+  the prey, so chase; `_memory` seconds after losing sight, go back to patrolling.
+  `PatrolState` walks a `PatrolRoute`, `ChaseState` runs at the prey. A new
+  behaviour is a new `IAIState`, not another branch. The follower has no life
+  component. Its speeds live in `Scriptable Objects Data/Actors/FollowerStat.asset`
+  so tuning it does not touch the Player's `ActorStat`.
+- **Animation follows measured displacement, never the AI or the input.**
+  `LocomotionAnimatorDriver` (a rename of `PlayerAnimatorDriver` — it is not
+  player-specific) feeds the blend tree's `Speed` from how far the transform
+  actually moved. So walk/run animation falls out of which gait the state picked,
+  with nothing to keep in sync. `LocomotionSetup` is the shared editor path that
+  imports Mixamo FBXs as Humanoid and builds those blend trees; each actor gets
+  its own controller, and clips are shared across them by reference.
+- **Patrol routes are authored waypoints, not a NavMesh.** `PatrolRoute` holds
+  `Transform`s and the follower walks straight at the current one. There is no
+  pathfinding: where a wall sits between two waypoints, the fix is another
+  waypoint. `FollowerSetupTool` seeds the route from the ground-floor `CameraZone`
+  volumes at tool time only — nothing at runtime depends on camera zones.
