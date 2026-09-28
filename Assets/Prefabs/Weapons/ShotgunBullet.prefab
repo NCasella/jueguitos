@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1094151915032911614}
   - component: {fileID: 7989263361125676066}
   - component: {fileID: 5044914111113100023}
+  - component: {fileID: -4650514412143236781}
   m_Layer: 0
   m_Name: ShotgunBullet
   m_TagString: Untagged
@@ -125,8 +126,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecdc1fa19fcde9f46b97ac95322ae00c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NormalBullet
-  _gunOwner: {fileID: 0}
   _material: {fileID: 2100000, guid: e728f8fd8dd592d4281e7223ef7e2f50, type: 2}
   _speed: 10
   _lifeTime: 5
   _damageMultiplier: 1
+--- !u!54 &-4650514412143236781
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2230061259805787022}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2

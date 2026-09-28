@@ -21,13 +21,13 @@ namespace Combat.Weapons.Bullets
 
         public void Move() => transform.Translate(Vector3.forward * Time.deltaTime * Speed);
         public void Die() => Destroy(gameObject);
+
+        private int DamageDealt => _gunOwner == null ? 0 : Mathf.RoundToInt(_gunOwner.Damage * DamageMultiplier);
+
         public void OnCollisionEnter(Collision collision)
         {
-            IDamageable lifeStrategy = collision.gameObject.GetComponent<IDamageable>();
-            if (lifeStrategy!=null)
-            { 
-                EventQueueManager.instance.AddCommand(new CmdApplyDamage(lifeStrategy,_gunOwner.Damage));
-            }
+            if (collision.gameObject.TryGetComponent(out IDamageable target))
+                EventQueueManager.instance.AddCommand(new CmdApplyDamage(target, DamageDealt));
             Destroy(gameObject);
         }
         private void Start()

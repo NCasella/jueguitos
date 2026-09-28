@@ -1,3 +1,5 @@
+using Flyweight;
+using Life;
 using Movement;
 using UnityEngine;
 
@@ -10,8 +12,8 @@ namespace Actors.AI
     [RequireComponent(typeof(PatrolRoute))]
     public class Follower : MonoBehaviour
     {
+        [SerializeField] private EnemyStats _stats;
         [SerializeField] private Transform _prey;
-        [SerializeField] private float _stopDistance = 1.6f;
         [SerializeField] private float _facingTolerance = 5f;
 
         [Tooltip("Segundos que sigue persiguiendo despues de perder de vista al jugador.")]
@@ -21,17 +23,22 @@ namespace Actors.AI
         public bool IsHunting => Time.time - _lastSighting <= _memory;
 
         private IVision _vision;
+        private Steering _steering;
         private IAIState _patrol;
         private IAIState _chase;
+        private IAIState _attack;
         private float _lastSighting = float.NegativeInfinity;
 
         private void Awake()
         {
             _vision = GetComponent<ConeVision>();
+            _steering = new Steering(transform, GetComponent<Turn>(), _facingTolerance);
 
-            var steering = new Steering(transform, GetComponent<Turn>(), _facingTolerance);
-            _patrol = new PatrolState(steering, GetComponent<PatrolRoute>(), GetComponent<Walk>());
-            _chase = new ChaseState(steering, _prey, GetComponent<Run>(), _stopDistance);
+            var target = _prey != null ? _prey.GetComponent<IDamageable>() : null;
+
+            _patrol = new PatrolState(_steering, GetComponent<PatrolRoute>(), GetComponent<Walk>());
+            _chase = new ChaseState(_steering, _prey, GetComponent<Run>(), _stats.AttackRange);
+            _attack = new AttackState(_steering, _prey, target, _stats.AttackDamage, _stats.AttackCooldown);
 
             if (_prey == null) Debug.LogWarning($"[{name}] Sin presa asignada: solo va a patrullar.", this);
         }
@@ -43,6 +50,13 @@ namespace Actors.AI
             Current.Tick();
         }
 
-        private IAIState Current => IsHunting ? _chase : _patrol;
+        private IAIState Current
+        {
+            get
+            {
+                if (!IsHunting) return _patrol;
+                return _steering.HasReached(_prey.position, _stats.AttackRange) ? _attack : _chase;
+            }
+        }
     }
 }

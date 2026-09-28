@@ -9,12 +9,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a762b7d182e94610bebd8a1dda43aa2e, type: 3}
+  m_Script: {fileID: 11500000, guid: 4a64ccfd9af342c48b4a8e41b820d0fe, type: 3}
   m_Name: FollowerStat
-  m_EditorClassIdentifier: Assembly-CSharp::ActorStats
+  m_EditorClassIdentifier: Assembly-CSharp::Flyweight.EnemyStats
   _actorStruct:
-    MaxLife: 0
-    MaxShield: 0
+    MaxLife: 100
     WalkSpeed: 1.4
     RunSpeed: 5
     TurnSpeed: 220
+  _hurtSound: {fileID: 0}
+  _deathSound: {fileID: 0}
+  _enemyStruct:
+    DetectionRadius: 1
+    AttackRange: 1
+    AttackDamage: 25
+    AttackCooldown: 5
