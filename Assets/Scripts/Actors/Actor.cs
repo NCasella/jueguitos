@@ -6,6 +6,6 @@ namespace Actors
     public class Actor:MonoBehaviour
     {
         [SerializeField] private ActorStats _stats;
-        protected ActorStats Stats => _stats;
+        public ActorStats Stats => _stats;
     }
 }

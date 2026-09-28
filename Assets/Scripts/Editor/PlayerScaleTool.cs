@@ -37,7 +37,7 @@ namespace JueguitosEditor
 
             FixCamera(player.transform);
             FixCollision(player);
-            FixStats();
+            FixStats(player);
 
             EditorSceneManager.MarkSceneDirty(player.scene);
 
@@ -77,12 +77,12 @@ namespace JueguitosEditor
             if (player.GetComponent<Gravity>() == null) Undo.AddComponent<Gravity>(player);
         }
 
-        private static void FixStats()
+        private static void FixStats(GameObject player)
         {
-            var guid = AssetDatabase.FindAssets("t:PlayerStats").FirstOrDefault();
-            if (guid == null) return;
+            var walk = player.GetComponent<Walk>();
+            var stats = walk == null ? null : walk.Stats;
+            if (stats == null) return;
 
-            var stats = AssetDatabase.LoadAssetAtPath<ActorStats>(AssetDatabase.GUIDToAssetPath(guid));
             var so = new SerializedObject(stats);
             so.FindProperty("_actorStruct.WalkSpeed").floatValue = WalkSpeed;
             so.FindProperty("_actorStruct.RunSpeed").floatValue = RunSpeed;

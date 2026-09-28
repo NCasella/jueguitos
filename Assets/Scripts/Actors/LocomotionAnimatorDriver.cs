@@ -3,12 +3,12 @@ using UnityEngine;
 namespace Actors
 {
     /// <summary>
-    /// Traduce el desplazamiento real del Player a un parametro para el blend tree.
+    /// Traduce el desplazamiento real del actor a un parametro para el blend tree.
     /// Mide la posicion en vez de escuchar a las estrategias de Movement: asi no importa
-    /// si el movimiento viene de Walk, Run o de un comando nuevo, la animacion acompana igual.
+    /// si el movimiento viene de Walk, Run, de un comando nuevo o de una IA, la animacion
+    /// acompana igual.
     /// </summary>
-    [RequireComponent(typeof(Transform))]
-    public class PlayerAnimatorDriver : MonoBehaviour
+    public class LocomotionAnimatorDriver : MonoBehaviour
     {
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
