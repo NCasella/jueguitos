@@ -90,7 +90,7 @@ namespace JueguitosEditor
 
         private static ActorStats FindPlayerStats()
         {
-            var guid = AssetDatabase.FindAssets("t:ActorStats").FirstOrDefault();
+            var guid = AssetDatabase.FindAssets("t:PlayerStats").FirstOrDefault();
             return guid == null ? null : AssetDatabase.LoadAssetAtPath<ActorStats>(AssetDatabase.GUIDToAssetPath(guid));
         }
 

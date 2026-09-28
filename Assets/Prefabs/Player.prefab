@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d893638a746a1934eb02330032d922a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Run
-  _stats: {fileID: 11400000, guid: 9739bb62449a32b43b86af9453bc3d91, type: 2}
+  _stats: {fileID: 11400000, guid: f6335cb2fb5c21749894d7e47f721b6b, type: 2}
 --- !u!114 &5488661018209141962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dc9f1d40a8cb6e4fbab635c845d529a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Walk
-  _stats: {fileID: 11400000, guid: 9739bb62449a32b43b86af9453bc3d91, type: 2}
+  _stats: {fileID: 11400000, guid: f6335cb2fb5c21749894d7e47f721b6b, type: 2}
 --- !u!114 &642394049227709013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137,7 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2106a16b90edd504cbc93a6f89971158, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turn
-  _stats: {fileID: 11400000, guid: 9739bb62449a32b43b86af9453bc3d91, type: 2}
+  _stats: {fileID: 11400000, guid: f6335cb2fb5c21749894d7e47f721b6b, type: 2}
 --- !u!114 &7426580669064662649
 MonoBehaviour:
   m_ObjectHideFlags: 0

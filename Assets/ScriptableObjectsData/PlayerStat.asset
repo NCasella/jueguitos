@@ -9,12 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a762b7d182e94610bebd8a1dda43aa2e, type: 3}
-  m_Name: ActorStat
-  m_EditorClassIdentifier: Assembly-CSharp::ActorStats
+  m_Script: {fileID: 11500000, guid: 80360665b0cde9240bb58c65a896d459, type: 3}
+  m_Name: PlayerStat
+  m_EditorClassIdentifier: Assembly-CSharp::Flyweight.PlayerStats
   _actorStruct:
     MaxLife: 100
-    MaxShield: 0
     WalkSpeed: 1.4
     RunSpeed: 5
     TurnSpeed: 150
+  _hurtSound: {fileID: 0}
+  _deathSound: {fileID: 0}
