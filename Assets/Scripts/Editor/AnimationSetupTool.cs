@@ -1,6 +1,6 @@
-using System.Linq;
 using Actors;
 using Flyweight;
+using Movement;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
@@ -16,8 +16,7 @@ namespace JueguitosEditor
     {
         private const string CharacterGuid = "60482a7a49ad94cf9b0f06bfdaeb0592"; // Business_Man.fbx
         private const string AnimationsFolder = "Assets/Animations/Character";
-        private const string ControllerPath = "Assets/Animations/Character/PlayerLocomotion.controller";
-        private const string SpeedParam = "Speed";
+        private const string ControllerPath = AnimationsFolder + "/PlayerLocomotion.controller";
 
         private const string IdleClip = "Rifle Idle";
         private const string WalkClip = "Rifle Walk";
@@ -27,107 +26,40 @@ namespace JueguitosEditor
         private static void Setup()
         {
             var characterPath = AssetDatabase.GUIDToAssetPath(CharacterGuid);
-            var avatar = AssetDatabase.LoadAllAssetsAtPath(characterPath).OfType<Avatar>().FirstOrDefault();
-            if (avatar == null)
+            if (LocomotionSetup.FindAvatar(characterPath) == null)
             {
                 Debug.LogError("[Anim] El Business_Man no tiene Avatar. Corre primero 'Montar personaje y armas'.");
                 return;
             }
 
             foreach (var name in new[] { IdleClip, WalkClip, RunClip })
-                if (!ImportAsHumanoid($"{AnimationsFolder}/{name}.fbx", name)) return;
+                if (!LocomotionSetup.ImportClipAsHumanoid(ClipPath(name), name)) return;
 
             var stats = FindPlayerStats();
             var walkSpeed = stats != null ? stats.WalkSpeed : 5f;
             var runSpeed = stats != null ? stats.RunSpeed : 10f;
 
-            var controller = BuildController(walkSpeed, runSpeed);
+            var controller = LocomotionSetup.BuildBlendTree(ControllerPath,
+                LocomotionSetup.LoadClip(ClipPath(IdleClip)),
+                LocomotionSetup.LoadClip(ClipPath(WalkClip)),
+                LocomotionSetup.LoadClip(ClipPath(RunClip)),
+                walkSpeed, runSpeed);
+
             if (controller == null) return;
 
             WireUpScene(controller);
 
-            Debug.Log($"[Anim] Listo. Blend tree '{SpeedParam}': 0 = Idle, {walkSpeed} = Walk, {runSpeed} = Run.");
+            Debug.Log($"[Anim] Listo. Blend tree '{LocomotionSetup.SpeedParam}': " +
+                      $"0 = Idle, {walkSpeed} = Walk, {runSpeed} = Run.");
         }
 
-        /// <summary>
-        /// Cada clip genera su propio Avatar en vez de copiar el del personaje. 'Copy From Other'
-        /// exige que los transforms se llamen igual, y Mixamo usa 'mixamorig:Hips' contra el 'Hips'
-        /// del Business_Man. Con dos Avatares humanoides Unity retargetea solo, que es para lo que existe.
-        /// </summary>
-        private static bool ImportAsHumanoid(string path, string clipName)
-        {
-            if (AssetImporter.GetAtPath(path) is not ModelImporter importer)
-            {
-                Debug.LogError($"[Anim] No encontre '{path}'.");
-                return false;
-            }
-
-            importer.animationType = ModelImporterAnimationType.Human;
-            importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-            importer.sourceAvatar = null;
-            importer.materialImportMode = ModelImporterMaterialImportMode.None;
-            importer.SaveAndReimport();
-
-            // Recien despues del reimport el importer expone los clips con el rig ya resuelto.
-            var clips = importer.defaultClipAnimations;
-            if (clips.Length == 0)
-            {
-                // Asignar un array vacio a clipAnimations borraria los clips en vez de dejarlos como estan.
-                Debug.LogError($"[Anim] '{path}' se importo sin clips. Revisa que sea un FBX de animacion.");
-                return false;
-            }
-
-            // Sin loopTime los clips se cortan y el personaje se congela al final del primer ciclo.
-            for (var i = 0; i < clips.Length; i++)
-            {
-                clips[i].name = clipName;
-                clips[i].loopTime = true;
-            }
-            importer.clipAnimations = clips;
-            importer.SaveAndReimport();
-            return true;
-        }
+        private static string ClipPath(string name) => $"{AnimationsFolder}/{name}.fbx";
 
         private static ActorStats FindPlayerStats()
         {
-            var guid = AssetDatabase.FindAssets("t:ActorStats").FirstOrDefault();
-            return guid == null ? null : AssetDatabase.LoadAssetAtPath<ActorStats>(AssetDatabase.GUIDToAssetPath(guid));
-        }
-
-        private static AnimatorController BuildController(float walkSpeed, float runSpeed)
-        {
-            var idle = LoadClip(IdleClip);
-            var walk = LoadClip(WalkClip);
-            var run = LoadClip(RunClip);
-            if (idle == null || walk == null || run == null) return null;
-
-            AssetDatabase.DeleteAsset(ControllerPath);
-            var controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
-            controller.AddParameter(SpeedParam, AnimatorControllerParameterType.Float);
-
-            controller.CreateBlendTreeInController("Locomotion", out var tree);
-            tree.blendType = BlendTreeType.Simple1D;
-            tree.blendParameter = SpeedParam;
-            tree.useAutomaticThresholds = false;
-
-            tree.AddChild(idle, 0f);
-            tree.AddChild(walk, walkSpeed);
-            tree.AddChild(run, runSpeed);
-
-            EditorUtility.SetDirty(controller);
-            AssetDatabase.SaveAssets();
-            return controller;
-        }
-
-        private static AnimationClip LoadClip(string name)
-        {
-            var path = $"{AnimationsFolder}/{name}.fbx";
-            var clip = AssetDatabase.LoadAllAssetsAtPath(path)
-                .OfType<AnimationClip>()
-                .FirstOrDefault(c => !c.name.StartsWith("__preview__"));
-
-            if (clip == null) Debug.LogError($"[Anim] '{path}' no expuso ningun AnimationClip.");
-            return clip;
+            var player = GameObject.Find("Player");
+            var walk = player == null ? null : player.GetComponent<Walk>();
+            return walk == null ? null : walk.Stats;
         }
 
         private static void WireUpScene(AnimatorController controller)
@@ -141,17 +73,10 @@ namespace JueguitosEditor
                 return;
             }
 
-            var animator = visual.GetComponent<Animator>();
-            if (animator != null)
-            {
-                Undo.RecordObject(animator, "Configurar animaciones");
-                animator.runtimeAnimatorController = controller;
-                // El movimiento es por transform.Translate; con root motion las dos cosas se pelean.
-                animator.applyRootMotion = false;
-            }
+            LocomotionSetup.Attach(controller, visual);
 
-            if (player.GetComponent<PlayerAnimatorDriver>() == null)
-                Undo.AddComponent<PlayerAnimatorDriver>(player);
+            if (player.GetComponent<LocomotionAnimatorDriver>() == null)
+                Undo.AddComponent<LocomotionAnimatorDriver>(player);
 
             EditorSceneManager.MarkSceneDirty(player.scene);
         }
