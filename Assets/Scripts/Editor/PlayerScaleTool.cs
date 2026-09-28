@@ -1,4 +1,5 @@
 using System.Linq;
+using Actors;
 using Flyweight;
 using Movement;
 using UnityEditor;
@@ -79,8 +80,8 @@ namespace JueguitosEditor
 
         private static void FixStats(GameObject player)
         {
-            var walk = player.GetComponent<Walk>();
-            var stats = walk == null ? null : walk.Stats;
+            var actor = player.GetComponent<Actor>();
+            var stats = actor == null ? null : actor.Stats;
             if (stats == null) return;
 
             var so = new SerializedObject(stats);

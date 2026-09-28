@@ -1,3 +1,4 @@
+using Actors;
 using Inventory;
 using UnityEngine;
 
@@ -8,7 +9,11 @@ namespace Inventory.Items
     {
         [SerializeField] private Item _definition;
 
-        private void OnTriggerEnter(Collider other) => Interact(other);
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.GetComponentInParent<Player>() == null) return;
+            Interact(other);
+        }
 
         public void Interact(Collider collider)
         {

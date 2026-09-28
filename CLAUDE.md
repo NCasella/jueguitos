@@ -173,3 +173,18 @@ record it here so the doc stays the source of truth.
   pathfinding: where a wall sits between two waypoints, the fix is another
   waypoint. `FollowerSetupTool` seeds the route from the ground-floor `CameraZone`
   volumes at tool time only — nothing at runtime depends on camera zones.
+- **`Actor` is the entity and the single stats owner.** `Actor` is the abstract root
+  every actor entity derives from (`Player`, `Follower`); it holds the one
+  `[SerializeField] ActorStats _stats` for that actor and exposes the shared parts
+  (`Stats`, its `IDamageable Life`). Each subclass adds its own (`Player` → `Aim`,
+  `Equipment`; `Follower` casts `Stats` to `EnemyStats` for attack tuning). Movement
+  and life *components* (`Movement`, `Turn`, `BasicLife`) are parts an actor owns, not
+  actors — they never inherit `Actor` and never carry their own stats; they read
+  `GetComponentInParent<Actor>().Stats`. So a movement/life component only works under
+  an `Actor`. Stats stay data-driven in the `ActorStats` assets; the entity just owns
+  the single reference.
+- **Triggers identify the player by the `Player` type, never a tag.** A volume that
+  should react only to the player (`CameraZone`, `ItemPickup`) filters with
+  `other.GetComponentInParent<Player>()`, not a string tag or layer. This keeps
+  bullets and enemies — which also carry colliders — from tripping camera swaps or
+  pickups.

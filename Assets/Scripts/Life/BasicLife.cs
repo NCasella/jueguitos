@@ -4,11 +4,15 @@ using UnityEngine;
 
 namespace Life
 {
-    public class BasicLife:Actor, IDamageable
+    public class BasicLife:MonoBehaviour, IDamageable
     {
+        private Actor _actor;
+
         public int Life => _life;
         [SerializeField]private int _life;
-        public int MaxLife => Stats.MaxLife;
+        public int MaxLife => _actor.Stats.MaxLife;
+
+        private void Awake() => _actor = GetComponentInParent<Actor>();
 
         public virtual void ApplyDamage(int damage)
         {

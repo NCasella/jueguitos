@@ -1,3 +1,4 @@
+using Actors;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -14,6 +15,7 @@ namespace Cameras
 
         private void OnTriggerEnter(Collider other)
         {
+            if (other.GetComponentInParent<Player>() == null) return;
             if (_active == this) return;
             if (_active != null) _active.Deactivate();
 

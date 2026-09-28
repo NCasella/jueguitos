@@ -13,8 +13,7 @@ namespace PlayerInput
     public class PlayerInputManager : MovementInputManager
     {
         [Header("REFERENCES")]
-        [SerializeField] private Equipment _equipment;
-        [SerializeField] private AimState _aimState;
+        [SerializeField] private Player _player;
 
         private IMovable _turn;
 
@@ -43,7 +42,7 @@ namespace PlayerInput
             base.Start();
 
             _turn = GetComponent<Turn>();
-            if (_aimState == null) _aimState = GetComponentInParent<AimState>();
+            if (_player == null) _player = GetComponentInParent<Player>();
 
             _moveMapping = new Dictionary<KeyCode, Func<Vector3>>
             {
@@ -66,22 +65,25 @@ namespace PlayerInput
 
             UpdateRunToggle();
 
-            bool aiming = _equipment != null && _equipment.ActiveGun != null && Input.GetKey(_aim);
-            if (_aimState != null) _aimState.SetAiming(aiming);
+            var equipment = _player.Equipment;
+            var aim = _player.Aim;
+
+            bool aiming = equipment != null && equipment.ActiveGun != null && Input.GetKey(_aim);
+            if (aim != null) aim.SetAiming(aiming);
 
             if (aiming)
             {
                 float pitchDirection = (Input.GetKey(_moveForward) ? 1f : 0f) - (Input.GetKey(_moveBack) ? 1f : 0f);
-                if (_aimState != null) _aimState.AdjustPitch(pitchDirection, Time.deltaTime);
+                if (aim != null) aim.AdjustPitch(pitchDirection, Time.deltaTime);
             }
             else ProcessMovement(_moveMapping, ActiveMovement);
 
             ProcessMovement(_turnMapping, _turn);
 
-            if (_equipment != null && _equipment.ActiveGun != null)
+            if (equipment != null && equipment.ActiveGun != null)
             {
-                if (aiming && Input.GetKeyDown(_attack)) EventQueueManager.instance.AddCommand(_equipment.AttackCommand);
-                if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(_equipment.ReloadCommand);
+                if (aiming && Input.GetKeyDown(_attack)) EventQueueManager.instance.AddCommand(equipment.AttackCommand);
+                if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(equipment.ReloadCommand);
             }
 
             float scroll = Input.GetAxis("Mouse ScrollWheel");

@@ -1,24 +1,16 @@
-using UnityEngine;
 using Actors;
+using UnityEngine;
 
 namespace Movement
 {
-    public class Turn : Actor, IMovable
+    public class Turn : MonoBehaviour, IMovable
     {
-        public float Speed =>Stats.TurnSpeed;
-        // Start is called onc  Behaviour is created
-        void Start()
-        {
+        private Actor _actor;
 
-        }
-        public void Move(Vector3 direction){
-            //transform.position+=direction*Time.deltaTime*_speed
-            transform.Rotate(direction*Time.deltaTime*Speed);
-        }
-        // Update is called once per frame
-        void Update()
-        {
+        public float Speed => _actor.Stats.TurnSpeed;
 
-        }
+        private void Awake() => _actor = GetComponentInParent<Actor>();
+
+        public void Move(Vector3 direction) => transform.Rotate(direction * Time.deltaTime * Speed);
     }
 }
