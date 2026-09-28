@@ -1,4 +1,4 @@
-using Strategy.Movement;
+using Movement;
 using UnityEngine;
 
 namespace Actors.AI

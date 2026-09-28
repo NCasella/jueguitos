@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using Actors;
 using Actors.AI;
-using Manager;
-using Strategy.Movement;
+using Cameras;
+using Flyweight;
+using Movement;
+using PlayerInput;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

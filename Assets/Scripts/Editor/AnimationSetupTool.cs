@@ -1,6 +1,6 @@
 using Actors;
-using Strategy.Movement;
 using Flyweight;
+using Movement;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
