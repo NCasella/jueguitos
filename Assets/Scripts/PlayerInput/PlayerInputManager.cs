@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Actors;
 using Commands;
 using Core;
 using Inventory;
@@ -13,6 +14,7 @@ namespace PlayerInput
     {
         [Header("REFERENCES")]
         [SerializeField] private Equipment _equipment;
+        [SerializeField] private AimState _aimState;
 
         private IMovable _turn;
 
@@ -25,6 +27,7 @@ namespace PlayerInput
 
         [Header("KEY BINDING - WEAPONS")]
         [SerializeField] private KeyCode _attack = KeyCode.Mouse0;
+        [SerializeField] private KeyCode _aim = KeyCode.Mouse1;
         [SerializeField] private KeyCode _reload = KeyCode.R;
 
         [SerializeField] private KeyCode _nextItem = KeyCode.E;
@@ -40,6 +43,7 @@ namespace PlayerInput
             base.Start();
 
             _turn = GetComponent<Turn>();
+            if (_aimState == null) _aimState = GetComponentInParent<AimState>();
 
             _moveMapping = new Dictionary<KeyCode, Func<Vector3>>
             {
@@ -61,12 +65,22 @@ namespace PlayerInput
             if (!IsActive) return;
 
             UpdateRunToggle();
-            ProcessMovement(_moveMapping, ActiveMovement);
+
+            bool aiming = _equipment != null && _equipment.ActiveGun != null && Input.GetKey(_aim);
+            if (_aimState != null) _aimState.SetAiming(aiming);
+
+            if (aiming)
+            {
+                float pitchDirection = (Input.GetKey(_moveForward) ? 1f : 0f) - (Input.GetKey(_moveBack) ? 1f : 0f);
+                if (_aimState != null) _aimState.AdjustPitch(pitchDirection, Time.deltaTime);
+            }
+            else ProcessMovement(_moveMapping, ActiveMovement);
+
             ProcessMovement(_turnMapping, _turn);
 
             if (_equipment != null && _equipment.ActiveGun != null)
             {
-                if (Input.GetMouseButtonDown(0)) EventQueueManager.instance.AddCommand(_equipment.AttackCommand);
+                if (aiming && Input.GetKeyDown(_attack)) EventQueueManager.instance.AddCommand(_equipment.AttackCommand);
                 if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(_equipment.ReloadCommand);
             }
 

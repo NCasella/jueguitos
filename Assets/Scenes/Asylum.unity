@@ -1125,6 +1125,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 305752574}
+  - component: {fileID: 305752575}
   m_Layer: 0
   m_Name: BulletGroup
   m_TagString: Untagged
@@ -1147,6 +1148,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &305752575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305752573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 626f8b7e1ffce49aa83988f873b3a847, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.LocomotionAnimatorDriver
+  _animator: {fileID: 0}
+  _damping: 0.1
 --- !u!1 &324966174 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604842677050445880, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -1282,6 +1297,32 @@ Transform:
   - {fileID: 1908463015}
   m_Father: {fileID: 1562904218}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &381606368 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3457259656627402897, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
+  m_PrefabInstance: {fileID: 1412483704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &381606369 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2644026379303182891, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
+  m_PrefabInstance: {fileID: 1412483704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &381606371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381606368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d5e1a495edce2044b6218d54ef1584f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AimIKDriver
+  _aim: {fileID: 2069956430}
+  _origin: {fileID: 1259199061}
+  _weightSpeed: 8
+  _twoHanded: 1
 --- !u!1 &388458829
 GameObject:
   m_ObjectHideFlags: 0
@@ -3353,6 +3394,52 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!1 &1259199060
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1259199061}
+  - component: {fileID: 1259199062}
+  m_Layer: 0
+  m_Name: AimAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1259199061
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1259199060}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.27, y: 1.524, z: -0.101}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 381606369}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1259199062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1259199060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 626f8b7e1ffce49aa83988f873b3a847, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.LocomotionAnimatorDriver
+  _animator: {fileID: 0}
+  _damping: 0.1
 --- !u!1 &1283545470 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604516355249169868, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -3827,6 +3914,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6371958761760868368, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1762311730}
+    - targetCorrespondingSourceObject: {fileID: 2644026379303182891, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1259199061}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2245532985468932569, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
       insertIndex: -1
@@ -3840,6 +3930,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2245532985468932569, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2069956418}
+    - targetCorrespondingSourceObject: {fileID: 2245532985468932569, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2069956429}
+    - targetCorrespondingSourceObject: {fileID: 2245532985468932569, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2069956430}
+    - targetCorrespondingSourceObject: {fileID: 3457259656627402897, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 381606371}
   m_SourcePrefab: {fileID: 100100000, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
 --- !u!1 &1476494918 stripped
 GameObject:
@@ -4529,7 +4628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20722b7560a84f6197267237869db15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.Follower
-  _stats: {fileID: 0}
+  _stats: {fileID: 11400000, guid: d54f725666e72e3439546b7a84920779, type: 2}
   _prey: {fileID: 2069956404}
   _facingTolerance: 5
   _memory: 4
@@ -6720,6 +6819,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Manager.Equipment
   _socket: {fileID: 589758533}
+--- !u!114 &2069956429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069956394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2df007e435961434985c3f6ad29d22ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AimAnimatorDriver
+  _animator: {fileID: 0}
+  _aim: {fileID: 0}
+  _aimLayer: Aim
+  _blendSpeed: 8
+--- !u!114 &2069956430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069956394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf4b223e6c7c36a41ae3dbbe79a3e331, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AimState
+  _pitchRange: 45
+  _pitchSpeed: 90
 --- !u!1 &2078901030 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604734880227944132, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
