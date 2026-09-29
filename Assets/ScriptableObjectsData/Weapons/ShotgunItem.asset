@@ -19,3 +19,4 @@ MonoBehaviour:
   _autoUseOnPickup: 0
   _consumeOnUse: 1
   _gunPrefab: {fileID: 618692788415342473, guid: 184ea0149c602954b967dbff014b9cda, type: 3}
+  _ammo: {fileID: 11400000, guid: c428f35403315764296c5e9f2b8e78a3, type: 2}
