@@ -173,3 +173,18 @@ record it here so the doc stays the source of truth.
   pathfinding: where a wall sits between two waypoints, the fix is another
   waypoint. `FollowerSetupTool` seeds the route from the ground-floor `CameraZone`
   volumes at tool time only — nothing at runtime depends on camera zones.
+- **Brightness has three sources, not one.** The map's light comes from the 96
+  lamps, from skybox *ambient* (`AmbientMode.Skybox`, a flat fill that hits every
+  surface equally), and from skybox *reflections*. Dimming only the lamps leaves
+  the map grey instead of dark, so `LightingMoodTool` scales all three by one
+  factor. Emissive lamp materials are a fourth source it deliberately does not
+  touch — they are shared `.mat` assets, and materials are mode-specific.
+- **Light values stay authored where they are; mood is applied on top.** The 96
+  lights keep their authored intensities in `Asylum.prefab` and the tool writes
+  scene *instance* overrides derived from those values on every run — so it is
+  idempotent, "100%" is the undo, and the asset is never degraded. Do not bake a
+  mood into the prefab. Ambient and reflection baselines are constants in the tool
+  because `RenderSettings` has no prefab to derive them from, which means the
+  presets overwrite hand-tuning of those two. `Asylum.unity` has no lighting data
+  asset, so the Mixed lights behave as realtime and need no re-bake.
+  **Still open:** ambience is supposed to be per-world, and this dims both at once.
