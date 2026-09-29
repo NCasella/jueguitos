@@ -21,12 +21,12 @@ namespace Combat.Weapons
             }
         }
 
-        public override void Reload()
+        public override int Reload(int available)
         {
-            if (_bulletCount >= Capacity)
-                return;
+            if (_bulletCount >= Capacity || available <= 0) return 0;
             _bulletCount++;
             PlayReload();
+            return 1;
         }
     }
 }

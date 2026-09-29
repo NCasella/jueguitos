@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Core;
 using Inventory.Items;
+using UnityEngine;
 
 namespace Inventory
 {
@@ -20,7 +21,7 @@ namespace Inventory
         public int Capacity => _slots.Count;
         public int SelectedIndex { get; private set; }
 
-        public bool TryAdd(Item definition)
+        public bool TryAdd(Item definition, int amount = 1)
         {
             if (definition.Stackable)
             {
@@ -28,7 +29,7 @@ namespace Inventory
                 {
                     if (!slot.IsEmpty && slot.Definition == definition)
                     {
-                        slot.Add(1);
+                        slot.Add(amount);
                         Raise();
                         return true;
                     }
@@ -39,13 +40,36 @@ namespace Inventory
             {
                 if (slot.IsEmpty)
                 {
-                    slot.Set(definition, 1);
+                    slot.Set(definition, amount);
                     Raise();
                     return true;
                 }
             }
 
             return false;
+        }
+
+        public int CountOf(Item definition)
+        {
+            int total = 0;
+            foreach (var slot in _slots)
+                if (!slot.IsEmpty && slot.Definition == definition) total += slot.Count;
+            return total;
+        }
+
+        public void Consume(Item definition, int amount)
+        {
+            foreach (var slot in _slots)
+            {
+                if (amount <= 0) break;
+                if (slot.IsEmpty || slot.Definition != definition) continue;
+
+                int taken = Mathf.Min(slot.Count, amount);
+                slot.Remove(taken);
+                amount -= taken;
+            }
+
+            Raise();
         }
 
         public void Select(int index)

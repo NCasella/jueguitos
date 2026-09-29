@@ -13,7 +13,7 @@ namespace Combat.Weapons
         int BulletsPerFire{get;}
 
         void Attack();
-        void Reload();
+        int Reload(int available);
        void Equip();
        void Unequip();
        // void Pickup();

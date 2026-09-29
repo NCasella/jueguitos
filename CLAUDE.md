@@ -188,3 +188,17 @@ record it here so the doc stays the source of truth.
   `other.GetComponentInParent<Player>()`, not a string tag or layer. This keeps
   bullets and enemies — which also carry colliders — from tripping camera swaps or
   pickups.
+- **Ammo is an item; the reload seam spans gun and inventory.** Spare rounds are a
+  stackable `AmmoItem` in the world's `PlayerInventory` — the slot `Count` *is* the
+  reserve. A `WeaponItem` names the `AmmoItem` it consumes (direct reference, no type
+  tag); `Gun` stays ignorant of items. Reload is mediated by `Equipment`, behind the
+  `IEquipment` abstraction (in `Inventory`, with its implementer) that `Player` and
+  the commands depend on: `Equipment.ReloadWeapon()` reads the reserve, calls
+  `IGun.Reload(int available)` — which loads `min(magazine space, available)` and
+  *returns the rounds consumed* — then `Consume`s exactly that many from the reserve,
+  so a short reserve yields a partial reload. `CmdReload` targets `IEquipment`, not
+  the gun; `IGun.Reload(int)` is the round-loading primitive, `ReloadWeapon()` the
+  whole-weapon action. Magazines start full
+  (`Gun` seeds `_bulletCount = Capacity` in `Awake`); firing an empty magazine does
+  nothing (manual reload only). Pickup bundle size lives on the `ItemPickup`
+  (`_amount`), threaded through `Collect`/`TryAdd`.

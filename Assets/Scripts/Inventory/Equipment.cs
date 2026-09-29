@@ -7,19 +7,22 @@ using UnityEngine;
 
 namespace Inventory
 {
-    public class Equipment : MonoBehaviour
+    public class Equipment : MonoBehaviour, IEquipment
     {
         [SerializeField] private Transform _socket;
 
         private readonly Dictionary<WeaponItem, Gun> _instances = new();
 
-        public Gun ActiveGun { get; private set; }
-        public CmdAttack AttackCommand { get; private set; }
-        public CmdReload ReloadCommand { get; private set; }
+        private WeaponItem _activeWeapon;
+
+        public IGun ActiveGun { get; private set; }
+        public ICommand AttackCommand { get; private set; }
+        public ICommand ReloadCommand { get; private set; }
 
         private void Start()
         {
             ActionsManager.instance.OnInventoryChanged += HandleInventoryChanged;
+            ReloadCommand = new CmdReload(this);
 
             var bag = InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
             Preload(bag);
@@ -58,8 +61,8 @@ namespace Inventory
             Holster();
             gun.Equip();
             ActiveGun = gun;
+            _activeWeapon = weapon;
             AttackCommand = new CmdAttack(gun);
-            ReloadCommand = new CmdReload(gun);
         }
 
         private void Holster()
@@ -67,8 +70,20 @@ namespace Inventory
             if (ActiveGun == null) return;
             ActiveGun.Unequip();
             ActiveGun = null;
+            _activeWeapon = null;
             AttackCommand = null;
-            ReloadCommand = null;
+        }
+
+        public void ReloadWeapon()
+        {
+            if (ActiveGun == null || _activeWeapon == null || _activeWeapon.Ammo == null) return;
+
+            var bag = InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
+            int available = bag.CountOf(_activeWeapon.Ammo);
+            if (available <= 0) return;
+
+            int used = ActiveGun.Reload(available);
+            if (used > 0) bag.Consume(_activeWeapon.Ammo, used);
         }
 
         private void HandleInventoryChanged(GameMode mode, PlayerInventory inventory)

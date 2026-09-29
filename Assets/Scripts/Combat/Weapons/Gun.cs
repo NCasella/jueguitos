@@ -29,12 +29,14 @@ namespace Combat.Weapons
         protected void PlayReload() => AudioManager.instance.Play(_stats.ReloadSound, transform.position);
 
         public virtual void Attack() => PlayShoot();
-        public virtual void Reload()
+        public virtual int Reload(int availableBullets)
         {
-            if(_bulletCount >= Capacity)
-                return;
-            _bulletCount = Capacity;
+            int need = Capacity - _bulletCount;
+            if (need <= 0 || availableBullets <= 0) return 0;
+            int loaded = Mathf.Min(need, availableBullets);
+            _bulletCount += loaded;
             PlayReload();
+            return loaded;
         }
 
         public void Equip() => gameObject.SetActive(true);
@@ -67,15 +69,7 @@ namespace Combat.Weapons
         public void Pickup(){}
         public void Drop(){}
         public void Sell(){}
-        void Start()
-        {
 
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
+        private void Awake() => _bulletCount = Capacity;
     }
 }

@@ -39,7 +39,7 @@ namespace Inventory
 
         public PlayerInventory GetBag(GameMode mode) => _bags[mode];
 
-        public bool Collect(Item definition)
+        public bool Collect(Item definition, int amount = 1)
         {
             if (definition.AutoUseOnPickup)
             {
@@ -47,7 +47,7 @@ namespace Inventory
                 return true;
             }
 
-            return _bags[definition.Scope].TryAdd(definition);
+            return _bags[definition.Scope].TryAdd(definition, amount);
         }
     }
 }
