@@ -3903,6 +3903,10 @@ PrefabInstance:
       propertyPath: _equipment
       value: 
       objectReference: {fileID: 2069956418}
+    - target: {fileID: 8237465451905235025, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4355485dda52244b792ea431ad2a5fcf, type: 2}
     - target: {fileID: 8822791169673552195, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
       propertyPath: _item
       value: 
@@ -4644,7 +4648,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2106a16b90edd504cbc93a6f89971158, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turn
-  _stats: {fileID: 11400000, guid: d54f725666e72e3439546b7a84920779, type: 2}
 --- !u!114 &1681587648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4657,7 +4660,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d893638a746a1934eb02330032d922a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Run
-  _stats: {fileID: 11400000, guid: d54f725666e72e3439546b7a84920779, type: 2}
 --- !u!114 &1681587649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4670,7 +4672,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dc9f1d40a8cb6e4fbab635c845d529a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Strategy.Movement.Walk
-  _stats: {fileID: 11400000, guid: d54f725666e72e3439546b7a84920779, type: 2}
 --- !u!114 &1681587650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5499,7 +5500,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2106a16b90edd504cbc93a6f89971158, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement.Turn
-  _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
 --- !u!114 &1907729153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5512,7 +5512,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d893638a746a1934eb02330032d922a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement.Run
-  _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
 --- !u!114 &1907729154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5525,7 +5524,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dc9f1d40a8cb6e4fbab635c845d529a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement.Walk
-  _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
 --- !u!114 &1907729155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5538,7 +5536,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4faa119377b4a6bab1b1e618a5c3339, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Life.BasicLife
-  _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
   _life: 100
 --- !u!65 &1907729156
 BoxCollider:
