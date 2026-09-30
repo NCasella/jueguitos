@@ -23,6 +23,12 @@ namespace Inventory
             if (Count <= 0) Clear();
         }
 
+        public void Remove(int amount)
+        {
+            Count -= amount;
+            if (Count <= 0) Clear();
+        }
+
         public void Clear()
         {
             Definition = null;

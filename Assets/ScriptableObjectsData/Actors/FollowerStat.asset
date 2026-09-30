@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a64ccfd9af342c48b4a8e41b820d0fe, type: 3}
+  m_Name: FollowerStat
+  m_EditorClassIdentifier: Assembly-CSharp::Flyweight.EnemyStats
+  _actorStruct:
+    MaxLife: 100
+    WalkSpeed: 1.4
+    RunSpeed: 5
+    TurnSpeed: 220
+  _hurtSound: {fileID: 0}
+  _deathSound: {fileID: 0}
+  _enemyStruct:
+    DetectionRadius: 1
+    AttackRange: 1
+    AttackDamage: 25
+    AttackCooldown: 5

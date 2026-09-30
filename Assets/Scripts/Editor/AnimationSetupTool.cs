@@ -58,8 +58,8 @@ namespace JueguitosEditor
         private static ActorStats FindPlayerStats()
         {
             var player = GameObject.Find("Player");
-            var walk = player == null ? null : player.GetComponent<Walk>();
-            return walk == null ? null : walk.Stats;
+            var actor = player == null ? null : player.GetComponent<Actor>();
+            return actor == null ? null : actor.Stats;
         }
 
         private static void WireUpScene(AnimatorController controller)

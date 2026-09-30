@@ -1,4 +1,5 @@
 using UnityEngine;
+using Combat.Weapons.Bullets;
 
 
 
@@ -14,6 +15,7 @@ namespace Combat.Weapons
                 for(int i=0; i< BulletsPerFire; i++)
                 {
                 GameObject bullet=Instantiate(Bullet,transform.position+transform.forward*i*0.5f*_bulletsDistance ,transform.rotation, Parent);
+                bullet.GetComponent<IBullet>().SetGunOwner(this);
                 _bulletCount--;
                 }
                 base.Attack();

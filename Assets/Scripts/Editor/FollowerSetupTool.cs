@@ -72,13 +72,16 @@ namespace JueguitosEditor
             ConfigureController(follower);
             GetOrAdd<Gravity>(follower);
 
-            Assign(GetOrAdd<Walk>(follower), "_stats", stats);
-            Assign(GetOrAdd<Run>(follower), "_stats", stats);
-            Assign(GetOrAdd<Turn>(follower), "_stats", stats);
+            GetOrAdd<Walk>(follower);
+            GetOrAdd<Run>(follower);
+            GetOrAdd<Turn>(follower);
 
             SetupVision(GetOrAdd<ConeVision>(follower));
             AssignWaypoints(GetOrAdd<PatrolRoute>(follower), route);
-            Assign(GetOrAdd<Follower>(follower), "_prey", player.transform);
+
+            var followerComponent = GetOrAdd<Follower>(follower);
+            Assign(followerComponent, "_stats", stats);
+            Assign(followerComponent, "_prey", player.transform);
 
             SetupAnimations(visual, stats);
             Assign(GetOrAdd<LocomotionAnimatorDriver>(follower), "_animator", visual.GetComponent<Animator>());

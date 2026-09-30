@@ -1,20 +1,25 @@
+using Audio;
 using UnityEngine;
 
 namespace Flyweight
 {
-    [CreateAssetMenu(fileName = "ActorStat", menuName = "Stats/Actor", order = 0)]
-    public class ActorStats : ScriptableObject
+    public abstract class ActorStats : ScriptableObject
     {
         [SerializeField] private ActorStruct _actorStruct;
+        [SerializeField] private SoundEvent _hurtSound;
+        [SerializeField] private SoundEvent _deathSound;
 
         // Life
         public int MaxLife => _actorStruct.MaxLife;
-        public int MaxShield => _actorStruct.MaxShield;
 
         // Movimiento
         public float WalkSpeed => _actorStruct.WalkSpeed;
         public float RunSpeed => _actorStruct.RunSpeed;
         public float TurnSpeed => _actorStruct.TurnSpeed;
+
+        // SFX
+        public SoundEvent HurtSound => _hurtSound;
+        public SoundEvent DeathSound => _deathSound;
     }
 
     [System.Serializable]
@@ -22,7 +27,6 @@ namespace Flyweight
     {
         // Life
         public int MaxLife;
-        public int MaxShield;
 
         // Movimiento
         public float WalkSpeed;

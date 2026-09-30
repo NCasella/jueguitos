@@ -1,20 +1,18 @@
-﻿using UnityEngine;
+using Inventory;
+using UnityEngine;
+
 namespace Actors
 {
-
-    public class Player : MonoBehaviour
+    public class Player : Actor
     {
-        // Start is called before the first frame update
-        void Start()
-        {
-        
-        }
+        public AimState Aim { get; private set; }
+        public IEquipment Equipment { get; private set; }
 
-        // Update is called once per frame
-        void Update()
+        protected override void Awake()
         {
-        
+            base.Awake();
+            Aim = GetComponentInChildren<AimState>(true);
+            Equipment = GetComponentInChildren<IEquipment>(true);
         }
     }
-
 }

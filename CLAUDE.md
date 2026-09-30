@@ -188,3 +188,32 @@ record it here so the doc stays the source of truth.
   presets overwrite hand-tuning of those two. `Asylum.unity` has no lighting data
   asset, so the Mixed lights behave as realtime and need no re-bake.
   **Still open:** ambience is supposed to be per-world, and this dims both at once.
+- **`Actor` is the entity and the single stats owner.** `Actor` is the abstract root
+  every actor entity derives from (`Player`, `Follower`); it holds the one
+  `[SerializeField] ActorStats _stats` for that actor and exposes the shared parts
+  (`Stats`, its `IDamageable Life`). Each subclass adds its own (`Player` → `Aim`,
+  `Equipment`; `Follower` casts `Stats` to `EnemyStats` for attack tuning). Movement
+  and life *components* (`Movement`, `Turn`, `BasicLife`) are parts an actor owns, not
+  actors — they never inherit `Actor` and never carry their own stats; they read
+  `GetComponentInParent<Actor>().Stats`. So a movement/life component only works under
+  an `Actor`. Stats stay data-driven in the `ActorStats` assets; the entity just owns
+  the single reference.
+- **Triggers identify the player by the `Player` type, never a tag.** A volume that
+  should react only to the player (`CameraZone`, `ItemPickup`) filters with
+  `other.GetComponentInParent<Player>()`, not a string tag or layer. This keeps
+  bullets and enemies — which also carry colliders — from tripping camera swaps or
+  pickups.
+- **Ammo is an item; the reload seam spans gun and inventory.** Spare rounds are a
+  stackable `AmmoItem` in the world's `PlayerInventory` — the slot `Count` *is* the
+  reserve. A `WeaponItem` names the `AmmoItem` it consumes (direct reference, no type
+  tag); `Gun` stays ignorant of items. Reload is mediated by `Equipment`, behind the
+  `IEquipment` abstraction (in `Inventory`, with its implementer) that `Player` and
+  the commands depend on: `Equipment.ReloadWeapon()` reads the reserve, calls
+  `IGun.Reload(int available)` — which loads `min(magazine space, available)` and
+  *returns the rounds consumed* — then `Consume`s exactly that many from the reserve,
+  so a short reserve yields a partial reload. `CmdReload` targets `IEquipment`, not
+  the gun; `IGun.Reload(int)` is the round-loading primitive, `ReloadWeapon()` the
+  whole-weapon action. Magazines start full
+  (`Gun` seeds `_bulletCount = Capacity` in `Awake`); firing an empty magazine does
+  nothing (manual reload only). Pickup bundle size lives on the `ItemPickup`
+  (`_amount`), threaded through `Collect`/`TryAdd`.
