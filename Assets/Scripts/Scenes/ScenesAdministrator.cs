@@ -10,17 +10,12 @@ namespace Scenes
         // Pantallas
         private const string MENU = "Menu";
         private const string ENDGAME = "Endgame";
-        private const string RAKNING = "Ranking";
-        private const string INFO = "Info";
 
         // Niveles jugables
-        private const string LEVEL_1 = "Level_1";
-        private const string LEVEL_2 = "Level_2";
+        private const string ASYLUM = "Asylum";
 
         public void LoadMenu() => SceneManager.LoadScene(MENU);
-        public void LoadLevelOne() => SceneManager.LoadScene(LEVEL_1);
-        public void LoadRanking() => SceneManager.LoadScene(RAKNING);
-        public void LoadInfo() => SceneManager.LoadScene(INFO);
+        public void LoadAsylum() => SceneManager.LoadScene(ASYLUM);
         public void QuitGame() => Application.Quit();
     }
 }
