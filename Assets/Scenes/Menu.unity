@@ -272,7 +272,7 @@ GameObject:
   - component: {fileID: 682223919}
   - component: {fileID: 682223918}
   m_Layer: 0
-  m_Name: MusicManager
+  m_Name: Managers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -356,6 +356,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0db4b3dfd0414c69b91b9ba6170f6e3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenes.ScenesAdministrator
+  _request: {fileID: 11400000, guid: a50da17ef7cb85d4cbc2146e1e520bb7, type: 2}
 --- !u!1 &978790872
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,6 +754,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7606830332088751924, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.6999998
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1000,6 +1005,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4313601630811724743, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4313601630811724743, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 747165377}
@@ -1008,11 +1017,19 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4313601630811724743, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4313601630811724743, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: LoadAsylum
       objectReference: {fileID: 0}
     - target: {fileID: 4313601630811724743, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Scenes.ScenesAdministrator, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4313601630811724743, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: Scenes.ScenesAdministrator, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4313601630811724743, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
@@ -1098,6 +1115,10 @@ PrefabInstance:
     - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7606830332088751924, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.6999998
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

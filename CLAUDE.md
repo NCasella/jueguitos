@@ -226,3 +226,19 @@ record it here so the doc stays the source of truth.
   the emitter ignores clips below half weight. `LocomotionSetup.ImportClipAsHumanoid`
   reuses the importer's authored clip settings when they exist, so re-running a setup
   tool keeps the events.
+- **A heavy scene is loaded behind a loading scene; the caller names the
+  destination.** The loading scene exists to replace the freeze of a slow load (the
+  Asylum), so it is a per-destination choice, not a rule for every scene change: a
+  typed method on `ScenesAdministrator` either loads its scene directly or calls the
+  private `LoadWithScreen`. `LoadWithScreen` writes the destination into the
+  `SceneLoadRequest` ScriptableObject and loads the light `Async` scene;
+  `LoadScreenManager` there consumes the request, loads the destination with
+  `LoadSceneAsync`, and activates it once it is ready and a minimum display time has
+  passed. The request is runtime-only (`[NonSerialized]`, cleared when consumed), so
+  play sessions never dirty the asset; an empty request falls back to
+  `LoadScreenManager`'s serialized scene, which is what makes the loading scene
+  playable on its own. Scene names stay code-side consts, never Inspector strings.
+  The wait runs on unscaled time so a paused caller cannot stall it. The loading
+  screen is static: `LoadScreenManager` orchestrates only, and a progress display
+  would be a separate view component, not more code in the manager. Music stays
+  per-scene (`MusicManager` is not persistent), so a scene change is a hard cut.
