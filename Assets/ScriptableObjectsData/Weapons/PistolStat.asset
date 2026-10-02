@@ -21,3 +21,4 @@ MonoBehaviour:
     BulletsPerFire: 1
     ShootSound: {fileID: 11400000, guid: 110f4fab2caf2ef4faab33fab007070d, type: 2}
     ReloadSound: {fileID: 11400000, guid: 6699a1636c350fd4a87cf4f334ab57ee, type: 2}
+    DryFire: {fileID: 11400000, guid: 9077c72689c071e4aae3728368906965, type: 2}

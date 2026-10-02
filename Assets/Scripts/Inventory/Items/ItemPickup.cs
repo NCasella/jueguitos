@@ -1,4 +1,5 @@
 using Actors;
+using Audio;
 using Inventory;
 using UnityEngine;
 
@@ -18,7 +19,11 @@ namespace Inventory.Items
 
         public void Interact(Collider collider)
         {
-            if (InventoryManager.instance.Collect(_definition, _amount)) Destroy(gameObject);
+            if (InventoryManager.instance.Collect(_definition, _amount))
+            {
+                AudioManager.instance.Play(_definition.PickUpSound, transform.position);
+                Destroy(gameObject);
+            }
         }
     }
 }
