@@ -8,7 +8,7 @@ namespace Flyweight
         [SerializeField] private ActorStruct _actorStruct;
         [SerializeField] private SoundEvent _hurtSound;
         [SerializeField] private SoundEvent _deathSound;
-
+        [SerializeField] private SoundEvent _footstepSound;
         // Life
         public int MaxLife => _actorStruct.MaxLife;
 
@@ -20,6 +20,7 @@ namespace Flyweight
         // SFX
         public SoundEvent HurtSound => _hurtSound;
         public SoundEvent DeathSound => _deathSound;
+        public SoundEvent FootstepSound => _footstepSound;
     }
 
     [System.Serializable]

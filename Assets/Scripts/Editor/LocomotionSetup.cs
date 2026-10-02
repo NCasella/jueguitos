@@ -33,7 +33,8 @@ namespace JueguitosEditor
             importer.SaveAndReimport();
 
             // Recien despues del reimport el importer expone los clips con el rig ya resuelto.
-            var clips = importer.defaultClipAnimations;
+            var authoredClips = importer.clipAnimations;
+            var clips = authoredClips.Length > 0 ? authoredClips : importer.defaultClipAnimations;
             if (clips.Length == 0)
             {
                 // Asignar un array vacio a clipAnimations borraria los clips en vez de dejarlos como estan.

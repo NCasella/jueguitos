@@ -19,6 +19,7 @@ MonoBehaviour:
     TurnSpeed: 220
   _hurtSound: {fileID: 0}
   _deathSound: {fileID: 0}
+  _footstepSound: {fileID: 11400000, guid: 90f12632d67913d4b8306864338938a8, type: 2}
   _enemyStruct:
     DetectionRadius: 1
     AttackRange: 1

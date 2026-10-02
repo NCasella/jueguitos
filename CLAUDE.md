@@ -62,11 +62,11 @@ surrounding code, and do not propagate patterns that contradict it.
 
 `Assets/Scripts/` holds **only code** (`.cs`, and later `.asmdef`s). Authored
 ScriptableObject instances do **not** live under `Scripts/` — they go in
-`Assets/Scriptable Objects Data/`, organized by domain.
+`Assets/ScriptableObjectsData/`, organized by domain.
 
 Script *definitions* stay in `Scripts/` (e.g. `Scripts/Audio/SoundEvent.cs`);
 only the `.asset` instances live in the data folder. Imported media (raw
-`AudioClip`s, models, textures) stays in its media folder (`Sonidos/`, etc.); a
+`AudioClip`s, models, textures) stays in its media folder (`Audio/`, etc.); a
 `SoundEvent` references its clips by GUID across folders. Move and rename assets
 in the Unity Editor so references and `.meta` GUIDs are preserved.
 
@@ -217,3 +217,12 @@ record it here so the doc stays the source of truth.
   (`Gun` seeds `_bulletCount = Capacity` in `Awake`); firing an empty magazine does
   nothing (manual reload only). Pickup bundle size lives on the `ItemPickup`
   (`_amount`), threaded through `Collect`/`TryAdd`.
+- **Footsteps are timed by the animation; the sound belongs to the actor.** Each
+  locomotion clip carries `OnFootstep` Animation Events at its foot-plant frames,
+  authored in the FBX import settings. `FootstepEmitter` receives them, so it must
+  sit on the `Animator`'s GameObject (`Player/Visual`), and it plays
+  `ActorStats.FootstepSound` — the clip never names a sound, so actors sharing a clip
+  keep their own footsteps. A blend tree fires events from every weighted clip, so
+  the emitter ignores clips below half weight. `LocomotionSetup.ImportClipAsHumanoid`
+  reuses the importer's authored clip settings when they exist, so re-running a setup
+  tool keeps the events.
