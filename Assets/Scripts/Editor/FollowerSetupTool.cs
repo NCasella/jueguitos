@@ -32,7 +32,9 @@ namespace JueguitosEditor
         private const string WalkClipPath = "Assets/Animations/Character/Rifle Walk.fbx";
         private const string ControllerPath = "Assets/Animations/Zombie/FollowerLocomotion.controller";
 
-        private const string StatsFolder = "Assets/Scriptable Objects Data/Actors";
+        private const string DataRoot = "Assets/ScriptableObjectsData";
+        private const string StatsFolderName = "Actors";
+        private const string StatsFolder = DataRoot + "/" + StatsFolderName;
         private const string StatsPath = StatsFolder + "/FollowerStat.asset";
 
         private const float ControllerHeight = 1.8f;
@@ -202,15 +204,15 @@ namespace JueguitosEditor
             }
         }
 
-        private static ActorStats LoadOrCreateStats()
+        private static EnemyStats LoadOrCreateStats()
         {
-            var existing = AssetDatabase.LoadAssetAtPath<ActorStats>(StatsPath);
+            var existing = AssetDatabase.LoadAssetAtPath<EnemyStats>(StatsPath);
             if (existing != null) return existing;
 
             if (!AssetDatabase.IsValidFolder(StatsFolder))
-                AssetDatabase.CreateFolder("Assets/Scriptable Objects Data", "Actors");
+                AssetDatabase.CreateFolder(DataRoot, StatsFolderName);
 
-            var stats = ScriptableObject.CreateInstance<ActorStats>();
+            var stats = ScriptableObject.CreateInstance<EnemyStats>();
             AssetDatabase.CreateAsset(stats, StatsPath);
 
             var serialized = new SerializedObject(stats);

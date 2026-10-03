@@ -1,4 +1,5 @@
 using Movement;
+using UnityEngine;
 
 namespace Actors.AI
 {
@@ -7,6 +8,7 @@ namespace Actors.AI
         private readonly Steering _steering;
         private readonly PatrolRoute _route;
         private readonly IMovable _gait;
+        private float _resumeAt;
 
         public PatrolState(Steering steering, PatrolRoute route, IMovable gait)
         {
@@ -17,11 +19,17 @@ namespace Actors.AI
 
         public void Tick()
         {
-            if (!_route.HasWaypoints) return;
+            if (!_route.HasWaypoints || Time.time < _resumeAt) return;
 
             var destination = _route.Destination;
-            if (_steering.HasReached(destination, _route.ArriveRadius)) _route.Advance();
+            if (_steering.HasReached(destination, _route.ArriveRadius)) Arrive();
             else _steering.Seek(destination, _gait);
+        }
+
+        private void Arrive()
+        {
+            _resumeAt = Time.time + _route.StopDuration;
+            _route.Advance();
         }
     }
 }

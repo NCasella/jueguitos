@@ -12,6 +12,7 @@ namespace Actors.AI
         public float ArriveRadius => _arriveRadius;
         public bool HasWaypoints => _waypoints.Length > 0;
         public Vector3 Destination => _waypoints[_index].position;
+        public float StopDuration => _waypoints[_index].TryGetComponent<PatrolStop>(out var stop) ? stop.Duration : 0f;
 
         private int _index;
 
@@ -30,6 +31,7 @@ namespace Actors.AI
                 if (current == null) continue;
 
                 Gizmos.DrawWireSphere(current.position, _arriveRadius);
+                if (current.TryGetComponent<PatrolStop>(out _)) Gizmos.DrawSphere(current.position, _arriveRadius * 0.5f);
 
                 var next = _waypoints[(i + 1) % _waypoints.Length];
                 if (next != null) Gizmos.DrawLine(current.position, next.position);
