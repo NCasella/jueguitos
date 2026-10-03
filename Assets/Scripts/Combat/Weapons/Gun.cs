@@ -1,3 +1,4 @@
+using System;
 using Audio;
 using Flyweight;
 using UnityEngine;
@@ -18,7 +19,9 @@ namespace Combat.Weapons
         public int FireRate => _stats.FireRate;
         public bool QuickFiremode => _stats.QuickFireMod;
         public int BulletsPerFire=>_stats.BulletsPerFire;
-        [SerializeField] protected int _bulletCount;
+        [SerializeField] private int _bulletCount;
+        public int BulletCount => _bulletCount;
+        public event Action OnMagazineChanged;
 
         [Header("AGARRE")]
         [Tooltip("Punto por donde la mano toma el arma. Se alinea contra el WeaponSocket del personaje.")]
@@ -36,16 +39,22 @@ namespace Combat.Weapons
             }
             AudioManager.instance.Play(_stats.ShootSound, transform.position);
             FireMechanism();
-            _bulletCount--;
+            SetBulletCount(_bulletCount - 1);
         }
         public virtual int Reload(int availableBullets)
         {
             int need = Capacity - _bulletCount;
             if (need <= 0 || availableBullets <= 0) return 0;
             int loaded = Mathf.Min(need, availableBullets);
-            _bulletCount += loaded;
+            SetBulletCount(_bulletCount + loaded);
             PlayReload();
             return loaded;
+        }
+
+        protected void SetBulletCount(int count)
+        {
+            _bulletCount = count;
+            OnMagazineChanged?.Invoke();
         }
 
         protected abstract void FireMechanism();

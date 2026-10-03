@@ -8,7 +8,6 @@ namespace Combat.Weapons
         protected override void FireMechanism()
         {
             GameObject bullet=Instantiate(Bullet,transform.position,transform.rotation, Parent);
-            _bulletCount--; 
             bullet.GetComponent<IBullet>().SetGunOwner(this);
         }
 

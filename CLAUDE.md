@@ -242,3 +242,7 @@ record it here so the doc stays the source of truth.
   screen is static: `LoadScreenManager` orchestrates only, and a progress display
   would be a separate view component, not more code in the manager. Music stays
   per-scene (`MusicManager` is not persistent), so a scene change is a hard cut.
+- **The HUD is views over events.** A HUD view holds no gameplay state and never
+  polls: whoever owns a value exposes a change event on its own abstraction
+  (`IDamageable`, `IEquipment`, `IGun`), and the view subscribes to that object and
+  redraws from it. The owner never knows who listens.
