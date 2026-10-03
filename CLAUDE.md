@@ -62,11 +62,11 @@ surrounding code, and do not propagate patterns that contradict it.
 
 `Assets/Scripts/` holds **only code** (`.cs`, and later `.asmdef`s). Authored
 ScriptableObject instances do **not** live under `Scripts/` — they go in
-`Assets/Scriptable Objects Data/`, organized by domain.
+`Assets/ScriptableObjectsData/`, organized by domain.
 
 Script *definitions* stay in `Scripts/` (e.g. `Scripts/Audio/SoundEvent.cs`);
 only the `.asset` instances live in the data folder. Imported media (raw
-`AudioClip`s, models, textures) stays in its media folder (`Sonidos/`, etc.); a
+`AudioClip`s, models, textures) stays in its media folder (`Audio/`, etc.); a
 `SoundEvent` references its clips by GUID across folders. Move and rename assets
 in the Unity Editor so references and `.meta` GUIDs are preserved.
 
@@ -158,9 +158,9 @@ record it here so the doc stays the source of truth.
   `Follower` owns `IAIState` instances and one transition rule: `ConeVision` sees
   the prey, so chase; `_memory` seconds after losing sight, go back to patrolling.
   `PatrolState` walks a `PatrolRoute`, `ChaseState` runs at the prey. A new
-  behaviour is a new `IAIState`, not another branch. The follower has no life
-  component. Its speeds live in `Scriptable Objects Data/Actors/FollowerStat.asset`
-  so tuning it does not touch the Player's `ActorStat`.
+  behaviour is a new `IAIState`, not another branch. Its speeds live in
+  `ScriptableObjectsData/Actors/FollowerStat.asset` so tuning it does not touch the
+  Player's `ActorStat`.
 - **Animation follows measured displacement, never the AI or the input.**
   `LocomotionAnimatorDriver` (a rename of `PlayerAnimatorDriver` — it is not
   player-specific) feeds the blend tree's `Speed` from how far the transform
@@ -217,3 +217,28 @@ record it here so the doc stays the source of truth.
   (`Gun` seeds `_bulletCount = Capacity` in `Awake`); firing an empty magazine does
   nothing (manual reload only). Pickup bundle size lives on the `ItemPickup`
   (`_amount`), threaded through `Collect`/`TryAdd`.
+- **Footsteps are timed by the animation; the sound belongs to the actor.** Each
+  locomotion clip carries `OnFootstep` Animation Events at its foot-plant frames,
+  authored in the FBX import settings. `FootstepEmitter` receives them, so it must
+  sit on the `Animator`'s GameObject (`Player/Visual`), and it plays
+  `ActorStats.FootstepSound` — the clip never names a sound, so actors sharing a clip
+  keep their own footsteps. A blend tree fires events from every weighted clip, so
+  the emitter ignores clips below half weight. `LocomotionSetup.ImportClipAsHumanoid`
+  reuses the importer's authored clip settings when they exist, so re-running a setup
+  tool keeps the events.
+- **A heavy scene is loaded behind a loading scene; the caller names the
+  destination.** The loading scene exists to replace the freeze of a slow load (the
+  Asylum), so it is a per-destination choice, not a rule for every scene change: a
+  typed method on `ScenesAdministrator` either loads its scene directly or calls the
+  private `LoadWithScreen`. `LoadWithScreen` writes the destination into the
+  `SceneLoadRequest` ScriptableObject and loads the light `Async` scene;
+  `LoadScreenManager` there consumes the request, loads the destination with
+  `LoadSceneAsync`, and activates it once it is ready and a minimum display time has
+  passed. The request is runtime-only (`[NonSerialized]`, cleared when consumed), so
+  play sessions never dirty the asset; an empty request falls back to
+  `LoadScreenManager`'s serialized scene, which is what makes the loading scene
+  playable on its own. Scene names stay code-side consts, never Inspector strings.
+  The wait runs on unscaled time so a paused caller cannot stall it. The loading
+  screen is static: `LoadScreenManager` orchestrates only, and a progress display
+  would be a separate view component, not more code in the manager. Music stays
+  per-scene (`MusicManager` is not persistent), so a scene change is a hard cut.

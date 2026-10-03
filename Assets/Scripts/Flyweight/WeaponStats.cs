@@ -16,6 +16,7 @@ namespace Flyweight
         public int BulletsPerFire => _statsStruct.BulletsPerFire;
         public SoundEvent ShootSound => _statsStruct.ShootSound;
         public SoundEvent ReloadSound => _statsStruct.ReloadSound;
+        public SoundEvent DryFire => _statsStruct.DryFire;
     }
 
     [System.Serializable]
@@ -29,5 +30,6 @@ namespace Flyweight
         public int BulletsPerFire;
         public SoundEvent ShootSound;
         public SoundEvent ReloadSound;
+        public SoundEvent DryFire;
     }
 }

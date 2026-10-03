@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Flyweight.EnemyStats
   _actorStruct:
     MaxLife: 100
-    WalkSpeed: 1.4
-    RunSpeed: 5
+    WalkSpeed: 1.8
+    RunSpeed: 5.5
     TurnSpeed: 220
   _hurtSound: {fileID: 0}
   _deathSound: {fileID: 0}
+  _footstepSound: {fileID: 11400000, guid: 90f12632d67913d4b8306864338938a8, type: 2}
   _enemyStruct:
     DetectionRadius: 1
     AttackRange: 1

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,20 +5,22 @@ namespace Scenes
 {
     public class ScenesAdministrator : MonoBehaviour
     {
-        // Pantallas
         private const string MENU = "Menu";
-        private const string ENDGAME = "Endgame";
-        private const string RAKNING = "Ranking";
-        private const string INFO = "Info";
+        private const string DEATH_SCENE = "DeathScene";
+        private const string ASYLUM = "Asylum";
+        private const string ASYNC = "Async";
 
-        // Niveles jugables
-        private const string LEVEL_1 = "Level_1";
-        private const string LEVEL_2 = "Level_2";
+        [SerializeField] private SceneLoadRequest _request;
 
         public void LoadMenu() => SceneManager.LoadScene(MENU);
-        public void LoadLevelOne() => SceneManager.LoadScene(LEVEL_1);
-        public void LoadRanking() => SceneManager.LoadScene(RAKNING);
-        public void LoadInfo() => SceneManager.LoadScene(INFO);
+        public void LoadAsylum() => LoadWithScreen(ASYLUM);
+        public void LoadDeathScene() => SceneManager.LoadScene(DEATH_SCENE);
         public void QuitGame() => Application.Quit();
+
+        private void LoadWithScreen(string targetScene)
+        {
+            _request.Request(targetScene);
+            SceneManager.LoadScene(ASYNC);
+        }
     }
 }

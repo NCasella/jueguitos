@@ -15,6 +15,7 @@ MonoBehaviour:
   _displayName: 
   _icon: {fileID: 0}
   _scope: 0
-  _stackable: 0
+  _stackable: 1
   _autoUseOnPickup: 0
   _consumeOnUse: 1
+  _pickUpSound: {fileID: 11400000, guid: 3a131dd92fa3ab44e86a0d392c7b8799, type: 2}

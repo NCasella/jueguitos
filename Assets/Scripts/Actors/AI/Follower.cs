@@ -1,3 +1,4 @@
+using Core;
 using Flyweight;
 using Life;
 using Movement;
@@ -10,7 +11,7 @@ namespace Actors.AI
     [RequireComponent(typeof(Turn))]
     [RequireComponent(typeof(ConeVision))]
     [RequireComponent(typeof(PatrolRoute))]
-    public class Follower : Actor
+    public class Follower : Actor, IHunter
     {
         [SerializeField] private Transform _prey;
         [SerializeField] private float _facingTolerance = 5f;
@@ -28,6 +29,7 @@ namespace Actors.AI
         private IAIState _chase;
         private IAIState _attack;
         private float _lastSighting = float.NegativeInfinity;
+        private bool _wasHunting;
 
         protected override void Awake()
         {
@@ -46,11 +48,37 @@ namespace Actors.AI
             if (_prey == null) Debug.LogWarning($"[{name}] Sin presa asignada: solo va a patrullar.", this);
         }
 
+        private void Start() => ActionsManager.instance.OnActorDied += OnActorDied;
+
+        private void OnDestroy()
+        {
+            if (ActionsManager.instance != null) ActionsManager.instance.OnActorDied -= OnActorDied;
+        }
+
+        private void OnActorDied(Actor actor)
+        {
+            if (actor == this) Destroy(gameObject);
+        }
+
         private void Update()
         {
             if (_vision.CanSee(_prey)) _lastSighting = Time.time;
 
+            if (IsHunting != _wasHunting)
+            {
+                _wasHunting = IsHunting;
+                ActionsManager.instance.ActionHuntingChanged(this, _wasHunting);
+            }
+
             Current.Tick();
+        }
+
+        private void OnDisable()
+        {
+            if (!_wasHunting) return;
+
+            _wasHunting = false;
+            if (ActionsManager.instance != null) ActionsManager.instance.ActionHuntingChanged(this, false);
         }
 
         private IAIState Current

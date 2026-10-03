@@ -25,10 +25,19 @@ namespace Combat.Weapons
         [SerializeField] private Transform _grip;
         public Transform Grip => _grip;
 
-        protected void PlayShoot() => AudioManager.instance.Play(_stats.ShootSound, transform.position);
         protected void PlayReload() => AudioManager.instance.Play(_stats.ReloadSound, transform.position);
 
-        public virtual void Attack() => PlayShoot();
+        public void Attack()
+        {
+            if (_bulletCount <= 0)
+            {
+                AudioManager.instance.Play(_stats.DryFire, transform.position);
+                return;
+            }
+            AudioManager.instance.Play(_stats.ShootSound, transform.position);
+            FireMechanism();
+            _bulletCount--;
+        }
         public virtual int Reload(int availableBullets)
         {
             int need = Capacity - _bulletCount;
@@ -38,6 +47,8 @@ namespace Combat.Weapons
             PlayReload();
             return loaded;
         }
+
+        protected abstract void FireMechanism();
 
         public void Equip() => gameObject.SetActive(true);
 
