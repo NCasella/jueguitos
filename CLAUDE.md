@@ -158,9 +158,9 @@ record it here so the doc stays the source of truth.
   `Follower` owns `IAIState` instances and one transition rule: `ConeVision` sees
   the prey, so chase; `_memory` seconds after losing sight, go back to patrolling.
   `PatrolState` walks a `PatrolRoute`, `ChaseState` runs at the prey. A new
-  behaviour is a new `IAIState`, not another branch. The follower has no life
-  component. Its speeds live in `Scriptable Objects Data/Actors/FollowerStat.asset`
-  so tuning it does not touch the Player's `ActorStat`.
+  behaviour is a new `IAIState`, not another branch. Its speeds live in
+  `ScriptableObjectsData/Actors/FollowerStat.asset` so tuning it does not touch the
+  Player's `ActorStat`.
 - **Animation follows measured displacement, never the AI or the input.**
   `LocomotionAnimatorDriver` (a rename of `PlayerAnimatorDriver` — it is not
   player-specific) feeds the blend tree's `Speed` from how far the transform

@@ -48,6 +48,18 @@ namespace Actors.AI
             if (_prey == null) Debug.LogWarning($"[{name}] Sin presa asignada: solo va a patrullar.", this);
         }
 
+        private void Start() => ActionsManager.instance.OnActorDied += OnActorDied;
+
+        private void OnDestroy()
+        {
+            if (ActionsManager.instance != null) ActionsManager.instance.OnActorDied -= OnActorDied;
+        }
+
+        private void OnActorDied(Actor actor)
+        {
+            if (actor == this) Destroy(gameObject);
+        }
+
         private void Update()
         {
             if (_vision.CanSee(_prey)) _lastSighting = Time.time;

@@ -2209,6 +2209,64 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1252967411717220756, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
   m_PrefabInstance: {fileID: 1927606263}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &648541271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 648541274}
+  - component: {fileID: 648541273}
+  - component: {fileID: 648541272}
+  m_Layer: 0
+  m_Name: ScenesDirection
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &648541272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648541271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0db4b3dfd0414c69b91b9ba6170f6e3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scenes.ScenesAdministrator
+  _request: {fileID: 11400000, guid: a50da17ef7cb85d4cbc2146e1e520bb7, type: 2}
+--- !u!114 &648541273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648541271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 265ca422686c3bc4c9d24f8651f7958a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scenes.GameOverTransition
+--- !u!4 &648541274
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648541271}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.93978, y: 0.01775, z: -5.80207}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &666777378 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604891621568328172, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -4880,6 +4938,7 @@ GameObject:
   - component: {fileID: 1585078790}
   - component: {fileID: 1585078792}
   - component: {fileID: 1585078793}
+  - component: {fileID: 1585078794}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -4911,6 +4970,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dcbe09b196b407f92785141e7a32cd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Manager.GameManager
+  _scenes: {fileID: 648541272}
+  _gameOverDelaySeconds: 0
 --- !u!114 &1585078786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5026,6 +5087,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Manager.AudioManager
   _poolSize: 16
+--- !u!114 &1585078794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1585078783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac3b066702db3c4dbfca9555f18d955, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Audio.ActorSoundDirector
 --- !u!1 &1601369900 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604826648471056094, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -8370,3 +8443,4 @@ SceneRoots:
   - {fileID: 1562904218}
   - {fileID: 593281339}
   - {fileID: 305752574}
+  - {fileID: 648541274}

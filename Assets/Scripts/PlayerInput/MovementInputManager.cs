@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Commands;
+using Core;
 using Gamemodes;
 using Movement;
 using UnityEngine;
@@ -27,7 +28,18 @@ namespace PlayerInput
             _walk = GetComponent<Walk>();
             _run = GetComponent<Run>();
             _activeMovement = _walk;
+
+            ActionsManager.instance.OnGameOver += OnGameOver;
         }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+
+            if (ActionsManager.instance != null) ActionsManager.instance.OnGameOver -= OnGameOver;
+        }
+
+        private void OnGameOver(bool isVictory) => enabled = false;
 
         protected void UpdateRunToggle()
         {

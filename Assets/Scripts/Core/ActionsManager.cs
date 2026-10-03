@@ -1,4 +1,5 @@
 ﻿using System;
+using Actors;
 using Actors.AI;
 using Inventory;
 using UnityEngine;
@@ -26,5 +27,11 @@ namespace Core
 
         public event Action<IHunter, bool> OnHuntingChanged;
         public void ActionHuntingChanged(IHunter hunter, bool isHunting) => OnHuntingChanged?.Invoke(hunter, isHunting);
+
+        public event Action<Actor> OnActorHurt;
+        public void ActionActorHurt(Actor actor) => OnActorHurt?.Invoke(actor);
+
+        public event Action<Actor> OnActorDied;
+        public void ActionActorDied(Actor actor) => OnActorDied?.Invoke(actor);
     }
 }

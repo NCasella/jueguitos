@@ -34,10 +34,14 @@ namespace PlayerInput
             };
         }
 
-        protected override void OnModeApplied(bool isActive)
+        protected override void OnModeApplied(bool isActive) => SetCursorCaptured(isActive);
+
+        private void OnDisable() => SetCursorCaptured(false);
+
+        private static void SetCursorCaptured(bool isCaptured)
         {
-            Cursor.lockState = isActive ? CursorLockMode.Locked : CursorLockMode.None;
-            Cursor.visible = !isActive;
+            Cursor.lockState = isCaptured ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !isCaptured;
         }
 
         private void Update()
