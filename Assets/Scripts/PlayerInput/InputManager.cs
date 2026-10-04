@@ -1,41 +1,46 @@
 using System;
 using System.Collections.Generic;
+using Actors;
 using Commands;
 using Core;
-using Gamemodes;
 using Movement;
 using UnityEngine;
 
 namespace PlayerInput
 {
-    public abstract class MovementInputManager : ModeBehaviour
+    public abstract class InputManager : MonoBehaviour
     {
+        [SerializeField] private Player _player;
+
         [Header("KEY BINDING - MOVEMENT")]
         [SerializeField] protected KeyCode _moveForward = KeyCode.W;
         [SerializeField] protected KeyCode _moveBack = KeyCode.S;
         [SerializeField] protected KeyCode _triggerRun = KeyCode.LeftShift;
 
-        private IMovable _walk;
-        private IMovable _run;
+        [Header("KEY BINDING - INTERACTION")]
+        [SerializeField] private KeyCode _interact = KeyCode.Space;
+
         private IMovable _activeMovement;
 
+        protected Player Player => _player;
         protected IMovable ActiveMovement => _activeMovement;
 
-        protected override void Start()
+        protected virtual void Start()
         {
-            base.Start();
+            if (_player == null)
+            {
+                Debug.LogError($"{nameof(InputManager)} on '{name}' has no {nameof(Player)} to drive.", this);
+                enabled = false;
+                return;
+            }
 
-            _walk = GetComponent<Walk>();
-            _run = GetComponent<Run>();
-            _activeMovement = _walk;
+            _activeMovement = _player.Walk;
 
             ActionsManager.instance.OnGameOver += OnGameOver;
         }
 
-        protected override void OnDestroy()
+        protected virtual void OnDestroy()
         {
-            base.OnDestroy();
-
             if (ActionsManager.instance != null) ActionsManager.instance.OnGameOver -= OnGameOver;
         }
 
@@ -43,8 +48,16 @@ namespace PlayerInput
 
         protected void UpdateRunToggle()
         {
-            if (Input.GetKeyDown(_triggerRun)) _activeMovement = _run;
-            if (Input.GetKeyUp(_triggerRun)) _activeMovement = _walk;
+            if (Input.GetKeyDown(_triggerRun)) _activeMovement = _player.Run;
+            if (Input.GetKeyUp(_triggerRun)) _activeMovement = _player.Walk;
+        }
+
+        protected void UpdateInteract()
+        {
+            var interactor = _player.Interactor;
+            if (!Input.GetKeyDown(_interact) || !interactor.HasTarget) return;
+
+            EventQueueManager.instance.AddCommand(new CmdInteract(interactor));
         }
 
         protected void ProcessMovement(Dictionary<KeyCode, Func<Vector3>> mapping, IMovable movable)

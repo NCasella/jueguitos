@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PlayerInput
 {
-    public class FirstPersonInputManager : MovementInputManager
+    public class FirstPersonInputManager : InputManager
     {
         [Header("REFERENCES")]
         [SerializeField] private Transform _head;
@@ -24,6 +24,7 @@ namespace PlayerInput
         protected override void Start()
         {
             base.Start();
+            if (!enabled) return;
 
             _moveMapping = new Dictionary<KeyCode, Func<Vector3>>
             {
@@ -34,7 +35,7 @@ namespace PlayerInput
             };
         }
 
-        protected override void OnModeApplied(bool isActive) => SetCursorCaptured(isActive);
+        private void OnEnable() => SetCursorCaptured(true);
 
         private void OnDisable() => SetCursorCaptured(false);
 
@@ -46,10 +47,9 @@ namespace PlayerInput
 
         private void Update()
         {
-            if (!IsActive) return;
-
             Look();
             UpdateRunToggle();
+            UpdateInteract();
             ProcessMovement(_moveMapping, ActiveMovement);
         }
 
@@ -58,7 +58,7 @@ namespace PlayerInput
             float yaw = Input.GetAxis("Mouse X") * _lookSensitivity;
             float pitchDelta = Input.GetAxis("Mouse Y") * _lookSensitivity;
 
-            transform.Rotate(Vector3.up * yaw);
+            Player.transform.Rotate(Vector3.up * yaw);
 
             _pitch = Mathf.Clamp(_pitch - pitchDelta, _minPitch, _maxPitch);
             _head.localRotation = Quaternion.Euler(_pitch, 0f, 0f);

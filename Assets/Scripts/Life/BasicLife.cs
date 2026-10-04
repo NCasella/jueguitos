@@ -10,24 +10,26 @@ namespace Life
         private Actor _actor;
         private bool _isDead;
 
+        public event Action OnLifeChanged;
+
         public int Life => _life;
         [SerializeField]private int _life;
         public int MaxLife => _actor.Stats.MaxLife;
 
         private void Awake() => _actor = GetComponentInParent<Actor>();
 
-        public virtual void ApplyDamage(int damage)
+        public void ApplyDamage(int damage)
         {
             if (_isDead) return;
 
-            _life -= damage;
+            ChangeLife(_life - damage);
             if (_life <= 0) Die();
             else ActionsManager.instance.ActionActorHurt(_actor);
         }
 
-        public virtual void ApplyLifeRecovery(int amount)=> _life = Math.Min(_life+amount, MaxLife);
+        public void ApplyLifeRecovery(int amount) => ChangeLife(Math.Min(_life + amount, MaxLife));
 
-        public virtual void Die()
+        public void Die()
         {
             if (_isDead) return;
 
@@ -40,6 +42,12 @@ namespace Life
             SetLife();
         }
 
-        protected void SetLife()=>_life = MaxLife;
+        private void SetLife() => ChangeLife(MaxLife);
+
+        private void ChangeLife(int life)
+        {
+            _life = life;
+            OnLifeChanged?.Invoke();
+        }
     }
 }

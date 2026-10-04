@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Combat.Weapons;
 using Commands;
@@ -15,16 +16,23 @@ namespace Inventory
 
         private WeaponItem _activeWeapon;
 
+        public event Action<IGun> OnActiveGunChanged;
+
         public IGun ActiveGun { get; private set; }
         public ICommand AttackCommand { get; private set; }
         public ICommand ReloadCommand { get; private set; }
+
+        public int ReserveAmmo =>
+            _activeWeapon != null && _activeWeapon.Ammo != null ? Bag.CountOf(_activeWeapon.Ammo) : 0;
+
+        private PlayerInventory Bag => InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
 
         private void Start()
         {
             ActionsManager.instance.OnInventoryChanged += HandleInventoryChanged;
             ReloadCommand = new CmdReload(this);
 
-            var bag = InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
+            var bag = Bag;
             Preload(bag);
             HandleInventoryChanged(GameMode.THIRD_PERSON, bag);
         }
@@ -63,6 +71,7 @@ namespace Inventory
             ActiveGun = gun;
             _activeWeapon = weapon;
             AttackCommand = new CmdAttack(gun);
+            OnActiveGunChanged?.Invoke(ActiveGun);
         }
 
         private void Holster()
@@ -72,18 +81,15 @@ namespace Inventory
             ActiveGun = null;
             _activeWeapon = null;
             AttackCommand = null;
+            OnActiveGunChanged?.Invoke(null);
         }
 
         public void ReloadWeapon()
         {
-            if (ActiveGun == null || _activeWeapon == null || _activeWeapon.Ammo == null) return;
+            if (ActiveGun == null) return;
 
-            var bag = InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
-            int available = bag.CountOf(_activeWeapon.Ammo);
-            if (available <= 0) return;
-
-            int used = ActiveGun.Reload(available);
-            if (used > 0) bag.Consume(_activeWeapon.Ammo, used);
+            int used = ActiveGun.Reload(ReserveAmmo);
+            if (used > 0) Bag.Consume(_activeWeapon.Ammo, used);
         }
 
         private void HandleInventoryChanged(GameMode mode, PlayerInventory inventory)

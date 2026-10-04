@@ -21,8 +21,8 @@ namespace Combat.Weapons
 
         public override int Reload(int available)
         {
-            if (_bulletCount >= Capacity || available <= 0) return 0;
-            _bulletCount++;
+            if (BulletCount >= Capacity || available <= 0) return 0;
+            SetBulletCount(BulletCount + 1);
             PlayReload();
             return 1;
         }

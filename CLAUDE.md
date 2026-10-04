@@ -168,6 +168,10 @@ Class names below are examples of the rule, not an inventory.
   feedback derive from observed results (measured displacement, animation events),
   never from a copy of AI/input intent kept in sync. Timing may come from the
   animation; content (which sound) comes from the actor's data.
+- **The HUD is views over events.** A view holds no gameplay state and never polls:
+  whoever owns a value exposes a change event on its own abstraction (`IDamageable`,
+  `IEquipment`, `IGun`), and the view subscribes to that object and redraws from it.
+  The owner never knows who listens.
 - **`Actor` owns its stats.** `Actor` is the entity root and the single owner of its
   `ActorStats`. Parts (`Movement`, `Turn`, `BasicLife`) are components, not actors:
   they read stats from `GetComponentInParent<Actor>()` and never hold their own.
@@ -178,6 +182,12 @@ Class names below are examples of the rule, not an inventory.
   `Item`s; a stack's count is the quantity. Item-dependent actions are mediated by
   the owner behind an interface (reload goes through `IEquipment`, which feeds
   rounds to `IGun`).
+- **Interaction is a key press on a place, not on an item.** `IInteractable` is the
+  contract for places in the map; pickups stay walk-in. Reach and effect are separate
+  components, and one press resolves to exactly one place through the actor's
+  `IInteractor`. A place that becomes unavailable withdraws from the interactor
+  instead of refusing the call. A place is world-agnostic — which world it sits in is
+  a scene decision.
 - **Authored data is never degraded by tools or play.** Editor tools apply derived
   values as idempotent scene overrides; they don't bake results into prefabs or
   shared `.mat` assets. Runtime state on a ScriptableObject is `[NonSerialized]`.
