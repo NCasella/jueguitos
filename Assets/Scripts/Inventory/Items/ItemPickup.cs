@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Inventory.Items
 {
     [RequireComponent(typeof(Collider))]
-    public class ItemPickup : MonoBehaviour, IInteractable
+    public class ItemPickup : MonoBehaviour
     {
         [SerializeField] private Item _definition;
         [SerializeField, Min(1)] private int _amount = 1;
@@ -14,16 +14,10 @@ namespace Inventory.Items
         private void OnTriggerEnter(Collider other)
         {
             if (other.GetComponentInParent<Player>() == null) return;
-            Interact(other);
-        }
+            if (!InventoryManager.instance.Collect(_definition, _amount)) return;
 
-        public void Interact(Collider collider)
-        {
-            if (InventoryManager.instance.Collect(_definition, _amount))
-            {
-                AudioManager.instance.Play(_definition.PickUpSound, transform.position);
-                Destroy(gameObject);
-            }
+            AudioManager.instance.Play(_definition.PickUpSound, transform.position);
+            Destroy(gameObject);
         }
     }
 }

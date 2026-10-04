@@ -52,10 +52,10 @@ namespace JueguitosEditor
                 return;
             }
 
-            var player = Object.FindAnyObjectByType<FirstPersonInputManager>(FindObjectsInactive.Include);
+            var player = Object.FindAnyObjectByType<Player>(FindObjectsInactive.Include);
             if (player == null)
             {
-                Debug.LogError("[Seguidor] No encontre el Player (ningun FirstPersonInputManager en la escena).");
+                Debug.LogError("[Seguidor] No encontre el Player en la escena.");
                 return;
             }
 

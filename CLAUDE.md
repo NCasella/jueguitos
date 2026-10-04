@@ -150,7 +150,7 @@ record it here so the doc stays the source of truth.
   worlds. Don't do both for the same object — that gives the swap two authorities.
 - **AI drives the same movement strategies as input does.** `Actors.AI` enqueues
   `CmdPlayerTurn` / `CmdPlayerMove` on `EventQueueManager`, exactly as
-  `MovementInputManager` does for the Player. No AI-only movement code and no
+  `InputManager` does for the Player. No AI-only movement code and no
   `Update` that moves a transform directly. `Steering` is the shared seam: plain
   C#, it turns the body toward a world point and advances with whatever `IMovable`
   gait it is handed.
@@ -246,3 +246,9 @@ record it here so the doc stays the source of truth.
   polls: whoever owns a value exposes a change event on its own abstraction
   (`IDamageable`, `IEquipment`, `IGun`), and the view subscribes to that object and
   redraws from it. The owner never knows who listens.
+- **Interaction is a key press on a place; the world swap is one such place.**
+  `IInteractable` is the contract for places in the map, not for items — pickups stay
+  walk-in. Reach and effect are separate components, and the player's `IInteractor`
+  holds a single target, so one press acts on exactly one place. A place that is
+  unavailable withdraws from the interactor instead of refusing the call. The swap
+  place is world-agnostic: which world it sits in is a scene decision.
