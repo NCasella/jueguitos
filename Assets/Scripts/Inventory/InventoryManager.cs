@@ -49,5 +49,15 @@ namespace Inventory
 
             return _bags[definition.Scope].TryAdd(definition, amount);
         }
+
+        public bool Holds(Item definition) => _bags[definition.Scope].CountOf(definition) > 0;
+
+        public bool TrySpend(Item definition)
+        {
+            if (!Holds(definition)) return false;
+
+            _bags[definition.Scope].Consume(definition, 1);
+            return true;
+        }
     }
 }

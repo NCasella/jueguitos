@@ -49,13 +49,15 @@ namespace Core
 
             _isGameOver = true;
             _isVictory = isVictory;
-            StartCoroutine(LoadDeathSceneAfterDelay());
+            StartCoroutine(LoadEndSceneAfterDelay());
         }
 
-        private IEnumerator LoadDeathSceneAfterDelay()
+        private IEnumerator LoadEndSceneAfterDelay()
         {
             yield return new WaitForSecondsRealtime(_gameOverDelaySeconds);
-            _scenes.LoadDeathScene();
+
+            if (_isVictory) _scenes.LoadVictoryScene();
+            else _scenes.LoadDeathScene();
         }
 
         private void OnActorDied(Actor actor)

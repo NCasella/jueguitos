@@ -2,6 +2,7 @@
 using Actors;
 using Actors.AI;
 using Inventory;
+using Puzzles;
 using UnityEngine;
 
 namespace Core
@@ -33,5 +34,11 @@ namespace Core
 
         public event Action<Actor> OnActorDied;
         public void ActionActorDied(Actor actor) => OnActorDied?.Invoke(actor);
+
+        public event Action<ICodeLock> OnCodeEntryRequested;
+        public void ActionCodeEntryRequested(ICodeLock codeLock) => OnCodeEntryRequested?.Invoke(codeLock);
+
+        public event Action<bool> OnPlayerControlSuspended;
+        public void ActionPlayerControlSuspended(bool isSuspended) => OnPlayerControlSuspended?.Invoke(isSuspended);
     }
 }

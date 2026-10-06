@@ -7,16 +7,25 @@ namespace Interaction
     public class InteractionZone : MonoBehaviour
     {
         private IInteractable _interactable;
+        private IConditionalInteractable _conditional;
         private IInteractor _interactor;
         private int _playerCollidersInside;
+
+        private bool IsAvailable => _conditional == null || _conditional.IsAvailable;
 
         private void Awake()
         {
             _interactable = GetComponent<IInteractable>();
+            _conditional = _interactable as IConditionalInteractable;
             if (_interactable != null) return;
 
             Debug.LogError($"{nameof(InteractionZone)} on '{name}' has no {nameof(IInteractable)} to offer.", this);
             enabled = false;
+        }
+
+        private void OnEnable()
+        {
+            if (_conditional != null) _conditional.OnAvailabilityChanged += Refresh;
         }
 
         private void OnTriggerEnter(Collider other)
@@ -28,7 +37,7 @@ namespace Interaction
 
             _playerCollidersInside++;
             _interactor = player.Interactor;
-            _interactor.Offer(_interactable);
+            Refresh();
         }
 
         private void OnTriggerExit(Collider other)
@@ -39,7 +48,19 @@ namespace Interaction
             if (_playerCollidersInside <= 0) Release();
         }
 
-        private void OnDisable() => Release();
+        private void OnDisable()
+        {
+            if (_conditional != null) _conditional.OnAvailabilityChanged -= Refresh;
+            Release();
+        }
+
+        private void Refresh()
+        {
+            if (_interactor == null) return;
+
+            if (IsAvailable) _interactor.Offer(_interactable);
+            else _interactor.Withdraw(_interactable);
+        }
 
         private void Release()
         {

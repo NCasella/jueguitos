@@ -21,6 +21,8 @@ namespace PlayerInput
         [SerializeField] private KeyCode _interact = KeyCode.Space;
 
         private IMovable _activeMovement;
+        private bool _isGameOver;
+        private bool _isSuspended;
 
         protected Player Player => _player;
         protected IMovable ActiveMovement => _activeMovement;
@@ -37,14 +39,30 @@ namespace PlayerInput
             _activeMovement = _player.Walk;
 
             ActionsManager.instance.OnGameOver += OnGameOver;
+            ActionsManager.instance.OnPlayerControlSuspended += OnControlSuspended;
         }
 
         protected virtual void OnDestroy()
         {
-            if (ActionsManager.instance != null) ActionsManager.instance.OnGameOver -= OnGameOver;
+            if (ActionsManager.instance == null) return;
+
+            ActionsManager.instance.OnGameOver -= OnGameOver;
+            ActionsManager.instance.OnPlayerControlSuspended -= OnControlSuspended;
         }
 
-        private void OnGameOver(bool isVictory) => enabled = false;
+        private void OnGameOver(bool isVictory)
+        {
+            _isGameOver = true;
+            RefreshEnabled();
+        }
+
+        private void OnControlSuspended(bool isSuspended)
+        {
+            _isSuspended = isSuspended;
+            RefreshEnabled();
+        }
+
+        private void RefreshEnabled() => enabled = !_isGameOver && !_isSuspended;
 
         protected void UpdateRunToggle()
         {
