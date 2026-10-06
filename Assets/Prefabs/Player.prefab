@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 1627655074880205019}
   - component: {fileID: 5488661018209141962}
   - component: {fileID: 642394049227709013}
-  - component: {fileID: 7426580669064662649}
   - component: {fileID: 773814341358428027}
   - component: {fileID: 5307561761151853063}
   - component: {fileID: 8582103786185668147}
@@ -136,31 +135,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2106a16b90edd504cbc93a6f89971158, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turn
---- !u!114 &7426580669064662649
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2245532985468932569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae83d457213122a4aa6a0eab5c9d6706, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Actors.PlayerInputManager
-  _activeMode: 0
-  _moveForward: 119
-  _moveBack: 115
-  _triggerRun: 304
-  _player: {fileID: 0}
-  _moveLeft: 97
-  _moveRight: 100
-  _attack: 323
-  _aim: 324
-  _reload: 114
-  _nextItem: 101
-  _previousItem: 113
-  _useItem: 102
 --- !u!114 &773814341358428027
 MonoBehaviour:
   m_ObjectHideFlags: 0

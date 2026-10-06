@@ -1,14 +1,12 @@
 using Actors;
 using Combat.Weapons;
-using Core;
-using Gamemodes;
 using Inventory;
 using TMPro;
 using UnityEngine;
 
 namespace UI
 {
-    public class AmmoView : ModeBehaviour
+    public class AmmoView : MonoBehaviour
     {
         [SerializeField] private Player _player;
         [SerializeField] private GameObject _root;
@@ -18,27 +16,27 @@ namespace UI
         private IEquipment _equipment;
         private IGun _gun;
 
-        protected override void Start()
+        private void Start()
         {
-            base.Start();
-
             _equipment = _player.Equipment;
-            _equipment.OnActiveGunChanged += Observe;
-            ActionsManager.instance.OnInventoryChanged += HandleInventoryChanged;
-            Observe(_equipment.ActiveGun);
+            if (_equipment != null)
+            {
+                _equipment.OnActiveGunChanged += Observe;
+                _equipment.OnReserveChanged += Redraw;
+            }
+
+            Observe(_equipment?.ActiveGun);
         }
 
-        protected override void OnDestroy()
+        private void OnDestroy()
         {
-            base.OnDestroy();
-
             if (_gun != null) _gun.OnMagazineChanged -= Redraw;
-            if (_equipment != null) _equipment.OnActiveGunChanged -= Observe;
-            if (ActionsManager.instance != null)
-                ActionsManager.instance.OnInventoryChanged -= HandleInventoryChanged;
+            if (_equipment != null)
+            {
+                _equipment.OnActiveGunChanged -= Observe;
+                _equipment.OnReserveChanged -= Redraw;
+            }
         }
-
-        protected override void OnModeApplied(bool isActive) => Redraw();
 
         private void Observe(IGun gun)
         {
@@ -49,11 +47,9 @@ namespace UI
             Redraw();
         }
 
-        private void HandleInventoryChanged(GameMode mode, PlayerInventory inventory) => Redraw();
-
         private void Redraw()
         {
-            bool isVisible = IsActive && _gun != null;
+            bool isVisible = _gun != null;
 
             _root.SetActive(isVisible);
             if (!isVisible) return;

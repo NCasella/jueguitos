@@ -17,12 +17,6 @@ namespace Inventory
 
         public void Add(int amount) => Count += amount;
 
-        public void RemoveOne()
-        {
-            Count--;
-            if (Count <= 0) Clear();
-        }
-
         public void Remove(int amount)
         {
             Count -= amount;

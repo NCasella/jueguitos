@@ -10,7 +10,8 @@ namespace Inventory.Items
 
         public void Interact()
         {
-            if (!InventoryManager.instance.Collect(_item)) return;
+            var provider = GetComponentInParent<IInventoryProvider>();
+            if (provider?.Inventory == null || !provider.Inventory.TryAdd(_item)) return;
 
             AudioManager.instance.Play(_item.PickUpSound, transform.position);
             Destroy(gameObject);

@@ -20,7 +20,17 @@ namespace Core
         
         private bool _isGameOver;
         private bool _isVictory;
-        private bool IsGamePaused { get; set; }
+
+        public bool IsPaused { get; private set; }
+
+        public void SetPaused(bool paused)
+        {
+            if (_isGameOver || IsPaused == paused) return;
+
+            IsPaused = paused;
+            Time.timeScale = paused ? 0f : 1f;
+            ActionsManager.instance.ActionPauseChanged(paused);
+        }
         private void GameoverSubscribe() => ActionsManager.instance.OnGameOver += OnGameOver;
         private void GameoverUnsubscribe() => ActionsManager.instance.OnGameOver -= OnGameOver;
         private void ActorDiedSubscribe() => ActionsManager.instance.OnActorDied += OnActorDied;
@@ -38,15 +48,11 @@ namespace Core
             ActorDiedSubscribe();
         }
 
-        private void Update()
-        {
-            if(Input.GetKeyDown(KeyCode.Escape)) IsGamePaused = !IsGamePaused;
-        }
-
         private void OnGameOver(bool isVictory)
         {
             if (_isGameOver) return;
 
+            if (IsPaused) SetPaused(false);
             _isGameOver = true;
             _isVictory = isVictory;
             StartCoroutine(LoadEndSceneAfterDelay());

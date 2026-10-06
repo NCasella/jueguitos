@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NormalBullet
   _material: {fileID: 2100000, guid: e728f8fd8dd592d4281e7223ef7e2f50, type: 2}
-  _speed: 10
+  _speed: 300
   _lifeTime: 5
   _damageMultiplier: 1
 --- !u!54 &-4650514412143236781

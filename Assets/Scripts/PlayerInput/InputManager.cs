@@ -23,6 +23,7 @@ namespace PlayerInput
         private IMovable _activeMovement;
         private bool _isGameOver;
         private bool _isSuspended;
+        private bool _isPaused;
 
         protected Player Player => _player;
         protected IMovable ActiveMovement => _activeMovement;
@@ -40,6 +41,7 @@ namespace PlayerInput
 
             ActionsManager.instance.OnGameOver += OnGameOver;
             ActionsManager.instance.OnPlayerControlSuspended += OnControlSuspended;
+            ActionsManager.instance.OnPauseChanged += OnPauseChanged;
         }
 
         protected virtual void OnDestroy()
@@ -48,6 +50,7 @@ namespace PlayerInput
 
             ActionsManager.instance.OnGameOver -= OnGameOver;
             ActionsManager.instance.OnPlayerControlSuspended -= OnControlSuspended;
+            ActionsManager.instance.OnPauseChanged -= OnPauseChanged;
         }
 
         private void OnGameOver(bool isVictory)
@@ -62,7 +65,13 @@ namespace PlayerInput
             RefreshEnabled();
         }
 
-        private void RefreshEnabled() => enabled = !_isGameOver && !_isSuspended;
+        private void OnPauseChanged(bool isPaused)
+        {
+            _isPaused = isPaused;
+            RefreshEnabled();
+        }
+
+        private void RefreshEnabled() => enabled = !_isGameOver && !_isSuspended && !_isPaused;
 
         protected void UpdateRunToggle()
         {

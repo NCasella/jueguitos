@@ -1,25 +1,24 @@
+using System;
 using System.Collections.Generic;
-using Core;
 using Inventory.Items;
 using UnityEngine;
 
 namespace Inventory
 {
-    public class PlayerInventory
+    public class SlotInventory : IInventory
     {
-        private readonly GameMode _mode;
         private readonly List<InventorySlot> _slots;
 
-        public PlayerInventory(GameMode mode, int capacity)
+        public SlotInventory(int capacity)
         {
-            _mode = mode;
             _slots = new List<InventorySlot>(capacity);
             for (int i = 0; i < capacity; i++) _slots.Add(new InventorySlot());
         }
 
+        public event Action OnChanged;
+
         public IReadOnlyList<InventorySlot> Slots => _slots;
         public int Capacity => _slots.Count;
-        public int SelectedIndex { get; private set; }
 
         public bool TryAdd(Item definition, int amount = 1)
         {
@@ -72,22 +71,6 @@ namespace Inventory
             Raise();
         }
 
-        public void Select(int index)
-        {
-            SelectedIndex = ((index % Capacity) + Capacity) % Capacity;
-            Raise();
-        }
-
-        public void UseSelected()
-        {
-            var slot = _slots[SelectedIndex];
-            if (slot.IsEmpty) return;
-
-            slot.Definition.Use();
-            if (slot.Definition.ConsumeOnUse) slot.RemoveOne();
-            Raise();
-        }
-
-        private void Raise() => ActionsManager.instance?.ActionInventoryChanged(_mode, this);
+        private void Raise() => OnChanged?.Invoke();
     }
 }

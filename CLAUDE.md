@@ -196,6 +196,10 @@ Class names below are examples of the rule, not an inventory.
   waypoint, not a NavMesh.
 - **Scene changes go through `ScenesAdministrator`.** A slow-loading destination
   goes through the loading scene; that's a per-destination choice made there.
+- **Pause is one cross-cutting authority.** Freezing gameplay is a single owner
+  (`GameManager`) that sets `Time.timeScale` and broadcasts a pause event; gameplay
+  input stands down on that event instead of each action guarding itself. Menu/UI
+  input is separate and runs while paused.
 
 ## Maintaining this file
 

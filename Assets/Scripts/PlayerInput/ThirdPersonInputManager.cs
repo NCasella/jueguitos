@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using Actors;
 using Commands;
 using Core;
-using Inventory;
-using Inventory.Items;
 using Movement;
 using UnityEngine;
 
@@ -26,13 +24,6 @@ namespace PlayerInput
         [SerializeField] private KeyCode _aim = KeyCode.Mouse1;
         [SerializeField] private KeyCode _reload = KeyCode.R;
 
-        [SerializeField] private KeyCode _nextItem = KeyCode.E;
-        [SerializeField] private KeyCode _previousItem = KeyCode.Q;
-        [Header("KEY BINDING - INVENTORY")]
-        [SerializeField] private KeyCode _useItem = KeyCode.F;
-
-        private PlayerInventory _inventory;
-
         #region UNITY_EVENTS
         protected override void Start()
         {
@@ -52,8 +43,6 @@ namespace PlayerInput
                 { _moveLeft,    () => -Vector3.up },
                 { _moveRight,   () => Vector3.up }
             };
-
-            _inventory = InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
         }
 
         void Update()
@@ -80,14 +69,6 @@ namespace PlayerInput
             {
                 if (aiming && Input.GetKeyDown(_attack)) EventQueueManager.instance.AddCommand(equipment.AttackCommand);
                 if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(equipment.ReloadCommand);
-            }
-
-            float scroll = Input.GetAxis("Mouse ScrollWheel");
-            if (_inventory != null)
-            {
-                if (scroll > 0f || Input.GetKeyDown(_nextItem)) _inventory.Select(_inventory.SelectedIndex + 1);
-                if (scroll < 0f || Input.GetKeyDown(_previousItem)) _inventory.Select(_inventory.SelectedIndex - 1);
-                if (Input.GetKeyDown(_useItem)) _inventory.UseSelected();
             }
 
             if (Input.GetKeyDown(KeyCode.F11)) ActionsManager.instance.ActionGameOver(true);

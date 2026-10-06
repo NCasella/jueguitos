@@ -1,6 +1,5 @@
 using Actors;
 using Audio;
-using Inventory;
 using UnityEngine;
 
 namespace Inventory.Items
@@ -14,7 +13,10 @@ namespace Inventory.Items
         private void OnTriggerEnter(Collider other)
         {
             if (other.GetComponentInParent<Player>() == null) return;
-            if (!InventoryManager.instance.Collect(_definition, _amount)) return;
+
+            var provider = GetComponentInParent<IInventoryProvider>();
+            if (provider?.Inventory == null) return;
+            if (!provider.Inventory.TryAdd(_definition, _amount)) return;
 
             AudioManager.instance.Play(_definition.PickUpSound, transform.position);
             Destroy(gameObject);

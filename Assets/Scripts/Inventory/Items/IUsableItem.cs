@@ -1,7 +1,9 @@
+using Life;
+
 namespace Inventory.Items
 {
     public interface IUsableItem
     {
-        void Use();
+        bool Use(IDamageable life);
     }
 }

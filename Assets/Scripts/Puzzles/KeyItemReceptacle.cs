@@ -1,6 +1,5 @@
 using System;
 using Audio;
-using Core;
 using Interaction;
 using Inventory;
 using Inventory.Items;
@@ -17,24 +16,29 @@ namespace Puzzles
         public event Action OnAvailabilityChanged;
         public event Action OnSolved;
 
+        private IInventory _inventory;
+
         public bool IsSolved { get; private set; }
-        public bool IsAvailable => !IsSolved && InventoryManager.instance.Holds(_accepts);
+        public bool IsAvailable => !IsSolved && _inventory != null && _inventory.CountOf(_accepts) > 0;
 
         private void Start()
         {
             if (_placedVisual != null) _placedVisual.SetActive(false);
-            ActionsManager.instance.OnInventoryChanged += HandleInventoryChanged;
+
+            _inventory = GetComponentInParent<IInventoryProvider>()?.Inventory;
+            if (_inventory != null) _inventory.OnChanged += HandleInventoryChanged;
         }
 
         private void OnDestroy()
         {
-            if (ActionsManager.instance != null)
-                ActionsManager.instance.OnInventoryChanged -= HandleInventoryChanged;
+            if (_inventory != null) _inventory.OnChanged -= HandleInventoryChanged;
         }
 
         public void Interact()
         {
-            if (IsSolved || !InventoryManager.instance.TrySpend(_accepts)) return;
+            if (IsSolved || _inventory == null || _inventory.CountOf(_accepts) <= 0) return;
+
+            _inventory.Consume(_accepts, 1);
 
             IsSolved = true;
             if (_placedVisual != null) _placedVisual.SetActive(true);
@@ -44,9 +48,6 @@ namespace Puzzles
             OnAvailabilityChanged?.Invoke();
         }
 
-        private void HandleInventoryChanged(GameMode mode, PlayerInventory inventory)
-        {
-            if (mode == _accepts.Scope) OnAvailabilityChanged?.Invoke();
-        }
+        private void HandleInventoryChanged() => OnAvailabilityChanged?.Invoke();
     }
 }
