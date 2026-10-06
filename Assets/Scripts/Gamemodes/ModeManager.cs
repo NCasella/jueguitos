@@ -10,7 +10,6 @@ namespace Gamemodes
         public GameMode CurrentMode { get; private set; }
 
         [SerializeField] private GameMode _startingMode = GameMode.THIRD_PERSON;
-        [SerializeField] private KeyCode _toggleKey = KeyCode.V;
 
         private void Awake()
         {
@@ -26,11 +25,6 @@ namespace Gamemodes
         {
             // broadcast the initial mode so listeners sync on scene load
             ActionsManager.instance.ActionModeChanged(CurrentMode);
-        }
-
-        private void Update()
-        {
-            if (_toggleKey != KeyCode.None && Input.GetKeyDown(_toggleKey)) Toggle();
         }
 
         public void Toggle()

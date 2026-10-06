@@ -29,6 +29,8 @@ namespace Movement
                 return;
             }
 
+            if (!_controller.enabled || !gameObject.activeInHierarchy) return;
+
             _controller.Move(transform.TransformDirection(step));
         }
     }

@@ -10,11 +10,8 @@ using UnityEngine;
 
 namespace PlayerInput
 {
-    public class PlayerInputManager : MovementInputManager
+    public class ThirdPersonInputManager : InputManager
     {
-        [Header("REFERENCES")]
-        [SerializeField] private Player _player;
-
         private IMovable _turn;
 
         private Dictionary<KeyCode, Func<Vector3>> _moveMapping;
@@ -40,9 +37,9 @@ namespace PlayerInput
         protected override void Start()
         {
             base.Start();
+            if (!enabled) return;
 
-            _turn = GetComponent<Turn>();
-            if (_player == null) _player = GetComponentInParent<Player>();
+            _turn = Player.Turn;
 
             _moveMapping = new Dictionary<KeyCode, Func<Vector3>>
             {
@@ -56,17 +53,16 @@ namespace PlayerInput
                 { _moveRight,   () => Vector3.up }
             };
 
-            _inventory = InventoryManager.instance.GetBag(ActiveMode);
+            _inventory = InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
         }
 
         void Update()
         {
-            if (!IsActive) return;
-
             UpdateRunToggle();
+            UpdateInteract();
 
-            var equipment = _player.Equipment;
-            var aim = _player.Aim;
+            var equipment = Player.Equipment;
+            var aim = Player.Aim;
 
             bool aiming = equipment != null && equipment.ActiveGun != null && Input.GetKey(_aim);
             if (aim != null) aim.SetAiming(aiming);
