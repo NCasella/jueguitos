@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Combat.Weapons.Bullets
 {
+    [RequireComponent(typeof(Rigidbody))]
     public class NormalBullet : MonoBehaviour, IBullet
     {
         public IGun GunOwner => _gunOwner;
@@ -17,27 +18,42 @@ namespace Combat.Weapons.Bullets
         public  float DamageMultiplier => _damageMultiplier;
         [SerializeField] private float _damageMultiplier;
 
+        private Rigidbody _body;
+
         public void SetGunOwner(IGun owner) => _gunOwner = owner;
 
-        public void Move() => transform.Translate(Vector3.forward * Time.deltaTime * Speed);
+        public void Move() => transform.Translate(Vector3.forward * (Time.deltaTime * Speed));
         public void Die() => Destroy(gameObject);
 
         private int DamageDealt => _gunOwner == null ? 0 : Mathf.RoundToInt(_gunOwner.Damage * DamageMultiplier);
 
-        public void OnCollisionEnter(Collision collision)
+        private void Awake() => _body = GetComponent<Rigidbody>();
+
+        private void Start() => GetComponent<Renderer>().material = Material;
+
+        private void Update()
         {
-            if (collision.gameObject.TryGetComponent(out IDamageable target))
-                EventQueueManager.instance.AddCommand(new CmdApplyDamage(target, DamageDealt));
-            Destroy(gameObject);
-        }
-        private void Start()
-        {   
-            GetComponent<Renderer>().material = Material;
-        }
-        private void Update() {
+            if (SweepForward(Time.deltaTime * Speed, out IDamageable target))
+            {
+                if (target != null)
+                    EventQueueManager.instance.AddCommand(new CmdApplyDamage(target, DamageDealt));
+                Die();
+                return;
+            }
+
             Move();
             _lifeTime -= Time.deltaTime;
             if (_lifeTime < 0) Die();
+        }
+
+        private bool SweepForward(float distance, out IDamageable target)
+        {
+            target = null;
+            if (!_body.SweepTest(transform.forward, out RaycastHit hit, distance, QueryTriggerInteraction.Ignore))
+                return false;
+
+            target = hit.collider.GetComponentInParent<IDamageable>();
+            return true;
         }
     }
 }

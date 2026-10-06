@@ -12,7 +12,6 @@ namespace Combat.Weapons.Bullets
 
         void Move();
         void Die();
-        void OnCollisionEnter(Collision collision);
         void SetGunOwner(IGun owner);
     }
 }
