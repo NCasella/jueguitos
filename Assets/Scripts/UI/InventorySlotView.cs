@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
-
-namespace Inventory
+using Inventory;
+namespace UI
 {
     public class InventorySlotView : MonoBehaviour
     {

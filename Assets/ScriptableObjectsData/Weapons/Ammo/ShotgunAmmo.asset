@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: ShotgunAmmo
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.Items.AmmoItem
   _displayName: Shotgun Ammo
-  _icon: {fileID: 0}
-  _scope: 0
+  _icon: {fileID: 21300000, guid: f2f1cbc044638494eb2b42eb08414931, type: 3}
+  _previewModel: {fileID: 6481712102582927554, guid: 526d7054900828d4ab57bea2f4713366, type: 3}
   _stackable: 1
-  _autoUseOnPickup: 0
-  _consumeOnUse: 1
   _pickUpSound: {fileID: 11400000, guid: 3a131dd92fa3ab44e86a0d392c7b8799, type: 2}

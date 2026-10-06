@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: PistolItem
   m_EditorClassIdentifier: Assembly-CSharp::Items.WeaponItem
   _displayName: 
-  _icon: {fileID: 0}
-  _scope: 0
+  _icon: {fileID: 21300000, guid: d03c3478f47f55545a1fafacca688592, type: 3}
+  _previewModel: {fileID: 0}
   _stackable: 0
-  _autoUseOnPickup: 0
-  _consumeOnUse: 1
+  _pickUpSound: {fileID: 0}
   _gunPrefab: {fileID: 7828175399898902144, guid: 21e8cdc787a0491489f2119d66bc7751, type: 3}
   _ammo: {fileID: 11400000, guid: 3b93ab95647276345903a7dad3107a01, type: 2}

@@ -12,10 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d08ef97c3198574b9dcef32208b89aa, type: 3}
   m_Name: PistolAmmo
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.Items.AmmoItem
-  _displayName: 
-  _icon: {fileID: 0}
-  _scope: 0
+  _displayName: 'Pistol Ammo '
+  _icon: {fileID: 21300000, guid: 4cfa3d9316908a84b879af82633e4dfb, type: 3}
+  _previewModel: {fileID: 6886218049143883989, guid: 4a7acaf295b8c3f4586228b2d96c2638, type: 3}
   _stackable: 1
-  _autoUseOnPickup: 0
-  _consumeOnUse: 1
   _pickUpSound: {fileID: 11400000, guid: 3a131dd92fa3ab44e86a0d392c7b8799, type: 2}

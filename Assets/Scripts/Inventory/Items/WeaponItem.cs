@@ -11,5 +11,10 @@ namespace Inventory.Items
 
         [SerializeField] private AmmoItem _ammo;
         public AmmoItem Ammo => _ammo;
+
+        public override GameObject PreviewModel =>
+            base.PreviewModel != null ? base.PreviewModel
+            : _gunPrefab != null ? _gunPrefab.gameObject
+            : null;
     }
 }

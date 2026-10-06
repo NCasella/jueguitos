@@ -6,8 +6,8 @@ using Gamemodes;
 using Inventory.Items;
 using UnityEngine;
 using UnityEngine.UI;
-
-namespace Inventory
+using Inventory;
+namespace UI
 {
     public class InventoryScreen : MonoBehaviour
     {

@@ -7,11 +7,13 @@ namespace Inventory.Items
     {
         [SerializeField] private string _displayName;
         [SerializeField] private Sprite _icon;
+        [SerializeField] private GameObject _previewModel;
         [SerializeField] private bool _stackable;
         [SerializeField] private SoundEvent _pickUpSound;
 
         public string DisplayName => _displayName;
         public Sprite Icon => _icon;
+        public virtual GameObject PreviewModel => _previewModel;
         public bool Stackable => _stackable;
         public SoundEvent PickUpSound => _pickUpSound;
     }
