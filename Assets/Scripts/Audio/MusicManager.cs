@@ -43,7 +43,13 @@ namespace Audio
             SwapChannels();
         }
 
-        public void Stop() => StartFade(fadingOut: _current, fadingIn: null, targetVolume: 0f);
+        public void Stop()
+        {
+            if (!_current.isPlaying) return;
+
+            StartFade(fadingOut: _current, fadingIn: null, targetVolume: 0f);
+            SwapChannels();
+        }
 
         private AudioSource CreateSource()
         {

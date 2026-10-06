@@ -23,22 +23,17 @@ namespace JueguitosEditor
         private const string GroundFloorZonesName = "First Floor Zones";
         private const string FollowerName = "Follower";
         private const string RouteName = "Follower Route";
-        private const string VisualName = "Visual";
 
-        private const string ModelPath = "Assets/ASSets importados/Characters/zombie/source/character.fbx";
         private const string RunClipPath = "Assets/Animations/Zombie/Zombie Running.fbx";
         private const string RunClipName = "Zombie Run";
         private const string IdleClipPath = "Assets/Animations/Character/Rifle Idle.fbx";
         private const string WalkClipPath = "Assets/Animations/Character/Rifle Walk.fbx";
-        private const string ControllerPath = "Assets/Animations/Zombie/FollowerLocomotion.controller";
 
         private const string DataRoot = "Assets/ScriptableObjectsData";
         private const string StatsFolderName = "Actors";
         private const string StatsFolder = DataRoot + "/" + StatsFolderName;
         private const string StatsPath = StatsFolder + "/FollowerStat.asset";
 
-        private const float ControllerHeight = 1.8f;
-        private const float ControllerRadius = 0.3f;
         private const float WalkSpeed = 1.4f;
         private const float RunSpeed = 5f;
         private const float TurnSpeed = 220f;
@@ -61,32 +56,34 @@ namespace JueguitosEditor
                 return;
             }
 
-            var model = LocomotionSetup.ImportModelAsHumanoid(ModelPath);
+            var model = LocomotionSetup.ImportModelAsHumanoid(FollowerBody.DefaultModelPath);
             if (model == null) return;
+            FollowerBody.ExtractEmbeddedTextures(FollowerBody.DefaultModelPath);
 
             Physics.SyncTransforms();
 
             var stats = LoadOrCreateStats();
             var route = GetOrCreateRoute(world, player.transform.position.y);
             var follower = GetOrCreateFollower(world, route);
-            var visual = GetOrCreateVisual(follower, model);
+            var visual = FollowerBody.GetOrCreateVisual(follower, model);
 
-            ConfigureController(follower);
-            GetOrAdd<Gravity>(follower);
+            FollowerBody.ConfigureController(follower);
+            SceneEdit.GetOrAdd<Gravity>(follower);
 
-            GetOrAdd<Walk>(follower);
-            GetOrAdd<Run>(follower);
-            GetOrAdd<Turn>(follower);
+            SceneEdit.GetOrAdd<Walk>(follower);
+            SceneEdit.GetOrAdd<Run>(follower);
+            SceneEdit.GetOrAdd<Turn>(follower);
 
-            SetupVision(GetOrAdd<ConeVision>(follower));
-            AssignWaypoints(GetOrAdd<PatrolRoute>(follower), route);
+            SetupVision(SceneEdit.GetOrAdd<ConeVision>(follower));
+            AssignWaypoints(SceneEdit.GetOrAdd<PatrolRoute>(follower), route);
 
-            var followerComponent = GetOrAdd<Follower>(follower);
-            Assign(followerComponent, "_stats", stats);
-            Assign(followerComponent, "_prey", player.transform);
+            var followerComponent = SceneEdit.GetOrAdd<Follower>(follower);
+            SceneEdit.Assign(followerComponent, "_stats", stats);
+            SceneEdit.Assign(followerComponent, "_prey", player.transform);
 
             SetupAnimations(visual, stats);
-            Assign(GetOrAdd<LocomotionAnimatorDriver>(follower), "_animator", visual.GetComponent<Animator>());
+            var driver = SceneEdit.GetOrAdd<LocomotionAnimatorDriver>(follower);
+            SceneEdit.Assign(driver, "_animator", visual.GetComponent<Animator>());
 
             EditorSceneManager.MarkSceneDirty(follower.gameObject.scene);
             Selection.activeTransform = follower;
@@ -97,40 +94,12 @@ namespace JueguitosEditor
 
         private static Transform GetOrCreateFollower(Transform world, Transform route)
         {
-            var existing = FindChild(world, FollowerName);
+            var existing = SceneEdit.FindChild(world, FollowerName);
             if (existing != null) return existing;
 
             var follower = Create(FollowerName, world);
             follower.position = route.childCount > 0 ? route.GetChild(0).position : world.position;
             return follower;
-        }
-
-        private static Transform GetOrCreateVisual(Transform follower, GameObject model)
-        {
-            var existing = FindChild(follower, VisualName);
-            if (existing != null && existing.GetComponentInChildren<SkinnedMeshRenderer>() != null) return existing;
-            if (existing != null) Undo.DestroyObjectImmediate(existing.gameObject);
-
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(model);
-            instance.name = VisualName;
-            Undo.RegisterCreatedObjectUndo(instance, "Crear seguidor");
-            Undo.SetTransformParent(instance.transform, follower, "Crear seguidor");
-
-            instance.transform.localPosition = Vector3.zero;
-            instance.transform.localRotation = Quaternion.identity;
-            instance.transform.localScale = Vector3.one;
-            return instance.transform;
-        }
-
-        private static void ConfigureController(Transform follower)
-        {
-            var controller = GetOrAdd<CharacterController>(follower);
-            Undo.RecordObject(controller, "Crear seguidor");
-            controller.height = ControllerHeight;
-            controller.radius = ControllerRadius;
-            controller.center = Vector3.up * (ControllerHeight * 0.5f);
-            controller.slopeLimit = 45f;
-            controller.stepOffset = 0.3f;
         }
 
         private static void SetupVision(ConeVision vision)
@@ -147,7 +116,7 @@ namespace JueguitosEditor
         {
             if (!LocomotionSetup.ImportClipAsHumanoid(RunClipPath, RunClipName)) return;
 
-            var controller = LocomotionSetup.BuildBlendTree(ControllerPath,
+            var controller = LocomotionSetup.BuildBlendTree(FollowerBody.ControllerPath,
                 LocomotionSetup.LoadClip(IdleClipPath),
                 LocomotionSetup.LoadClip(WalkClipPath),
                 LocomotionSetup.LoadClip(RunClipPath),
@@ -159,7 +128,7 @@ namespace JueguitosEditor
 
         private static Transform GetOrCreateRoute(Transform world, float storeyHeight)
         {
-            var route = FindChild(world, RouteName) ?? Create(RouteName, world);
+            var route = SceneEdit.FindChild(world, RouteName) ?? Create(RouteName, world);
             if (route.childCount > 0) return route;
 
             var index = 1;
@@ -246,27 +215,6 @@ namespace JueguitosEditor
             go.transform.localRotation = Quaternion.identity;
             go.transform.localScale = Vector3.one;
             return go.transform;
-        }
-
-        private static T GetOrAdd<T>(Transform target) where T : Component
-        {
-            var existing = target.GetComponent<T>();
-            return existing != null ? existing : Undo.AddComponent<T>(target.gameObject);
-        }
-
-        private static void Assign(Component component, string property, Object value)
-        {
-            var serialized = new SerializedObject(component);
-            serialized.FindProperty(property).objectReferenceValue = value;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private static Transform FindChild(Transform parent, string name)
-        {
-            foreach (Transform child in parent)
-                if (child.name == name) return child;
-
-            return null;
         }
 
         private static Transform FindDeep(string name)

@@ -15,7 +15,7 @@ MonoBehaviour:
   _actorStruct:
     MaxLife: 100
     WalkSpeed: 1.8
-    RunSpeed: 5.5
+    RunSpeed: 4
     TurnSpeed: 220
   _hurtSound: {fileID: 0}
   _deathSound: {fileID: 0}
@@ -23,5 +23,5 @@ MonoBehaviour:
   _enemyStruct:
     DetectionRadius: 1
     AttackRange: 1
-    AttackDamage: 25
+    AttackDamage: 1000
     AttackCooldown: 5

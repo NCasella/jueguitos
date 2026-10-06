@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using Combat.Weapons;
 using Commands;
 using Core;
+using Gamemodes;
 using Inventory.Items;
 using UnityEngine;
 
 namespace Inventory
 {
-    public class Equipment : MonoBehaviour, IEquipment
+    public class Equipment : ModeBehaviour, IEquipment
     {
         [SerializeField] private Transform _socket;
 
@@ -25,22 +26,28 @@ namespace Inventory
         public int ReserveAmmo =>
             _activeWeapon != null && _activeWeapon.Ammo != null ? Bag.CountOf(_activeWeapon.Ammo) : 0;
 
-        private PlayerInventory Bag => InventoryManager.instance.GetBag(GameMode.THIRD_PERSON);
+        private PlayerInventory Bag => InventoryManager.instance.GetBag(ActiveMode);
 
-        private void Start()
+        protected override void Start()
         {
             ActionsManager.instance.OnInventoryChanged += HandleInventoryChanged;
             ReloadCommand = new CmdReload(this);
+            Preload(Bag);
 
-            var bag = Bag;
-            Preload(bag);
-            HandleInventoryChanged(GameMode.THIRD_PERSON, bag);
+            base.Start();
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
+            base.OnDestroy();
             if (ActionsManager.instance != null)
                 ActionsManager.instance.OnInventoryChanged -= HandleInventoryChanged;
+        }
+
+        protected override void OnModeApplied(bool isActive)
+        {
+            if (isActive) EquipSelected(Bag);
+            else Holster();
         }
 
         private void Preload(PlayerInventory bag)
@@ -94,8 +101,11 @@ namespace Inventory
 
         private void HandleInventoryChanged(GameMode mode, PlayerInventory inventory)
         {
-            if (mode != GameMode.THIRD_PERSON) return;
+            if (mode == ActiveMode && IsActive) EquipSelected(inventory);
+        }
 
+        private void EquipSelected(PlayerInventory inventory)
+        {
             var slot = inventory.Slots[inventory.SelectedIndex];
             if (!slot.IsEmpty && slot.Definition is WeaponItem weapon) Equip(weapon);
             else Holster();

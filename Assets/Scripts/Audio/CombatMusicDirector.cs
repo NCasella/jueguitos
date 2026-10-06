@@ -15,7 +15,7 @@ namespace Audio
         private void Start()
         {
             ActionsManager.instance.OnHuntingChanged += OnHuntingChanged;
-            MusicManager.instance.Play(_exploreTrack);
+            PlayOrSilence(_exploreTrack);
         }
 
         private void OnDestroy()
@@ -32,8 +32,13 @@ namespace Audio
             else _hunters.Remove(hunter);
 
             bool isCombat = _hunters.Count > 0;
-            if (isCombat != wasCombat)
-                MusicManager.instance.Play(isCombat ? _combatTrack : _exploreTrack);
+            if (isCombat != wasCombat) PlayOrSilence(isCombat ? _combatTrack : _exploreTrack);
+        }
+
+        private static void PlayOrSilence(MusicTrack track)
+        {
+            if (track != null) MusicManager.instance.Play(track);
+            else MusicManager.instance.Stop();
         }
     }
 }
