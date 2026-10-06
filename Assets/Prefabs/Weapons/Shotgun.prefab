@@ -50,7 +50,7 @@ MonoBehaviour:
   _parent: {fileID: 0}
   _bulletCount: 10
   _grip: {fileID: 0}
-  _bulletsPerRadius: 1.1
+  _bulletsPerRadius: 0.5
 --- !u!82 &8927291755852737392
 AudioSource:
   m_ObjectHideFlags: 0

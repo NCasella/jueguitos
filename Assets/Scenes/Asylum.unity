@@ -1892,7 +1892,7 @@ PrefabInstance:
       value: bloodbah (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5826509526520156494, guid: 97deb3e4a7c1f47bfbebc2f6c856f69a, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c42e61652c1974785a4b18e765289f41, type: 2}
     m_RemovedComponents: []
@@ -3182,7 +3182,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 4, y: -96}
+  m_AnchoredPosition: {x: 45.6, y: -128}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &603088711
@@ -3198,7 +3198,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 0.8867924, g: 0.12130654, b: 0.12130654, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3207,16 +3207,16 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: fdae1a84fd106a64b8cc22156b5f760d, type: 3}
-    m_FontSize: 36
-    m_FontStyle: 0
+    m_FontSize: 40
+    m_FontStyle: 2
     m_BestFit: 0
     m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: New Text
 --- !u!222 &603088712
@@ -3397,6 +3397,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1948501435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &626880927 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b5d002a6f2ba7429993db6839584c59f, type: 3}
+  m_PrefabInstance: {fileID: 853186023}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &636076098 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4818681265188252891, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -3841,7 +3846,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 50.3, y: 31.6}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &712343768 stripped
@@ -4510,7 +4515,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b5d002a6f2ba7429993db6839584c59f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 853186026}
   m_SourcePrefab: {fileID: 100100000, guid: b5d002a6f2ba7429993db6839584c59f, type: 3}
 --- !u!4 &853186024 stripped
 Transform:
@@ -4522,6 +4530,18 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: b5d002a6f2ba7429993db6839584c59f, type: 3}
   m_PrefabInstance: {fileID: 853186023}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &853186026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 626880927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f76c64bf6ea7294ea6ae088361bf179, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.FootstepEmitter
 --- !u!1 &854477598
 GameObject:
   m_ObjectHideFlags: 0
@@ -5457,7 +5477,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -384.2289
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7174,7 +7194,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -4, y: -10}
+  m_AnchoredPosition: {x: -4, y: 79.5}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1386535917
@@ -9410,7 +9430,7 @@ PrefabInstance:
       value: bloodbah
       objectReference: {fileID: 0}
     - target: {fileID: 5826509526520156494, guid: 97deb3e4a7c1f47bfbebc2f6c856f69a, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c42e61652c1974785a4b18e765289f41, type: 2}
     m_RemovedComponents: []
@@ -10125,7 +10145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -384.2289
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_LocalRotation.w

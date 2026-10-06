@@ -16,7 +16,7 @@ MonoBehaviour:
     Bullet: {fileID: 2230061259805787022, guid: c657a673b479d6649a2a8e62a30fd7cd, type: 3}
     Damage: 10
     Capacity: 8
-    FireRate: 1
+    FireRate: 4
     QuickFireMod: 0
     BulletsPerFire: 8
     ShootSound: {fileID: 11400000, guid: 60d9561ac9a6b6b409125bdf5d0210b9, type: 2}
