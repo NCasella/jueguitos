@@ -17,6 +17,6 @@ MonoBehaviour:
     WalkSpeed: 1.4
     RunSpeed: 5
     TurnSpeed: 150
-  _hurtSound: {fileID: 0}
+  _hurtSound: {fileID: 11400000, guid: 20b57ad7b01c4c543a508d0f6f332e24, type: 2}
   _deathSound: {fileID: 0}
   _footstepSound: {fileID: 11400000, guid: 90f12632d67913d4b8306864338938a8, type: 2}

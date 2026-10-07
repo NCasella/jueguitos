@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2d08e4cf7244844a9294acf508ac72, type: 3}
+  m_Name: VampireHit
+  m_EditorClassIdentifier: Assembly-CSharp::Audio.SoundEvent
+  _clips:
+  - {fileID: 8300000, guid: 42b168df1d20bcb48bb2720154493aef, type: 3}
+  - {fileID: 8300000, guid: a46556c11af789a4fb38bc6b14e20ece, type: 3}
+  - {fileID: 8300000, guid: e7179b0f63bc89441b61720df801bd1b, type: 3}
+  volume: 1
+  pitchRange: {x: 1, y: 1}
+  spatialBlend: 1
