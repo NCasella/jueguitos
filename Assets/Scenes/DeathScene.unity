@@ -154,7 +154,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &140635932
 MonoBehaviour:
@@ -351,6 +351,7 @@ MonoBehaviour:
   _request: {fileID: 11400000, guid: a50da17ef7cb85d4cbc2146e1e520bb7, type: 2}
   _fallbackScene: Menu
   _minimumDisplaySeconds: 4
+  _continueButton: {fileID: 0}
 --- !u!114 &756460473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -414,7 +415,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 15, y: 141}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 800, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1298076578
 MonoBehaviour:
@@ -436,10 +437,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: O death cometh once more
+  m_text: O death cometh once more...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
-  m_sharedMaterial: {fileID: 3919441240337005588, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
