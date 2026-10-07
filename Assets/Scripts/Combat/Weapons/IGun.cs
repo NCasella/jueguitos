@@ -9,6 +9,7 @@ namespace Combat.Weapons
 
         GameObject Bullet {get;}
         Transform Parent {get;}
+        Transform Muzzle {get;}
         int Damage {get;}
         int Capacity {get;}
         int BulletCount {get;}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponStats
   _statsStruct:
     Bullet: {fileID: 2230061259805787022, guid: c657a673b479d6649a2a8e62a30fd7cd, type: 3}
-    Damage: 10
+    Damage: 15
     Capacity: 8
     FireRate: 4
     QuickFireMod: 0

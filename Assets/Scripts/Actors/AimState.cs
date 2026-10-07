@@ -15,6 +15,8 @@ namespace Actors
         [Tooltip("Que tan rapido sube o baja la punteria, en grados por segundo.")]
         [SerializeField] private float _pitchSpeed = 90f;
 
+        public float PitchSpeed => _pitchSpeed;
+
         public bool IsAiming { get; private set; }
 
         /// <summary>Grados desde el horizonte. Positivo apunta hacia arriba.</summary>

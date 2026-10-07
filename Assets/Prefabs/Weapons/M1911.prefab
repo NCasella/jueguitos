@@ -31,6 +31,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3711818353250793909}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6962743608106984995
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2991552140722172367}
+  m_Layer: 0
+  m_Name: Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2991552140722172367
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6962743608106984995}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0129, z: -0.0138}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3711818353250793909}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3749737472191667806
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -101,6 +132,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9186197334d4b4098b3c5cb4e9544752, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4936799487180662183}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9186197334d4b4098b3c5cb4e9544752, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2991552140722172367}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9186197334d4b4098b3c5cb4e9544752, type: 3}
       insertIndex: -1
@@ -230,5 +264,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pistol
   _stats: {fileID: 11400000, guid: 8a7cc600b1128544aa8eb0c9b550634a, type: 2}
   _parent: {fileID: 0}
+  _muzzle: {fileID: 3711818353250793909}
   _bulletCount: 7
   _grip: {fileID: 4936799487180662183}

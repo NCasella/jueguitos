@@ -8,6 +8,7 @@ namespace Actors
     public class Player : Actor
     {
         public AimState Aim { get; private set; }
+        public AimAssist AimAssist { get; private set; }
         public IEquipment Equipment { get; private set; }
         public IInteractor Interactor { get; } = new Interactor();
 
@@ -19,6 +20,7 @@ namespace Actors
         {
             base.Awake();
             Aim = GetComponentInChildren<AimState>(true);
+            AimAssist = GetComponentInChildren<AimAssist>(true);
             Equipment = GetComponentInChildren<IEquipment>(true);
             Walk = GetComponent<Walk>();
             Run = GetComponent<Run>();

@@ -23,15 +23,23 @@ namespace Actors.AI
         public bool HasReached(Vector3 destination, float radius) =>
             Offset(destination).sqrMagnitude <= radius * radius;
 
-        public void Face(Vector3 destination)
+        public float YawTo(Vector3 destination)
         {
             var offset = Offset(destination);
-            if (offset.sqrMagnitude <= Mathf.Epsilon) return;
+            return offset.sqrMagnitude <= Mathf.Epsilon ? 0f : Vector3.SignedAngle(_body.forward, offset, Vector3.up);
+        }
 
-            var yawError = Vector3.SignedAngle(_body.forward, offset, Vector3.up);
+        public bool IsFacing(Vector3 destination) => Mathf.Abs(YawTo(destination)) <= _facingTolerance;
+
+        public void Face(Vector3 destination)
+        {
+            var yawError = YawTo(destination);
             if (Mathf.Abs(yawError) <= _facingTolerance) return;
 
-            EventQueueManager.instance.AddCommand(new CmdPlayerTurn(_turn, Vector3.up * Mathf.Sign(yawError)));
+            var fullStep = _turn.Speed * Time.deltaTime;
+            var stepFraction = Mathf.Clamp(yawError / fullStep, -1f, 1f);
+
+            EventQueueManager.instance.AddCommand(new CmdPlayerTurn(_turn, Vector3.up * stepFraction));
         }
 
         public void Seek(Vector3 destination, IMovable gait)

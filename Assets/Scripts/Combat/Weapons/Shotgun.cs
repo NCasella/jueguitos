@@ -6,7 +6,7 @@ namespace Combat.Weapons
 {
     public class Shotgun : Gun
     {
-        [SerializeField] private float _spreadAngle = 1.5f;
+        [SerializeField] private float _spreadAngle = 1f;
         protected override void FireMechanism()
         {
             for (int i = 0; i < BulletsPerFire; i++)
@@ -15,7 +15,7 @@ namespace Combat.Weapons
                     Random.Range(-_spreadAngle, _spreadAngle),
                     Random.Range(-_spreadAngle, _spreadAngle),
                     0f);
-                GameObject bullet = Instantiate(Bullet, transform.position, transform.rotation * spread, Parent);
+                GameObject bullet = Instantiate(Bullet, Muzzle.position, Muzzle.rotation * spread, Parent);
                 bullet.GetComponent<IBullet>().SetGunOwner(this);
             }
         }

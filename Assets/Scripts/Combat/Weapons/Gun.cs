@@ -13,6 +13,10 @@ namespace Combat.Weapons
         public Transform Parent => _parent;
         [SerializeField] private Transform _parent;
 
+        [Tooltip("Punta del cañon. Su eje Z (flecha azul) marca hacia donde salen las balas.")]
+        [SerializeField] private Transform _muzzle;
+        public Transform Muzzle => _muzzle != null ? _muzzle : transform;
+
 
         public int Damage => _stats.Damage;
         public int Capacity => _stats.Capacity;

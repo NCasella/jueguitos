@@ -54,6 +54,7 @@ namespace PlayerInput
             var aim = Player.Aim;
 
             bool aiming = equipment != null && equipment.ActiveGun != null && Input.GetKey(_aim);
+            bool aimStarted = aiming && aim != null && !aim.IsAiming;
             if (aim != null) aim.SetAiming(aiming);
 
             if (aiming)
@@ -64,6 +65,7 @@ namespace PlayerInput
             else ProcessMovement(_moveMapping, ActiveMovement);
 
             ProcessMovement(_turnMapping, _turn);
+            UpdateAimAssist(aiming, aimStarted);
 
             if (equipment != null && equipment.ActiveGun != null)
             {
@@ -74,6 +76,27 @@ namespace PlayerInput
             if (Input.GetKeyDown(KeyCode.F11)) ActionsManager.instance.ActionGameOver(true);
             if (Input.GetKeyDown(KeyCode.F12)) ActionsManager.instance.ActionGameOver(false);
         }
+
+        private void OnDisable()
+        {
+            if (Player != null && Player.AimAssist != null) Player.AimAssist.Cancel();
+        }
         #endregion
+
+        private bool IsTurning => Input.GetKey(_moveLeft) || Input.GetKey(_moveRight);
+        private bool IsPitching => Input.GetKey(_moveForward) || Input.GetKey(_moveBack);
+
+        private void UpdateAimAssist(bool aiming, bool aimStarted)
+        {
+            var aimAssist = Player.AimAssist;
+            if (aimAssist == null) return;
+
+            if (!aiming || IsTurning) aimAssist.Cancel();
+            else if (aimStarted) aimAssist.Begin(Player.Equipment.ActiveGun.Muzzle);
+
+            if (IsPitching) aimAssist.LeavePitchToPlayer();
+
+            aimAssist.Tick();
+        }
     }
 }
