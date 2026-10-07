@@ -1,22 +1,19 @@
-using Actors;
 using Audio;
+using Interaction;
 using UnityEngine;
 
 namespace Inventory.Items
 {
-    [RequireComponent(typeof(Collider))]
-    public class ItemPickup : MonoBehaviour
+    [RequireComponent(typeof(InteractionZone))]
+    public class ItemPickup : MonoBehaviour, IInteractable
     {
         [SerializeField] private Item _definition;
         [SerializeField, Min(1)] private int _amount = 1;
 
-        private void OnTriggerEnter(Collider other)
+        public void Interact()
         {
-            if (other.GetComponentInParent<Player>() == null) return;
-
             var provider = GetComponentInParent<IInventoryProvider>();
-            if (provider?.Inventory == null) return;
-            if (!provider.Inventory.TryAdd(_definition, _amount)) return;
+            if (provider?.Inventory == null || !provider.Inventory.TryAdd(_definition, _amount)) return;
 
             AudioManager.instance.Play(_definition.PickUpSound, transform.position);
             Destroy(gameObject);
