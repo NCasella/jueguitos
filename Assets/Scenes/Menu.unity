@@ -158,7 +158,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 287}
+  m_AnchoredPosition: {x: 51, y: 295}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &479632714
@@ -183,15 +183,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Renfield
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
-  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
+  m_sharedMaterial: {fileID: 3919441240337005588, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4290756571
+  m_fontColor: {r: 0.8584906, g: 0.7491545, b: 0.7491545, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -208,8 +208,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
-  m_fontSizeBase: 60
+  m_fontSize: 90
+  m_fontSizeBase: 90
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -247,7 +247,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -21.450684, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -700,12 +700,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontSize
-      value: 22
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+      objectReference: {fileID: 11400000, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontColor.b
       value: 1
@@ -720,12 +720,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontSizeBase
-      value: 22
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+      objectReference: {fileID: 3919441240337005588, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
@@ -1122,12 +1122,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontSize
-      value: 22
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+      objectReference: {fileID: 11400000, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontColor.b
       value: 1
@@ -1142,12 +1142,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontSizeBase
-      value: 22
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+      objectReference: {fileID: 3919441240337005588, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
     - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
