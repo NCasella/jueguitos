@@ -182,13 +182,12 @@ Class names below are examples of the rule, not an inventory.
   `Item`s; a stack's count is the quantity. Item-dependent actions are mediated by
   the owner behind an interface (reload goes through `IEquipment`, which feeds
   rounds to `IGun`).
-- **Interaction is a key press on a place or a key item.** `IInteractable` is the
-  contract for places in the map and for key items, which are picked up with the key
-  press; every other pickup stays walk-in. Reach and effect are separate components,
-  and one press resolves to exactly one interactable through the actor's
-  `IInteractor`. An interactable that becomes unavailable withdraws from the
-  interactor instead of refusing the call. A place is world-agnostic — which world it
-  sits in is a scene decision.
+- **Interaction is a key press on a place or a pickup.** `IInteractable` is the
+  contract for places in the map and for pickups; nothing is collected by walking
+  into it. Reach and effect are separate components, and one press resolves to
+  exactly one interactable through the actor's `IInteractor`. An interactable that
+  becomes unavailable withdraws from the interactor instead of refusing the call. A
+  place is world-agnostic — which world it sits in is a scene decision.
 - **Authored data is never degraded by tools or play.** Editor tools apply derived
   values as idempotent scene overrides; they don't bake results into prefabs or
   shared `.mat` assets. Runtime state on a ScriptableObject is `[NonSerialized]`.

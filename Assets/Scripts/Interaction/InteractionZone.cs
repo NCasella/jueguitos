@@ -1,3 +1,4 @@
+using System;
 using Actors;
 using UnityEngine;
 
@@ -17,6 +18,11 @@ namespace Interaction
         {
             _interactable = GetComponent<IInteractable>();
             _conditional = _interactable as IConditionalInteractable;
+
+            if (!Array.Exists(GetComponents<Collider>(), candidate => candidate.isTrigger))
+                Debug.LogWarning($"{nameof(InteractionZone)} on '{name}' has no trigger collider: " +
+                                 "the player will never reach it. Tick 'Is Trigger' on a collider here.", this);
+
             if (_interactable != null) return;
 
             Debug.LogError($"{nameof(InteractionZone)} on '{name}' has no {nameof(IInteractable)} to offer.", this);
