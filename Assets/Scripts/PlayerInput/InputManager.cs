@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Actors;
 using Commands;
 using Core;
+using Inventory;
 using Movement;
 using UnityEngine;
 
@@ -20,12 +21,19 @@ namespace PlayerInput
         [Header("KEY BINDING - INTERACTION")]
         [SerializeField] private KeyCode _interact = KeyCode.Space;
 
+        [Header("KEY BINDING - HAND")]
+        [SerializeField] private KeyCode _aim = KeyCode.Mouse1;
+        [SerializeField] private KeyCode _primary = KeyCode.Mouse0;
+        [SerializeField] private KeyCode _reload = KeyCode.R;
+
+        private IEquipment _hand;
         private IMovable _activeMovement;
         private bool _isGameOver;
         private bool _isSuspended;
         private bool _isPaused;
 
         protected Player Player => _player;
+        protected IEquipment Hand => _hand;
         protected IMovable ActiveMovement => _activeMovement;
 
         protected virtual void Start()
@@ -38,6 +46,7 @@ namespace PlayerInput
             }
 
             _activeMovement = _player.Walk;
+            _hand = GetComponentInParent<IEquipment>();
 
             ActionsManager.instance.OnGameOver += OnGameOver;
             ActionsManager.instance.OnPlayerControlSuspended += OnControlSuspended;
@@ -51,6 +60,11 @@ namespace PlayerInput
             ActionsManager.instance.OnGameOver -= OnGameOver;
             ActionsManager.instance.OnPlayerControlSuspended -= OnControlSuspended;
             ActionsManager.instance.OnPauseChanged -= OnPauseChanged;
+        }
+
+        protected virtual void OnDisable()
+        {
+            if (_hand != null) _hand.SetAiming(false);
         }
 
         private void OnGameOver(bool isVictory)
@@ -85,6 +99,17 @@ namespace PlayerInput
             if (!Input.GetKeyDown(_interact) || !interactor.HasTarget) return;
 
             EventQueueManager.instance.AddCommand(new CmdInteract(interactor));
+        }
+
+        protected bool UpdateHand()
+        {
+            if (_hand == null) return false;
+
+            _hand.SetAiming(Input.GetKey(_aim));
+            if (Input.GetKeyDown(_primary)) EventQueueManager.instance.AddCommand(new CmdPrimaryAction(_hand));
+            if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(new CmdReload(_hand));
+
+            return _hand.IsAiming;
         }
 
         protected void ProcessMovement(Dictionary<KeyCode, Func<Vector3>> mapping, IMovable movable)

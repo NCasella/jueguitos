@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Combat.Throwing;
-using Commands;
 using UnityEngine;
 
 namespace PlayerInput
@@ -10,15 +8,10 @@ namespace PlayerInput
     {
         [Header("REFERENCES")]
         [SerializeField] private Transform _head;
-        [SerializeField] private Thrower _thrower;
 
         [Header("KEY BINDING - MOVEMENT")]
         [SerializeField] private KeyCode _strafeLeft = KeyCode.A;
         [SerializeField] private KeyCode _strafeRight = KeyCode.D;
-
-        [Header("KEY BINDING - THROW")]
-        [SerializeField] private KeyCode _aim = KeyCode.Mouse1;
-        [SerializeField] private KeyCode _throw = KeyCode.Mouse0;
 
         [Header("MOUSE LOOK")]
         [SerializeField] private float _lookSensitivity = 2f;
@@ -44,10 +37,10 @@ namespace PlayerInput
 
         private void OnEnable() => SetCursorCaptured(true);
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             SetCursorCaptured(false);
-            if (_thrower != null) _thrower.SetAiming(false);
         }
 
         private static void SetCursorCaptured(bool isCaptured)
@@ -61,17 +54,8 @@ namespace PlayerInput
             Look();
             UpdateRunToggle();
             UpdateInteract();
-            UpdateThrow();
+            UpdateHand();
             ProcessMovement(_moveMapping, ActiveMovement);
-        }
-
-        private void UpdateThrow()
-        {
-            if (_thrower == null) return;
-
-            _thrower.SetAiming(Input.GetKey(_aim));
-            if (_thrower.IsAiming && Input.GetKeyDown(_throw))
-                EventQueueManager.instance.AddCommand(new CmdThrow(_thrower));
         }
 
         private void Look()

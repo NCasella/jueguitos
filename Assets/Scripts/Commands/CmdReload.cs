@@ -1,18 +1,13 @@
-﻿using Inventory;
+using Inventory;
 
 namespace Commands
 {
-    public class CmdReload:ICommand
+    public class CmdReload : ICommand
     {
-        private IEquipment _target;
+        private readonly IEquipment _hand;
 
-        public CmdReload(IEquipment target)
-        {
-            this._target = target;
-        }
+        public CmdReload(IEquipment hand) => _hand = hand;
 
-        public void Execute()=>_target.ReloadWeapon();
-
-
+        public void Execute() => _hand.Reload();
     }
 }

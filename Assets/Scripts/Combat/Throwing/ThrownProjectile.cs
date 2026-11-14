@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using Actors.AI;
 using Audio;
+using Inventory;
 using UnityEngine;
 
 namespace Combat.Throwing
 {
     [RequireComponent(typeof(Rigidbody))]
-    public class ThrownProjectile : MonoBehaviour
+    public class ThrownProjectile : HeldObject, IThrowTrajectory
     {
         [SerializeField] private SoundEvent _impactSound;
         [Tooltip("Distancia a la que los enemigos escuchan el impacto.")]
@@ -15,9 +16,20 @@ namespace Combat.Throwing
         [SerializeField, Min(0f)] private float _minImpactSpeed = 2f;
         [SerializeField, Min(0f)] private float _spin = 8f;
 
+        [Header("EN LA MANO")]
+        [SerializeField, Min(0f)] private float _throwSpeed = 15f;
+        [SerializeField, Min(0f)] private float _lift = 3f;
+
         private Rigidbody _body;
         private Collider[] _colliders;
+        private Collider[] _throwerBody = System.Array.Empty<Collider>();
+        private Transform _world;
         private bool _isInFlight;
+
+        public Vector3 LaunchOrigin => transform.position;
+        public Vector3 LaunchVelocity => transform.parent.forward * _throwSpeed + Vector3.up * _lift;
+
+        protected override bool IsVisible => IsHeld && IsAiming;
 
         private void Awake()
         {
@@ -25,14 +37,28 @@ namespace Combat.Throwing
             _colliders = GetComponentsInChildren<Collider>();
         }
 
-        public void Hold()
+        public override bool PrimaryAction()
         {
+            var thrown = Instantiate((ThrownProjectile)Source, LaunchOrigin, transform.rotation, _world);
+            thrown.Launch(LaunchVelocity, _throwerBody);
+            return true;
+        }
+
+        public bool IsThrower(Collider collider) => System.Array.IndexOf(_throwerBody, collider) >= 0;
+
+        protected override void OnAttach(Transform world)
+        {
+            _world = world;
+
+            var thrower = GetComponentInParent<CharacterController>();
+            if (thrower != null) _throwerBody = thrower.GetComponentsInChildren<Collider>();
+
             _body.isKinematic = true;
             _body.interpolation = RigidbodyInterpolation.None;
             foreach (var own in _colliders) own.enabled = false;
         }
 
-        public void Launch(Vector3 velocity, IReadOnlyList<Collider> thrower)
+        private void Launch(Vector3 velocity, IReadOnlyList<Collider> thrower)
         {
             foreach (var own in _colliders)
             foreach (var body in thrower)

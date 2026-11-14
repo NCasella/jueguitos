@@ -3,7 +3,7 @@ using Actors;
 using Commands;
 using Core;
 using Gamemodes;
-using Inventory.Items;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Inventory;
@@ -22,21 +22,21 @@ namespace UI
 
         [Header("Detail")]
         [SerializeField] private Text _detailName;
-        [SerializeField] private Button _useButton;
-        [SerializeField] private Button _equipButton;
+        [SerializeField] private Button _actionButton;
+        [SerializeField] private TMP_Text _actionLabel;
         [SerializeField] private Button _closeButton;
 
         private readonly List<InventorySlotView> _views = new();
 
         private IInventory _bag;
+        private IEquipment _hand;
         private int _selectedIndex = -1;
 
         public bool IsOpen { get; private set; }
 
         private void Awake()
         {
-            if (_useButton != null) _useButton.onClick.AddListener(UseSelected);
-            if (_equipButton != null) _equipButton.onClick.AddListener(EquipSelected);
+            if (_actionButton != null) _actionButton.onClick.AddListener(UseSelected);
             if (_closeButton != null) _closeButton.onClick.AddListener(Close);
         }
 
@@ -52,19 +52,27 @@ namespace UI
         private void OnDestroy()
         {
             if (ActionsManager.instance != null) ActionsManager.instance.OnModeChanged -= HandleModeChanged;
-            if (_bag != null) _bag.OnChanged -= HandleBagChanged;
+            Unbind();
         }
 
         private void HandleModeChanged(GameMode mode)
         {
             if (IsOpen) Close();
 
-            if (_bag != null) _bag.OnChanged -= HandleBagChanged;
+            Unbind();
 
             var source = mode == GameMode.THIRD_PERSON ? _thirdPersonInventory : _firstPersonInventory;
             _bag = source != null ? source.Inventory : null;
+            _hand = source != null ? source.GetComponent<IEquipment>() : null;
 
-            if (_bag != null) _bag.OnChanged += HandleBagChanged;
+            if (_hand != null) _hand.OnChanged += HandleContentsChanged;
+            else if (_bag != null) _bag.OnChanged += HandleContentsChanged;
+        }
+
+        private void Unbind()
+        {
+            if (_bag != null) _bag.OnChanged -= HandleContentsChanged;
+            if (_hand != null) _hand.OnChanged -= HandleContentsChanged;
         }
 
         public void Toggle()
@@ -93,7 +101,7 @@ namespace UI
             GameManager.instance.SetPaused(false);
         }
 
-        private void HandleBagChanged()
+        private void HandleContentsChanged()
         {
             if (IsOpen) Redraw();
         }
@@ -112,17 +120,9 @@ namespace UI
         private void UseSelected()
         {
             var slot = SelectedSlot;
-            if (slot == null || slot.IsEmpty || slot.Definition is not IUsableItem) return;
+            if (slot == null || slot.IsEmpty) return;
 
-            EventQueueManager.instance.AddCommand(new CmdUseItem(_bag, slot.Definition, _player.Life));
-        }
-
-        private void EquipSelected()
-        {
-            var slot = SelectedSlot;
-            if (slot == null || slot.IsEmpty || slot.Definition is not IEquippableItem || _player.Equipment == null) return;
-
-            EventQueueManager.instance.AddCommand(new CmdEquipItem(_player.Equipment, slot.Definition));
+            EventQueueManager.instance.AddCommand(new CmdUseItem(_bag, slot.Definition, _player.Life, _hand));
         }
 
         private void EnsureSlots(int count)
@@ -152,11 +152,17 @@ namespace UI
         private void RedrawDetail()
         {
             var slot = SelectedSlot;
-            bool filled = slot != null && !slot.IsEmpty;
+            var item = slot != null && !slot.IsEmpty ? slot.Definition : null;
+            string label = item != null ? item.UseLabel : null;
+            bool isInHand = item != null && _hand != null && item == _hand.Equipped;
 
-            if (_detailName != null) _detailName.text = filled ? slot.Definition.DisplayName : string.Empty;
-            if (_useButton != null) _useButton.gameObject.SetActive(filled && slot.Definition is IUsableItem);
-            if (_equipButton != null) _equipButton.gameObject.SetActive(filled && slot.Definition is IEquippableItem);
+            if (_detailName != null) _detailName.text = item != null ? item.DisplayName : string.Empty;
+            if (_actionLabel != null) _actionLabel.text = label ?? string.Empty;
+
+            if (_actionButton == null) return;
+
+            _actionButton.gameObject.SetActive(label != null);
+            _actionButton.interactable = !isInHand;
         }
     }
 }

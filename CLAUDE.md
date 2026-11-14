@@ -154,11 +154,16 @@ how a given feature works is documented by its code and commit history, not here
 Class names below are examples of the rule, not an inventory.
 
 - **One source of truth.** Data has one owner. Don't add a parallel list or a
-  back-reference that must be kept in sync (a `WeaponItem` owns its gun prefab;
-  `Equipment` derives guns from the bag; `Gun` doesn't point back at its item).
+  back-reference that must be kept in sync (an `Equippable` owns its held prefab;
+  `Equipment` derives what is held from the bag; `Gun` doesn't point back at its
+  item).
 - **One authority per swap.** A world-owned object lives under its world root and
   turns off with it. `ModeBehaviour` is only for components on objects shared by
   both worlds. Never both for the same object.
+- **Shared mechanics don't check the mode.** A mechanic both worlds use (inventory,
+  items, equipment) behaves the same in each. What a world allows comes from the
+  items it holds, not from code that refuses by mode. Rules that belong to one world
+  stay world-owned.
 - **AI and input drive the same seams.** AI enqueues the same commands on
   `EventQueueManager` and uses the same `IMovable` strategies as player input. No
   AI-only movement, no `Update` that moves a transform directly.
@@ -181,7 +186,7 @@ Class names below are examples of the rule, not an inventory.
 - **Gameplay objects stay ignorant of items.** Ammo, keys and consumables are
   `Item`s; a stack's count is the quantity. Item-dependent actions are mediated by
   the owner behind an interface (reload goes through `IEquipment`, which feeds
-  rounds to `IGun`).
+  rounds to the held object).
 - **Interaction is a key press on a place or a pickup.** `IInteractable` is the
   contract for places in the map and for pickups; nothing is collected by walking
   into it. Reach and effect are separate components, and one press resolves to

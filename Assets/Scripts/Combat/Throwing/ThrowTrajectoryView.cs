@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Inventory;
 using UnityEngine;
 
 namespace Combat.Throwing
@@ -6,7 +7,6 @@ namespace Combat.Throwing
     [RequireComponent(typeof(LineRenderer))]
     public class ThrowTrajectoryView : MonoBehaviour
     {
-        [SerializeField] private Thrower _thrower;
         [Tooltip("Opcional: marca que se apoya donde va a caer. No tiene que tener collider.")]
         [SerializeField] private Transform _landingMarker;
         [SerializeField, Min(2)] private int _maxSteps = 60;
@@ -17,7 +17,10 @@ namespace Combat.Throwing
         private readonly RaycastHit[] _hits = new RaycastHit[16];
 
         private LineRenderer _line;
+        private IEquipment _hand;
         private IThrowTrajectory _trajectory;
+
+        private bool IsAiming => _trajectory != null && _trajectory.IsAiming;
 
         private void Awake()
         {
@@ -27,27 +30,33 @@ namespace Combat.Throwing
 
         private void Start()
         {
-            if (_thrower == null)
+            _hand = GetComponentInParent<IEquipment>();
+            if (_hand == null)
             {
-                Debug.LogError($"{nameof(ThrowTrajectoryView)} on '{name}' has no {nameof(Thrower)} to follow.", this);
-                enabled = false;
+                Debug.LogError($"{nameof(ThrowTrajectoryView)} on '{name}' has no {nameof(IEquipment)} above it to follow.", this);
+                Show(false);
                 return;
             }
 
-            _trajectory = _thrower;
-            _trajectory.OnAimingChanged += Show;
-            Show(_trajectory.IsAiming);
+            _hand.OnChanged += Refresh;
+            Refresh();
         }
 
         private void OnDestroy()
         {
-            if (_trajectory != null) _trajectory.OnAimingChanged -= Show;
+            if (_hand != null) _hand.OnChanged -= Refresh;
+        }
+
+        private void Refresh()
+        {
+            _trajectory = _hand.Held as IThrowTrajectory;
+            Show(IsAiming);
         }
 
         private void Show(bool isAiming)
         {
             _line.enabled = isAiming;
-            if (_landingMarker != null) _landingMarker.gameObject.SetActive(false);
+            if (!isAiming && _landingMarker != null) _landingMarker.gameObject.SetActive(false);
             enabled = isAiming;
         }
 

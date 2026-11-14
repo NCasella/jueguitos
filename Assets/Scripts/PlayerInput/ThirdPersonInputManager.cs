@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Actors;
-using Commands;
 using Core;
 using Movement;
 using UnityEngine;
@@ -18,11 +17,6 @@ namespace PlayerInput
         [Header("KEY BINDING - MOVEMENT")]
         [SerializeField] private KeyCode _moveLeft = KeyCode.A;
         [SerializeField] private KeyCode _moveRight = KeyCode.D;
-
-        [Header("KEY BINDING - WEAPONS")]
-        [SerializeField] private KeyCode _attack = KeyCode.Mouse0;
-        [SerializeField] private KeyCode _aim = KeyCode.Mouse1;
-        [SerializeField] private KeyCode _reload = KeyCode.R;
 
         #region UNITY_EVENTS
         protected override void Start()
@@ -50,10 +44,9 @@ namespace PlayerInput
             UpdateRunToggle();
             UpdateInteract();
 
-            var equipment = Player.Equipment;
             var aim = Player.Aim;
 
-            bool aiming = equipment != null && equipment.ActiveGun != null && Input.GetKey(_aim);
+            bool aiming = UpdateHand();
             bool aimStarted = aiming && aim != null && !aim.IsAiming;
             if (aim != null) aim.SetAiming(aiming);
 
@@ -67,18 +60,13 @@ namespace PlayerInput
             ProcessMovement(_turnMapping, _turn);
             UpdateAimAssist(aiming, aimStarted);
 
-            if (equipment != null && equipment.ActiveGun != null)
-            {
-                if (aiming && Input.GetKeyDown(_attack)) EventQueueManager.instance.AddCommand(equipment.AttackCommand);
-                if (Input.GetKeyDown(_reload)) EventQueueManager.instance.AddCommand(equipment.ReloadCommand);
-            }
-
             if (Input.GetKeyDown(KeyCode.F11)) ActionsManager.instance.ActionGameOver(true);
             if (Input.GetKeyDown(KeyCode.F12)) ActionsManager.instance.ActionGameOver(false);
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             if (Player != null && Player.AimAssist != null) Player.AimAssist.Cancel();
         }
         #endregion
@@ -92,7 +80,7 @@ namespace PlayerInput
             if (aimAssist == null) return;
 
             if (!aiming || IsTurning) aimAssist.Cancel();
-            else if (aimStarted) aimAssist.Begin(Player.Equipment.ActiveGun.Muzzle);
+            else if (aimStarted) aimAssist.Begin(Hand.Held.AimPoint);
 
             if (IsPitching) aimAssist.LeavePitchToPlayer();
 

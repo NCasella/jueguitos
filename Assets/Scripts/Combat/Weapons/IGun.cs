@@ -1,12 +1,10 @@
-using System;
+using Inventory;
 using UnityEngine;
 
 namespace Combat.Weapons
 {
-    public interface IGun
+    public interface IGun : IHeldObject, IReloadable
     {
-        event Action OnMagazineChanged;
-
         GameObject Bullet {get;}
         Transform Parent {get;}
         Transform Muzzle {get;}
@@ -17,10 +15,6 @@ namespace Combat.Weapons
         bool QuickFiremode{get;}
         int BulletsPerFire{get;}
 
-        void Attack();
-        int Reload(int available);
-       void Equip();
-       void Unequip();
        // void Pickup();
        // void Drop();
        //void Sell();

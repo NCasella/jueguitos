@@ -9,12 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28eeb51239d3c420e8ade78b4ac3c988, type: 3}
+  m_Script: {fileID: 11500000, guid: fa8f5019eab7cb744aee7cd4481bd20c, type: 3}
   m_Name: Bottle
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.Items.ThrowableItem
-  _displayName: Botella
-  _icon: {fileID: 0}
+  _displayName: Bottle
+  _icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   _previewModel: {fileID: 0}
   _stackable: 1
   _pickUpSound: {fileID: 0}
-  _projectile: {fileID: 687161269610344767, guid: ce0c94f2cd1124e528e01d84482d9fde, type: 3}
+  _held: {fileID: 687161269610344767, guid: ce0c94f2cd1124e528e01d84482d9fde, type: 3}
+  _supply: {fileID: 0}
+  _consumedByAction: 1

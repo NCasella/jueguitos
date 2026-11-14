@@ -1,13 +1,10 @@
-using System;
+using Inventory;
 using UnityEngine;
 
 namespace Combat.Throwing
 {
-    public interface IThrowTrajectory
+    public interface IThrowTrajectory : IHeldObject
     {
-        event Action<bool> OnAimingChanged;
-
-        bool IsAiming { get; }
         Vector3 LaunchOrigin { get; }
         Vector3 LaunchVelocity { get; }
         bool IsThrower(Collider collider);

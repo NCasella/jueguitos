@@ -1,5 +1,5 @@
 using System.Linq;
-using Combat.Weapons;
+using Inventory;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -7,8 +7,8 @@ using UnityEngine;
 namespace JueguitosEditor
 {
     /// <summary>
-    /// Flujo de dos pasos para el agarre: ubicas el arma a ojo una vez, la horneas como Grip,
-    /// y de ahi en mas el arma se encastra sola contra cualquier mano.
+    /// Flujo de dos pasos para el agarre: ubicas el objeto a ojo una vez, lo horneas como Grip,
+    /// y de ahi en mas se encastra solo contra cualquier mano.
     /// </summary>
     public static class WeaponFitTool
     {
@@ -20,59 +20,55 @@ namespace JueguitosEditor
         {
             if (!TryGetContext(out var player, out var socket)) return;
 
-            var guns = player.GetComponentsInChildren<Gun>(true);
-            foreach (var gun in guns)
+            var helds = player.GetComponentsInChildren<HeldObject>(true);
+            foreach (var held in helds)
             {
-                Undo.RecordObject(gun.transform, "Encastrar arma");
-                gun.SnapToSocket(socket);
+                Undo.RecordObject(held.transform, "Encastrar en la mano");
+                held.SnapToSocket(socket);
 
-                if (gun.Grip == null)
-                    Debug.LogWarning($"[Grip] '{gun.name}' no tiene Grip: lo deje en el origen de la mano. " +
+                if (held.Grip == null)
+                    Debug.LogWarning($"[Grip] '{held.name}' no tiene Grip: lo deje en el origen de la mano. " +
                                      "Ubicalo a ojo y usa 'Hornear agarre actual'.");
             }
 
             EditorSceneManager.MarkSceneDirty(player.scene);
-            Debug.Log($"[Grip] Encastradas {guns.Length} armas.");
+            Debug.Log($"[Grip] Encastrados {helds.Length} objetos.");
         }
 
         [MenuItem("Tools/Jueguitos/Agarres/Hornear agarre actual", false, 11)]
         private static void BakeCurrent()
         {
-            if (!TryGetContext(out var player, out var socket)) return;
-
-            var gun = Selection.activeGameObject == null ? null : Selection.activeGameObject.GetComponent<Gun>();
-            if (gun == null)
+            var held = Selection.activeGameObject == null ? null : Selection.activeGameObject.GetComponent<HeldObject>();
+            var socket = held == null ? null : held.transform.parent;
+            if (socket == null)
             {
-                Debug.LogError("[Grip] Selecciona en la Hierarchy el objeto que tiene el componente Gun " +
-                               "(el arma ya ubicada a ojo en la mano) y volve a correr esto.");
+                Debug.LogError("[Grip] Selecciona en la Hierarchy el objeto con un HeldObject (arma o arrojable), " +
+                               "ya ubicado a ojo como hijo del socket de la mano, y volve a correr esto.");
                 return;
             }
 
-            var grip = gun.transform.Find(GripName);
+            var grip = held.transform.Find(GripName);
             if (grip == null)
             {
                 var go = new GameObject(GripName);
                 Undo.RegisterCreatedObjectUndo(go, "Hornear agarre");
-                Undo.SetTransformParent(go.transform, gun.transform, "Hornear agarre");
+                Undo.SetTransformParent(go.transform, held.transform, "Hornear agarre");
                 grip = go.transform;
             }
 
-            // El grip es, por definicion, donde esta el socket visto desde el arma.
             Undo.RecordObject(grip, "Hornear agarre");
             grip.SetPositionAndRotation(socket.position, socket.rotation);
             grip.localScale = Vector3.one;
 
-            AssignGrip(gun, grip);
+            AssignGrip(held, grip);
 
-            EditorSceneManager.MarkSceneDirty(player.scene);
-            Debug.Log($"[Grip] Agarre de '{gun.name}' horneado en '{GripName}'. " +
-                      "Ya podes mover el arma: 'Encastrar armas en la mano' la devuelve a su lugar.");
+            EditorSceneManager.MarkSceneDirty(held.gameObject.scene);
+            Debug.Log($"[Grip] Agarre de '{held.name}' horneado en '{GripName}' contra '{socket.name}'.");
         }
 
-        /// <summary>El campo es privado, asi que se asigna por SerializedObject en vez de por codigo.</summary>
-        private static void AssignGrip(Gun gun, Transform grip)
+        private static void AssignGrip(HeldObject held, Transform grip)
         {
-            var so = new SerializedObject(gun);
+            var so = new SerializedObject(held);
             so.FindProperty("_grip").objectReferenceValue = grip;
             so.ApplyModifiedProperties();
         }

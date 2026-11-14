@@ -9,18 +9,19 @@ namespace Commands
         private readonly IInventory _bag;
         private readonly Item _item;
         private readonly IDamageable _user;
+        private readonly IEquipment _hand;
 
-        public CmdUseItem(IInventory bag, Item item, IDamageable user)
+        public CmdUseItem(IInventory bag, Item item, IDamageable user, IEquipment hand)
         {
             _bag = bag;
             _item = item;
             _user = user;
+            _hand = hand;
         }
 
         public void Execute()
         {
-            if (_item is not IUsableItem usable) return;
-            if (usable.Use(_user)) _bag.Consume(_item, 1);
+            if (_item.Use(_user, _hand)) _bag.Consume(_item, 1);
         }
     }
 }

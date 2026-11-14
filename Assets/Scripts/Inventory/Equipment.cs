@@ -1,138 +1,132 @@
 using System;
 using System.Collections.Generic;
-using Combat.Weapons;
-using Commands;
-using Gamemodes;
 using Inventory.Items;
 using UnityEngine;
 
 namespace Inventory
 {
-    public class Equipment : ModeBehaviour, IEquipment
+    [RequireComponent(typeof(WorldInventory))]
+    public class Equipment : MonoBehaviour, IEquipment
     {
         [SerializeField] private Transform _socket;
-        [SerializeField] private WorldInventory _inventorySource;
 
-        private readonly Dictionary<IEquippableItem, Gun> _instances = new();
+        private readonly Dictionary<Equippable, HeldObject> _instances = new();
 
         private IInventory _bag;
-        private Item _activeWeapon;
+        private HeldObject _held;
 
-        public event Action<IGun> OnActiveGunChanged;
-        public event Action OnReserveChanged;
+        public event Action OnChanged;
 
-        public IGun ActiveGun { get; private set; }
-        public ICommand AttackCommand { get; private set; }
-        public ICommand ReloadCommand { get; private set; }
+        public Equippable Equipped { get; private set; }
+        public IHeldObject Held => _held;
 
-        public int ReserveAmmo =>
-            _bag != null && _activeWeapon is IEquippableItem w && w.Ammo != null ? _bag.CountOf(w.Ammo) : 0;
+        public bool IsAiming => _held != null && _held.IsAiming;
 
-        protected override void Start()
+        public int Supply =>
+            Equipped != null && Equipped.Supply != null ? _bag.CountOf(Equipped.Supply) : 0;
+
+        private void Awake()
         {
-            ReloadCommand = new CmdReload(this);
-            _bag = _inventorySource != null ? _inventorySource.Inventory : null;
-
-            if (_bag != null)
+            if (_socket == null)
             {
-                Preload();
-                _bag.OnChanged += HandleBagChanged;
+                Debug.LogError($"{nameof(Equipment)} on '{name}' needs a socket.", this);
+                enabled = false;
+                return;
             }
 
-            base.Start();
-
-            if (IsActive) EquipFirstWeapon();
+            _bag = GetComponent<IInventoryProvider>().Inventory;
+            _bag.OnChanged += Reconcile;
         }
 
-        private void EquipFirstWeapon()
+        private void OnEnable()
         {
-            if (_bag == null) return;
+            Reconcile();
+            if (_held != null) _held.SetHeld(true);
+        }
 
+        private void OnDisable()
+        {
+            if (_held != null) _held.SetHeld(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (_bag != null) _bag.OnChanged -= Reconcile;
+        }
+
+        public void Equip(Equippable item)
+        {
+            if (_bag == null || item == null || item == Equipped || item.Held == null) return;
+            if (_bag.CountOf(item) == 0) return;
+
+            if (Equipped != null) PutAway();
+            Hold(item);
+            RaiseChanged();
+        }
+
+        public void SetAiming(bool isAiming)
+        {
+            if (_held != null) _held.SetAiming(isAiming);
+        }
+
+        public void PrimaryAction()
+        {
+            if (!IsAiming) return;
+
+            bool spentItself = _held.PrimaryAction();
+            if (spentItself) _bag.Consume(Equipped, 1);
+        }
+
+        public void Reload()
+        {
+            if (_held is not IReloadable reloadable || Equipped.Supply == null) return;
+
+            int loaded = reloadable.Reload(Supply);
+            if (loaded > 0) _bag.Consume(Equipped.Supply, loaded);
+        }
+
+        private void Reconcile()
+        {
+            if (Equipped != null && _bag.CountOf(Equipped) == 0) PutAway();
+            if (Equipped == null) Hold(FirstEquippable());
+            RaiseChanged();
+        }
+
+        private void Hold(Equippable item)
+        {
+            if (item == null) return;
+
+            Equipped = item;
+            _held = InstanceOf(item);
+            _held.OnChanged += RaiseChanged;
+            _held.SetHeld(isActiveAndEnabled);
+        }
+
+        private void PutAway()
+        {
+            _held.OnChanged -= RaiseChanged;
+            _held.SetHeld(false);
+            _held = null;
+            Equipped = null;
+        }
+
+        private HeldObject InstanceOf(Equippable item)
+        {
+            if (_instances.TryGetValue(item, out var existing)) return existing;
+
+            var held = item.Held.TakeInHand(_socket, transform);
+            _instances[item] = held;
+            return held;
+        }
+
+        private Equippable FirstEquippable()
+        {
             foreach (var slot in _bag.Slots)
-                if (!slot.IsEmpty && slot.Definition is IEquippableItem)
-                {
-                    Equip(slot.Definition);
-                    return;
-                }
+                if (!slot.IsEmpty && slot.Definition is Equippable item && item.Held != null) return item;
+
+            return null;
         }
 
-        protected override void OnDestroy()
-        {
-            base.OnDestroy();
-            if (_bag != null) _bag.OnChanged -= HandleBagChanged;
-        }
-
-        protected override void OnModeApplied(bool isActive)
-        {
-            if (ActiveGun == null) return;
-            if (isActive) ActiveGun.Equip();
-            else ActiveGun.Unequip();
-        }
-
-        private void Preload()
-        {
-            foreach (var slot in _bag.Slots)
-                if (!slot.IsEmpty && slot.Definition is IEquippableItem weapon) GetOrCreate(weapon);
-        }
-
-        private Gun GetOrCreate(IEquippableItem weapon)
-        {
-            if (_instances.TryGetValue(weapon, out var existing)) return existing;
-            if (weapon.GunPrefab == null) return null;
-
-            var gun = Instantiate(weapon.GunPrefab);
-            gun.SnapToSocket(_socket);
-            gun.Unequip();
-            _instances[weapon] = gun;
-            return gun;
-        }
-
-        public void Equip(Item weapon)
-        {
-            if (!IsActive || weapon is not IEquippableItem equippable) return;
-
-            var gun = GetOrCreate(equippable);
-            if (gun == null || ActiveGun == gun) return;
-
-            if (ActiveGun != null) ActiveGun.Unequip();
-
-            gun.Equip();
-            ActiveGun = gun;
-            _activeWeapon = weapon;
-            AttackCommand = new CmdAttack(gun);
-            OnActiveGunChanged?.Invoke(ActiveGun);
-            OnReserveChanged?.Invoke();
-        }
-
-        private void Holster()
-        {
-            if (ActiveGun == null) return;
-
-            ActiveGun.Unequip();
-            ActiveGun = null;
-            _activeWeapon = null;
-            AttackCommand = null;
-
-            OnActiveGunChanged?.Invoke(null);
-            OnReserveChanged?.Invoke();
-        }
-
-        public void ReloadWeapon()
-        {
-            if (ActiveGun == null || _activeWeapon is not IEquippableItem w || w.Ammo == null) return;
-
-            int used = ActiveGun.Reload(ReserveAmmo);
-            if (used > 0)
-            {
-                _bag.Consume(w.Ammo, used);
-                OnReserveChanged?.Invoke();
-            }
-        }
-
-        private void HandleBagChanged()
-        {
-            if (_activeWeapon != null && _bag.CountOf(_activeWeapon) == 0) Holster();
-            OnReserveChanged?.Invoke();
-        }
+        private void RaiseChanged() => OnChanged?.Invoke();
     }
 }

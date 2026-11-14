@@ -4,15 +4,19 @@ using UnityEngine;
 namespace Inventory.Items
 {
     [CreateAssetMenu(menuName = "Items/Consumable")]
-    public class ConsumableItem : Item, IUsableItem
+    public class ConsumableItem : Item
     {
+        private const string Label = "Use";
+
         [SerializeField, Min(1)] private int _lifeRecovery = 25;
         public int LifeRecovery => _lifeRecovery;
 
-        public bool Use(IDamageable life)
+        public override string UseLabel => Label;
+
+        public override bool Use(IDamageable user, IEquipment hand)
         {
-            if (life == null || life.Life >= life.MaxLife) return false;
-            life.ApplyLifeRecovery(_lifeRecovery);
+            if (user == null || user.Life >= user.MaxLife) return false;
+            user.ApplyLifeRecovery(_lifeRecovery);
             return true;
         }
     }

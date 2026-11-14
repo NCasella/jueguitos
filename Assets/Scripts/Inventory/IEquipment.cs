@@ -1,21 +1,20 @@
 using System;
-using Combat.Weapons;
-using Commands;
 using Inventory.Items;
 
 namespace Inventory
 {
     public interface IEquipment
     {
-        event Action<IGun> OnActiveGunChanged;
-        event Action OnReserveChanged;
+        event Action OnChanged;
 
-        IGun ActiveGun { get; }
-        int ReserveAmmo { get; }
-        ICommand AttackCommand { get; }
-        ICommand ReloadCommand { get; }
+        Equippable Equipped { get; }
+        IHeldObject Held { get; }
+        int Supply { get; }
+        bool IsAiming { get; }
 
-        void Equip(Item weapon);
-        void ReloadWeapon();
+        void Equip(Equippable item);
+        void SetAiming(bool isAiming);
+        void PrimaryAction();
+        void Reload();
     }
 }

@@ -1,4 +1,5 @@
 using Audio;
+using Life;
 using UnityEngine;
 
 namespace Inventory.Items
@@ -16,5 +17,9 @@ namespace Inventory.Items
         public virtual GameObject PreviewModel => _previewModel;
         public bool Stackable => _stackable;
         public SoundEvent PickUpSound => _pickUpSound;
+
+        public virtual string UseLabel => null;
+
+        public virtual bool Use(IDamageable user, IEquipment hand) => false;
     }
 }
