@@ -59,6 +59,7 @@ namespace JueguitosEditor
         {
             ("metallicsmoothness", TextureRole.MetallicSmoothness),
             ("occlusionroughnessmetallic", TextureRole.OcclusionRoughnessMetallic),
+            ("occlusionroughnessmetal", TextureRole.OcclusionRoughnessMetallic),
             ("albedocutout", TextureRole.AlbedoCutout),
             ("albedotransparent", TextureRole.AlbedoTransparent),
             ("opacitymask", TextureRole.OpacityMask),
