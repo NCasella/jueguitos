@@ -8223,7 +8223,7 @@ Transform:
   m_GameObject: {fileID: 1398350961}
   serializedVersion: 2
   m_LocalRotation: {x: 0.027306775, y: 0.040266324, z: -0.0003194003, w: 0.9988158}
-  m_LocalPosition: {x: 5.122121, y: 1.5394993, z: -4.4290185}
+  m_LocalPosition: {x: 5.1311207, y: 1.5894996, z: -4.3215184}
   m_LocalScale: {x: 0.87932205, y: 0.44343004, z: 0.4114499}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8268,7 +8268,7 @@ MonoBehaviour:
   Lens:
     FieldOfView: 60.000004
     OrthographicSize: 5
-    NearClipPlane: 0.3
+    NearClipPlane: 0.051
     FarClipPlane: 1000
     Dutch: 0
     ModeOverride: 0
@@ -10852,7 +10852,7 @@ Transform:
   m_GameObject: {fileID: 1762311729}
   serializedVersion: 2
   m_LocalRotation: {x: 0.027306775, y: 0.040266324, z: -0.0003194003, w: 0.9988158}
-  m_LocalPosition: {x: 0.067, y: 3.079, z: 0.055}
+  m_LocalPosition: {x: 0.085, y: 3.179, z: 0.27}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
