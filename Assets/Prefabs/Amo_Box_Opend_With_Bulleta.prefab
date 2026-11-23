@@ -74,6 +74,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: aa113e2876dd9144ab01e94991a33a43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7839117835658392448}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: aa113e2876dd9144ab01e94991a33a43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1499207445526141117}
   m_SourcePrefab: {fileID: 100100000, guid: aa113e2876dd9144ab01e94991a33a43, type: 3}
 --- !u!1 &6886218049143883989 stripped
 GameObject:
@@ -109,9 +112,21 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.2, y: 0.1, z: 0.1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1499207445526141117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6886218049143883989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone

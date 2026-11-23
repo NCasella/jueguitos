@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6481712102584933890}
   - component: {fileID: 7761818455463028077}
   - component: {fileID: 36957626069202233}
+  - component: {fileID: 1851908338105047015}
   m_Layer: 0
   m_Name: 12x70 rem open dirty
   m_TagString: Untagged
@@ -117,7 +118,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -138,6 +139,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.Items.ItemPickup
   _definition: {fileID: 11400000, guid: c428f35403315764296c5e9f2b8e78a3, type: 2}
   _amount: 8
+--- !u!114 &1851908338105047015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481712102582927554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone
 --- !u!1001 &244165898379919934
 PrefabInstance:
   m_ObjectHideFlags: 0
