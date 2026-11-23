@@ -2349,6 +2349,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Syringe (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3062,9 +3066,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.PuzzleGroup
   _puzzles:
-  - {fileID: 2465301891888705038}
-  - {fileID: 1256982163}
-  - {fileID: 266160668}
+  - {fileID: 1993904314}
+  - {fileID: 1852741050}
+  - {fileID: 582889342}
 --- !u!1 &305752573
 GameObject:
   m_ObjectHideFlags: 0
@@ -4561,6 +4565,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 582889343}
+    - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 582889346}
+    - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 582889345}
   m_SourcePrefab: {fileID: 100100000, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
 --- !u!4 &582889341 stripped
 Transform:
@@ -4587,6 +4597,35 @@ MonoBehaviour:
   _accepts: {fileID: 11400000, guid: 32100893757ac491e87036ef8d0ed8eb, type: 2}
   _placedVisual: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
   _placeSound: {fileID: 0}
+--- !u!114 &582889345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582889342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af5ec9fddfeb547d3a4c9f6516e3d6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
+  _renderers: []
+  _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
+  _minIntensity: 0.05
+  _maxIntensity: 0.4
+  _pulseSeconds: 1.6
+--- !u!114 &582889346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582889342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone
 --- !u!4 &589758533 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6066202889869450985, guid: e2111e7ae2c024e65a1b1b379a1a9e99, type: 3}
@@ -9615,6 +9654,10 @@ PrefabInstance:
     - target: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
       propertyPath: m_Name
       value: Syringe (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14679,6 +14722,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1852741051}
+    - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1852741054}
+    - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1852741053}
   m_SourcePrefab: {fileID: 100100000, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
 --- !u!4 &1852741049 stripped
 Transform:
@@ -14705,6 +14754,35 @@ MonoBehaviour:
   _accepts: {fileID: 11400000, guid: 868cc71d3fe444250a63133346e51f3d, type: 2}
   _placedVisual: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
   _placeSound: {fileID: 0}
+--- !u!114 &1852741053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852741050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af5ec9fddfeb547d3a4c9f6516e3d6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
+  _renderers: []
+  _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
+  _minIntensity: 0.05
+  _maxIntensity: 0.4
+  _pulseSeconds: 1.6
+--- !u!114 &1852741054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852741050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone
 --- !u!1 &1857487737 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604723073366204084, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -17227,6 +17305,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1993904315}
+    - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1993904318}
+    - targetCorrespondingSourceObject: {fileID: 7173299901212142039, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1993904317}
   m_SourcePrefab: {fileID: 100100000, guid: 83b0f7ea77fd847cd8967725fbf4ee43, type: 3}
 --- !u!4 &1993904313 stripped
 Transform:
@@ -17253,6 +17337,35 @@ MonoBehaviour:
   _accepts: {fileID: 11400000, guid: eca2491c5e07b47f88da1ef9a869ac9a, type: 2}
   _placedVisual: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
   _placeSound: {fileID: 0}
+--- !u!114 &1993904317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993904314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone
+--- !u!114 &1993904318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993904314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af5ec9fddfeb547d3a4c9f6516e3d6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
+  _renderers: []
+  _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
+  _minIntensity: 0.05
+  _maxIntensity: 0.4
+  _pulseSeconds: 1.6
 --- !u!1 &1998523490 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8605280438373493602, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -19150,6 +19263,10 @@ PrefabInstance:
     - target: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
       propertyPath: m_Name
       value: Syringe
+      objectReference: {fileID: 0}
+    - target: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: JeringaVerde
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.Items.KeyItem
   _displayName: Jeringa Verde
-  _icon: {fileID: 0}
-  _previewModel: {fileID: 8030974287238116772, guid: b44161f914b0b4623ba224a7cc3c03e4, type: 3}
+  _icon: {fileID: 21300000, guid: 9e936a54db3cf1d4183765a3470ed609, type: 3}
+  _previewModel: {fileID: 4025412072617430364, guid: 0aaede3669fc23a4dbea08aba1721181, type: 3}
   _stackable: 0
   _pickUpSound: {fileID: 0}
