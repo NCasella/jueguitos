@@ -1,0 +1,57 @@
+using System;
+using Audio;
+using Interaction;
+using Movement;
+using Puzzles;
+using UnityEngine;
+
+namespace Elevators
+{
+    [RequireComponent(typeof(InteractionZone))]
+    public class ElevatorButton : MonoBehaviour, IConditionalInteractable
+    {
+        [SerializeField] private GameObject _repair;
+        [SerializeField] private GameObject _rider;
+        [SerializeField] private Transform _destination;
+        [SerializeField] private SoundEvent _rideSound;
+
+        private IPuzzle _repairPuzzle;
+        private IWarpable _warpable;
+
+        public event Action OnAvailabilityChanged;
+
+        public bool IsAvailable => _repairPuzzle != null && _repairPuzzle.IsSolved;
+
+        private void Awake()
+        {
+            _repairPuzzle = _repair != null ? _repair.GetComponent<IPuzzle>() : null;
+            _warpable = _rider != null ? _rider.GetComponent<IWarpable>() : null;
+
+            if (_repairPuzzle == null || _warpable == null || _destination == null)
+            {
+                Debug.LogError($"{nameof(ElevatorButton)} on '{name}' needs an {nameof(IPuzzle)} on '{nameof(_repair)}', " +
+                               $"an {nameof(IWarpable)} on '{nameof(_rider)}' and a '{nameof(_destination)}'.", this);
+                _repairPuzzle = null;
+                enabled = false;
+                return;
+            }
+
+            _repairPuzzle.OnSolved += HandleRepaired;
+        }
+
+        private void OnDestroy()
+        {
+            if (_repairPuzzle != null) _repairPuzzle.OnSolved -= HandleRepaired;
+        }
+
+        public void Interact()
+        {
+            if (!IsAvailable) return;
+
+            _warpable.WarpTo(_destination.position, _destination.rotation);
+            AudioManager.instance.Play(_rideSound, _destination.position);
+        }
+
+        private void HandleRepaired() => OnAvailabilityChanged?.Invoke();
+    }
+}
