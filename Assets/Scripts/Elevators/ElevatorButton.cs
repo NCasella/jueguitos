@@ -2,7 +2,7 @@ using System;
 using Audio;
 using Interaction;
 using Movement;
-using Puzzles;
+using Objectives;
 using UnityEngine;
 
 namespace Elevators
@@ -15,33 +15,33 @@ namespace Elevators
         [SerializeField] private Transform _destination;
         [SerializeField] private SoundEvent _rideSound;
 
-        private IPuzzle _repairPuzzle;
+        private IObjective _repairPuzzle;
         private IWarpable _warpable;
 
         public event Action OnAvailabilityChanged;
 
-        public bool IsAvailable => _repairPuzzle != null && _repairPuzzle.IsSolved;
+        public bool IsAvailable => _repairPuzzle != null && _repairPuzzle.IsCompleted;
 
         private void Awake()
         {
-            _repairPuzzle = _repair != null ? _repair.GetComponent<IPuzzle>() : null;
+            _repairPuzzle = _repair != null ? _repair.GetComponent<IObjective>() : null;
             _warpable = _rider != null ? _rider.GetComponent<IWarpable>() : null;
 
             if (_repairPuzzle == null || _warpable == null || _destination == null)
             {
-                Debug.LogError($"{nameof(ElevatorButton)} on '{name}' needs an {nameof(IPuzzle)} on '{nameof(_repair)}', " +
+                Debug.LogError($"{nameof(ElevatorButton)} on '{name}' needs an {nameof(IObjective)} on '{nameof(_repair)}', " +
                                $"an {nameof(IWarpable)} on '{nameof(_rider)}' and a '{nameof(_destination)}'.", this);
                 _repairPuzzle = null;
                 enabled = false;
                 return;
             }
 
-            _repairPuzzle.OnSolved += HandleRepaired;
+            _repairPuzzle.OnCompleted += HandleRepaired;
         }
 
         private void OnDestroy()
         {
-            if (_repairPuzzle != null) _repairPuzzle.OnSolved -= HandleRepaired;
+            if (_repairPuzzle != null) _repairPuzzle.OnCompleted -= HandleRepaired;
         }
 
         public void Interact()
