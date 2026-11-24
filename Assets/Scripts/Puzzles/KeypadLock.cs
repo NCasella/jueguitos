@@ -2,28 +2,29 @@ using System;
 using Audio;
 using Core;
 using Interaction;
+using Objectives;
 using UnityEngine;
 
 namespace Puzzles
 {
-    public class KeypadLock : MonoBehaviour, IConditionalInteractable, ICodeLock, IPuzzle
+    public class KeypadLock : MonoBehaviour, IConditionalInteractable, ICodeLock, IObjective
     {
         [SerializeField] private string _code = "483172";
         [SerializeField] private SoundEvent _acceptedSound;
         [SerializeField] private SoundEvent _rejectedSound;
 
         public event Action OnAvailabilityChanged;
-        public event Action OnSolved;
+        public event Action OnCompleted;
 
-        public bool IsSolved { get; private set; }
-        public bool IsAvailable => !IsSolved;
+        public bool IsCompleted { get; private set; }
+        public bool IsAvailable => !IsCompleted;
         public int CodeLength => _code.Length;
 
         public void Interact() => ActionsManager.instance.ActionCodeEntryRequested(this);
 
         public bool TrySubmit(string attempt)
         {
-            if (IsSolved) return true;
+            if (IsCompleted) return true;
 
             if (attempt != _code)
             {
@@ -31,9 +32,9 @@ namespace Puzzles
                 return false;
             }
 
-            IsSolved = true;
+            IsCompleted = true;
             AudioManager.instance.Play(_acceptedSound, transform.position);
-            OnSolved?.Invoke();
+            OnCompleted?.Invoke();
             OnAvailabilityChanged?.Invoke();
             return true;
         }

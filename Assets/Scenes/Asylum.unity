@@ -3050,7 +3050,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e947b15f6fe5d458fa37737b1c652a38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.RevealWhenSolved
-  _puzzle: {fileID: 302747648}
+  _objective: {fileID: 302747648}
   _revealed:
   - {fileID: 147981484}
 --- !u!114 &302747651
@@ -3065,7 +3065,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a24b035351b2a41e4b042f039c12c1c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.PuzzleGroup
-  _puzzles:
+  _objectives:
   - {fileID: 1993904314}
   - {fileID: 1852741050}
   - {fileID: 582889342}
@@ -5479,8 +5479,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 652303870}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0033110483, y: -0.011996956, z: -0.000039635113, w: 0.9999226}
-  m_LocalPosition: {x: -14.790695, y: 4.6448345, z: -25.894545}
+  m_LocalRotation: {x: -0.004219464, y: 0.26383772, z: -0.0011536367, w: -0.9645572}
+  m_LocalPosition: {x: -11.053156, y: 5.002913, z: -26.907036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5510,7 +5510,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 40
+    FieldOfView: 60
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -8699,7 +8699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1310340bb9f484203a90bfbb801771ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.OpenWhenSolved
-  _puzzle: {fileID: 897178539}
+  _objective: {fileID: 897178539}
 --- !u!114 &1136039452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14391,7 +14391,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1310340bb9f484203a90bfbb801771ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.OpenWhenSolved
-  _puzzle: {fileID: 897178539}
+  _objective: {fileID: 897178539}
 --- !u!114 &1823272374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17991,7 +17991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcec4e596bb9a4d428f5133391d975ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.VictoryWhenSolved
-  _puzzles:
+  _objectives:
   - {fileID: 897178539}
   - {fileID: 1735346375}
 --- !u!1 &2046770000 stripped
@@ -18200,7 +18200,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2060263230}
   - component: {fileID: 2060263232}
-  - component: {fileID: 2060263231}
   m_Layer: 0
   m_Name: Shower Camera
   m_TagString: Untagged
@@ -18216,26 +18215,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2060263229}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.04614749, y: 0.8490908, z: -0.07523387, w: 0.5208216}
-  m_LocalPosition: {x: -19.131, y: 4.853, z: 7.858}
+  m_LocalRotation: {x: 0.041948613, y: 0.9215469, z: -0.103996314, w: 0.37172103}
+  m_LocalPosition: {x: -22.758083, y: 5.6880245, z: 9.6920395}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1877917563}
   m_LocalEulerAnglesHint: {x: 0, y: -36.546, z: 0}
---- !u!114 &2060263231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060263229}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
-  LookAtOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &2060263232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18260,7 +18246,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 40
+    FieldOfView: 50
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000

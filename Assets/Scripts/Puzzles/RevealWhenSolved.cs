@@ -1,23 +1,26 @@
 using System.Linq;
+using Objectives;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Puzzles
 {
     public class RevealWhenSolved : MonoBehaviour
     {
-        [SerializeField] private GameObject _puzzle;
+        [FormerlySerializedAs("_puzzle")]
+        [SerializeField] private GameObject _objective;
         [SerializeField] private GameObject[] _revealed;
 
-        private IPuzzle _source;
+        private IObjective _source;
 
         private void Awake()
         {
-            _source = _puzzle != null ? _puzzle.GetComponent<IPuzzle>() : null;
+            _source = _objective != null ? _objective.GetComponent<IObjective>() : null;
 
             if (_source == null || _revealed == null || _revealed.Length == 0 || _revealed.Any(target => target == null))
             {
-                Debug.LogError($"{nameof(RevealWhenSolved)} on '{name}' needs an {nameof(IPuzzle)} on " +
-                               $"'{nameof(_puzzle)}' and every entry of '{nameof(_revealed)}' assigned.", this);
+                Debug.LogError($"{nameof(RevealWhenSolved)} on '{name}' needs an {nameof(IObjective)} on " +
+                               $"'{nameof(_objective)}' and every entry of '{nameof(_revealed)}' assigned.", this);
                 enabled = false;
                 return;
             }
@@ -25,20 +28,20 @@ namespace Puzzles
             if (_revealed.Contains(gameObject))
             {
                 Debug.LogError($"{nameof(RevealWhenSolved)} on '{name}' cannot reveal its own GameObject: " +
-                               "it would be inactive and never hear the puzzle. Put it on another object.", this);
+                               "it would be inactive and never hear the objective. Put it on another object.", this);
                 enabled = false;
                 return;
             }
 
             foreach (var target in _revealed) target.SetActive(false);
 
-            _source.OnSolved += Reveal;
-            if (_source.IsSolved) Reveal();
+            _source.OnCompleted += Reveal;
+            if (_source.IsCompleted) Reveal();
         }
 
         private void OnDestroy()
         {
-            if (_source != null) _source.OnSolved -= Reveal;
+            if (_source != null) _source.OnCompleted -= Reveal;
         }
 
         private void Reveal()

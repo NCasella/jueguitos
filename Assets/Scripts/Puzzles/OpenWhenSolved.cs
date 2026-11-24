@@ -1,35 +1,38 @@
 using Doors;
+using Objectives;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Puzzles
 {
     public class OpenWhenSolved : MonoBehaviour
     {
-        [SerializeField] private GameObject _puzzle;
+        [FormerlySerializedAs("_puzzle")]
+        [SerializeField] private GameObject _objective;
 
-        private IPuzzle _source;
+        private IObjective _source;
         private IOpenable _openable;
 
         private void Awake()
         {
             _openable = GetComponent<IOpenable>();
-            _source = _puzzle != null ? _puzzle.GetComponent<IPuzzle>() : null;
+            _source = _objective != null ? _objective.GetComponent<IObjective>() : null;
 
             if (_openable == null || _source == null)
             {
                 Debug.LogError($"{nameof(OpenWhenSolved)} on '{name}' needs an {nameof(IOpenable)} on itself " +
-                               $"and an {nameof(IPuzzle)} on '{nameof(_puzzle)}'.", this);
+                               $"and an {nameof(IObjective)} on '{nameof(_objective)}'.", this);
                 enabled = false;
                 return;
             }
 
-            _source.OnSolved += _openable.Open;
-            if (_source.IsSolved) _openable.Open();
+            _source.OnCompleted += _openable.Open;
+            if (_source.IsCompleted) _openable.Open();
         }
 
         private void OnDestroy()
         {
-            if (_source != null && _openable != null) _source.OnSolved -= _openable.Open;
+            if (_source != null && _openable != null) _source.OnCompleted -= _openable.Open;
         }
     }
 }
