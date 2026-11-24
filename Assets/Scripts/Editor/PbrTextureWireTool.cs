@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Rendering.Universal.ShaderGUI;
 using UnityEngine;
@@ -54,6 +55,8 @@ namespace JueguitosEditor
         private const float CutoutThreshold = 0.5f;
         private const float TransparentSurface = 1f;
         private const float AlphaBlend = 0f;
+
+        private static readonly Regex UdimTileSuffix = new(@"\.1\d{3}$");
 
         private static readonly (string Token, TextureRole Role)[] RoleTokens =
         {
@@ -170,7 +173,7 @@ namespace JueguitosEditor
 
         private static TextureRole RoleOf(string fileName)
         {
-            var flat = fileName
+            var flat = UdimTileSuffix.Replace(fileName, string.Empty)
                 .Replace("_", string.Empty)
                 .Replace(" ", string.Empty)
                 .Replace("-", string.Empty)
