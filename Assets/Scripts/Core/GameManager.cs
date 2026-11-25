@@ -31,6 +31,12 @@ namespace Core
             Time.timeScale = paused ? 0f : 1f;
             ActionsManager.instance.ActionPauseChanged(paused);
         }
+
+        public void QuitToMenu()
+        {
+            SetPaused(false);
+            _scenes.LoadMenu();
+        }
         private void GameoverSubscribe() => ActionsManager.instance.OnGameOver += OnGameOver;
         private void GameoverUnsubscribe() => ActionsManager.instance.OnGameOver -= OnGameOver;
         private void ActorDiedSubscribe() => ActionsManager.instance.OnActorDied += OnActorDied;
