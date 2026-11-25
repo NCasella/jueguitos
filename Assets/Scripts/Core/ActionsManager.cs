@@ -43,5 +43,8 @@ namespace Core
 
         public event Action<string> OnMessageRequested;
         public void ActionMessageRequested(string message) => OnMessageRequested?.Invoke(message);
+
+        public event Action<string> OnNoteRequested;
+        public void ActionNoteRequested(string text) => OnNoteRequested?.Invoke(text);
     }
 }

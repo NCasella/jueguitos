@@ -17,4 +17,4 @@ MonoBehaviour:
   _previewModel: {fileID: 0}
   _stackable: 0
   _pickUpSound: {fileID: 11400000, guid: 3a131dd92fa3ab44e86a0d392c7b8799, type: 2}
-  _pickUpMessage: Una bolsa de sangre
+  _pickUpMessage: A bag of blood.

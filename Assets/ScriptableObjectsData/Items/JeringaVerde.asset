@@ -17,4 +17,4 @@ MonoBehaviour:
   _previewModel: {fileID: 4025412072617430364, guid: 0aaede3669fc23a4dbea08aba1721181, type: 3}
   _stackable: 0
   _pickUpSound: {fileID: 11400000, guid: 3a131dd92fa3ab44e86a0d392c7b8799, type: 2}
-  _pickUpMessage: Una jeringa con un liquido verde
+  _pickUpMessage: A syringe filled with a green liquid.
