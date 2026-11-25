@@ -27,12 +27,15 @@ namespace Gamemodes
             ActionsManager.instance.ActionModeChanged(CurrentMode);
         }
 
-        public void Toggle()
-        {
-            CurrentMode = CurrentMode == GameMode.THIRD_PERSON
-                ? GameMode.FIRST_PERSON
-                : GameMode.THIRD_PERSON;
+        public void Toggle() => SwitchTo(CurrentMode == GameMode.THIRD_PERSON
+            ? GameMode.FIRST_PERSON
+            : GameMode.THIRD_PERSON);
 
+        public void SwitchTo(GameMode mode)
+        {
+            if (CurrentMode == mode) return;
+
+            CurrentMode = mode;
             ActionsManager.instance.ActionModeChanged(CurrentMode);
         }
     }

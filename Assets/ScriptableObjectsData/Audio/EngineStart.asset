@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2d08e4cf7244844a9294acf508ac72, type: 3}
+  m_Name: EngineStart
+  m_EditorClassIdentifier: Assembly-CSharp::Audio.SoundEvent
+  _clips:
+  - {fileID: 8300000, guid: da1b69ca883f84b63a62174a37ea8c9a, type: 3}
+  volume: 0.801
+  pitchRange: {x: 1, y: 1}
+  spatialBlend: 0

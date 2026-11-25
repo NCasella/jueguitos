@@ -16,7 +16,7 @@ MonoBehaviour:
   _icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   _previewModel: {fileID: 0}
   _stackable: 1
-  _pickUpSound: {fileID: 0}
+  _pickUpSound: {fileID: 11400000, guid: 3a131dd92fa3ab44e86a0d392c7b8799, type: 2}
   _pickUpMessage: Una botella de vidrio
   _held: {fileID: 687161269610344767, guid: ce0c94f2cd1124e528e01d84482d9fde, type: 3}
   _supply: {fileID: 0}

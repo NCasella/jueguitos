@@ -1,5 +1,7 @@
 using System;
 using Audio;
+using Core;
+using Gamemodes;
 using Interaction;
 using Movement;
 using Objectives;
@@ -14,6 +16,7 @@ namespace Elevators
         [SerializeField] private GameObject _rider;
         [SerializeField] private Transform _destination;
         [SerializeField] private SoundEvent _rideSound;
+        [SerializeField] private GameMode _arrivalMode;
 
         private IObjective _repairPuzzle;
         private IWarpable _warpable;
@@ -50,6 +53,7 @@ namespace Elevators
 
             _warpable.WarpTo(_destination.position, _destination.rotation);
             AudioManager.instance.Play(_rideSound, _destination.position);
+            ModeManager.instance.SwitchTo(_arrivalMode);
         }
 
         private void HandleRepaired() => OnAvailabilityChanged?.Invoke();

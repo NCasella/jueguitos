@@ -16,5 +16,5 @@ MonoBehaviour:
   _icon: {fileID: 21300000, guid: e566795329ce2408fbb5b1864bac021a, type: 3}
   _previewModel: {fileID: 2117090115302720705, guid: 931a55e247c744caa88fd7803a6be62c, type: 3}
   _stackable: 0
-  _pickUpSound: {fileID: 0}
+  _pickUpSound: {fileID: 11400000, guid: 3a131dd92fa3ab44e86a0d392c7b8799, type: 2}
   _pickUpMessage: Una llave inglesa, la puedo usar para arreglar algo?

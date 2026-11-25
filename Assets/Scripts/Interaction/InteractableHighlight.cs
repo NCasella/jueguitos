@@ -12,23 +12,33 @@ namespace Interaction
 
         [Tooltip("Opcional: si queda vacio, brillan todos los renderers de este objeto y sus hijos.")]
         [SerializeField] private Renderer[] _renderers;
+        [Tooltip("Opcional: brilla mientras cualquiera de estos interactuables este disponible. Si queda vacio, sigue al de este objeto.")]
+        [SerializeField] private GameObject[] _sources;
         [SerializeField] private Color _tint = new(1f, 0.85f, 0.6f);
         [SerializeField, Min(0f)] private float _minIntensity = 0.05f;
         [SerializeField, Min(0f)] private float _maxIntensity = 0.4f;
         [SerializeField, Min(0.01f)] private float _pulseSeconds = 1.6f;
 
-        private IConditionalInteractable _conditional;
+        private IConditionalInteractable[] _conditionals;
+        private bool _hasUnconditionalSource;
         private Material[] _materials;
         private Color[] _originalColors;
         private Texture[] _originalMaps;
         private bool[] _originalKeywords;
         private bool _isGlowing;
 
-        private bool ShouldGlow => _conditional == null || _conditional.IsAvailable;
+        private bool ShouldGlow => _hasUnconditionalSource || _conditionals.Any(conditional => conditional.IsAvailable);
 
         private void Awake()
         {
-            _conditional = GetComponent<IConditionalInteractable>();
+            var sources = _sources != null && _sources.Length > 0
+                ? _sources.Where(source => source != null).ToArray()
+                : new[] { gameObject };
+
+            _conditionals = sources.Select(source => source.GetComponent<IConditionalInteractable>())
+                                   .Where(conditional => conditional != null)
+                                   .ToArray();
+            _hasUnconditionalSource = _conditionals.Length < sources.Length;
 
             var renderers = _renderers != null && _renderers.Length > 0
                 ? _renderers
@@ -45,13 +55,15 @@ namespace Interaction
 
         private void OnEnable()
         {
-            if (_conditional != null) _conditional.OnAvailabilityChanged += Refresh;
+            foreach (var conditional in _conditionals) conditional.OnAvailabilityChanged += Refresh;
             Refresh();
         }
 
+        private void Start() => Refresh();
+
         private void OnDisable()
         {
-            if (_conditional != null) _conditional.OnAvailabilityChanged -= Refresh;
+            foreach (var conditional in _conditionals) conditional.OnAvailabilityChanged -= Refresh;
             SetGlowing(false);
         }
 

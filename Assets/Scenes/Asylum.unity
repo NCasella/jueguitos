@@ -859,6 +859,8 @@ GameObject:
   - component: {fileID: 35872884}
   - component: {fileID: 35872883}
   - component: {fileID: 35872882}
+  - component: {fileID: 35872890}
+  - component: {fileID: 35872889}
   m_Layer: 0
   m_Name: Tank (1)
   m_TagString: Untagged
@@ -878,7 +880,8 @@ Transform:
   m_LocalPosition: {x: -15.774147, y: -7.6576586, z: 6.11018}
   m_LocalScale: {x: 0.9061639, y: 0.90616405, z: 0.90616405}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1398827517}
   m_Father: {fileID: 636076099}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &35872882
@@ -894,6 +897,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -945,7 +949,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.KeyItemReceptacle
   _accepts: {fileID: 11400000, guid: 10ac8d2f6361442b7b98b9cba5c9d4c9, type: 2}
   _placedVisual: {fileID: 0}
-  _placeSound: {fileID: 0}
+  _placeSound: {fileID: 11400000, guid: 9fbf21b2e149d40a8ae31bed0034a7e1, type: 2}
 --- !u!64 &35872886
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1025,6 +1029,72 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 35872880}
   m_Mesh: {fileID: 4300000, guid: 381dbfd31f4f27448a9d986738666068, type: 3}
+--- !u!114 &35872889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35872880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d12bf7eb08b694ca692c1218e26e74a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puzzles.ShakeWhenSolved
+  _objective: {fileID: 35872880}
+--- !u!114 &35872890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35872880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 4
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.6
+    ImpulseType: 0
+    DissipationRate: 0.25
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 100
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0, y: -0.2, z: 0}
 --- !u!1 &36452306 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604499195330757572, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -1844,7 +1914,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20722b7560a84f6197267237869db15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.Follower
-  _stats: {fileID: 11400000, guid: 5667db397111a49f89f6a57d272e689a, type: 2}
+  _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
   _prey: {fileID: 2069956404}
   _facingTolerance: 5
   _investigateRadius: 1.5
@@ -2107,6 +2177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -3082,6 +3153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -3611,7 +3683,8 @@ MonoBehaviour:
   _repair: {fileID: 35872880}
   _rider: {fileID: 2069956394}
   _destination: {fileID: 1994931031}
-  _rideSound: {fileID: 0}
+  _rideSound: {fileID: 11400000, guid: 1656e094c5f024edda0c320977d3218a, type: 2}
+  _arrivalMode: 1
 --- !u!114 &276937976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3643,7 +3716,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10, y: 10, z: 10}
+  m_Size: {x: 20, y: 20, z: 20}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &276937978
 MonoBehaviour:
@@ -3658,6 +3731,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -3758,6 +3832,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -4159,6 +4234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.6
@@ -4651,11 +4727,6 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
---- !u!224 &395346703 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-  m_PrefabInstance: {fileID: 1062438968}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &404440458 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604558559708139908, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -5145,6 +5216,59 @@ Transform:
   - {fileID: 822390681}
   m_Father: {fileID: 205303294}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &459207052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 459207053}
+  - component: {fileID: 459207055}
+  m_Layer: 0
+  m_Name: InvisibleWall
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &459207053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459207052}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.00000005960464, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.028, y: 1.114, z: -1.597}
+  m_LocalScale: {x: 0.20265083, y: 0.20265083, z: 0.20265083}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 841973998}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &459207055
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459207052}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12, y: 12, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &491012555
 GameObject:
   m_ObjectHideFlags: 0
@@ -5621,6 +5745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -6068,55 +6193,55 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.2
+      value: 1.3676401
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.2
+      value: 1.3676401
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.2
+      value: 1.3676401
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.91772
+      value: -10.4679
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.524333
+      value: 3.365
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.259306
+      value: 4.927
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.8050622
+      value: 0.9547959
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.15621889
+      value: -0.032980897
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.5227167
+      value: -0.09860357
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.23289019
+      value: -0.278486
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -29.67
+      value: -6.771
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -62.238
+      value: -9.853
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -14.099
+      value: -31.937
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d301f0685b12145dba12f89de2fb645a, type: 3}
       propertyPath: m_Name
@@ -6806,7 +6931,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 395346703}
   - {fileID: 822988009}
   m_Father: {fileID: 1379278045}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9302,109 +9426,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1001 &1062438968
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 707363608}
-    m_Modifications:
-    - target: {fileID: 4230247836078506166, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_Name
-      value: EquipButton
-      objectReference: {fileID: 0}
-    - target: {fileID: 5262654800973685258, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_text
-      value: 'Equip
-
-'
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 84.8669
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -104
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -237.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5812197145743594508, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 62dc2b9dbeeda804c8f48f751300b3e5, type: 3}
 --- !u!1 &1085218406 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604893265970443450, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -9484,9 +9505,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
-  _minIntensity: 0.5
-  _maxIntensity: 1
+  _minIntensity: 0.05
+  _maxIntensity: 0.4
   _pulseSeconds: 1.6
 --- !u!1 &1106606057
 GameObject:
@@ -10921,6 +10943,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -11152,6 +11175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.6
@@ -11585,6 +11609,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1351979408}
   m_CullTransparentMesh: 1
+--- !u!1 &1355042788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1355042789}
+  - component: {fileID: 1355042791}
+  m_Layer: 0
+  m_Name: InvisibleWall (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1355042789
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355042788}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.00000005960464, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.027999928, y: 1.16, z: -1.623}
+  m_LocalScale: {x: 0.20265083, y: 0.20265083, z: 0.20265083}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1540670939}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1355042791
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355042788}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12, y: 12, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1358482439
 GameObject:
   m_ObjectHideFlags: 0
@@ -12108,6 +12185,7 @@ GameObject:
   - component: {fileID: 1398350965}
   - component: {fileID: 1398350964}
   - component: {fileID: 1398350966}
+  - component: {fileID: 1398350967}
   m_Layer: 0
   m_Name: First Person Cam
   m_TagString: Untagged
@@ -12199,6 +12277,112 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotateWithFollowTarget
   Damping: 0
+--- !u!114 &1398350967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398350961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 1
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!1 &1398827516
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1398827517}
+  - component: {fileID: 1398827520}
+  - component: {fileID: 1398827519}
+  - component: {fileID: 1398827518}
+  m_Layer: 0
+  m_Name: Tank Remark
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1398827517
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398827516}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 35872881}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1398827518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398827516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ea0d3e2678594f4c928c1b90f1c353b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Narration.Remark
+  _message: "Esta v\xE1lvula est\xE1 trabada... necesito una herramienta para arreglarla."
+  _resolvedBy: {fileID: 35872880}
+  _yieldsTo: {fileID: 35872880}
+--- !u!114 &1398827519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398827516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone
+--- !u!65 &1398827520
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398827516}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7, y: 7, z: 7}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1405400734 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604588073701022798, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -13114,6 +13298,7 @@ Transform:
   m_Children:
   - {fileID: 1836400321}
   - {fileID: 1232416383}
+  - {fileID: 1355042789}
   m_Father: {fileID: 841973997}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1540670940
@@ -14578,6 +14763,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.OpenWhenSolved
   _objective: {fileID: 1735346375}
+--- !u!114 &1702446915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702446912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone
 --- !u!114 &1702446916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14924,6 +15121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.6
@@ -15332,8 +15530,8 @@ Transform:
   m_GameObject: {fileID: 1777317314}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.9999981, z: -0, w: -0.0019522789}
-  m_LocalPosition: {x: 29.61, y: 1.614, z: -0.76}
-  m_LocalScale: {x: 5.132357, y: 0.18932, z: 11.34049}
+  m_LocalPosition: {x: 28.4182, y: 1.614, z: -0.5513}
+  m_LocalScale: {x: 7.514284, y: 0.18932, z: 11.766893}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1743081529}
@@ -16227,6 +16425,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.6
@@ -16391,6 +16590,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -16661,7 +16861,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.KeyItemReceptacle
   _accepts: {fileID: 11400000, guid: 60b0199db0ebd4e95874f5d3e019570e, type: 2}
   _placedVisual: {fileID: 354800336}
-  _placeSound: {fileID: 0}
+  _placeSound: {fileID: 11400000, guid: 848cfbbfb417eb8428f20244fb4137d4, type: 2}
 --- !u!114 &1872015613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16675,6 +16875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.6
@@ -16856,7 +17057,7 @@ GameObject:
   - component: {fileID: 1907729159}
   - component: {fileID: 1907729160}
   - component: {fileID: 1907729161}
-  - component: {fileID: 1907729163}
+  - component: {fileID: 1907729162}
   m_Layer: 0
   m_Name: Vampire
   m_TagString: Untagged
@@ -17037,7 +17238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Actors.LocomotionAnimatorDriver
   _animator: {fileID: 853186025}
   _damping: 0.1
---- !u!114 &1907729163
+--- !u!114 &1907729162
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -17230,6 +17431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.6
@@ -17750,10 +17952,6 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8604725143090690082, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8604842251446419608, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
@@ -17876,6 +18074,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8602238545487618322, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: 0
       addedObject: {fileID: 351734098}
+    - targetCorrespondingSourceObject: {fileID: 8602238545487618322, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 459207053}
     - targetCorrespondingSourceObject: {fileID: 8602318167981392520, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 734060763}
@@ -18174,6 +18375,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8604700770285963400, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1702446916}
+    - targetCorrespondingSourceObject: {fileID: 8604700770285963400, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1702446915}
     - targetCorrespondingSourceObject: {fileID: 8604700770285963400, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1702446914}
@@ -19255,6 +19459,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -19430,7 +19635,8 @@ MonoBehaviour:
   _repair: {fileID: 35872880}
   _rider: {fileID: 2069956394}
   _destination: {fileID: 1517881692}
-  _rideSound: {fileID: 0}
+  _rideSound: {fileID: 11400000, guid: 1656e094c5f024edda0c320977d3218a, type: 2}
+  _arrivalMode: 0
 --- !u!114 &2014863383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19462,7 +19668,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10, y: 10, z: 10}
+  m_Size: {x: 20, y: 20, z: 20}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &2014863385
 MonoBehaviour:
@@ -19477,6 +19683,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources:
+  - {fileID: 2014863381}
+  - {fileID: 1888870845}
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
@@ -20943,8 +21152,8 @@ GameObject:
   - component: {fileID: 2106879129}
   - component: {fileID: 2106879128}
   - component: {fileID: 2106879127}
-  - component: {fileID: 2106879139}
   - component: {fileID: 2106879138}
+  - component: {fileID: 2106879137}
   m_Layer: 0
   m_Name: Vampire 2
   m_TagString: Untagged
@@ -21124,6 +21333,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Life.BasicLife
   _life: 100
+--- !u!114 &2106879137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106879125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a90ce8a11cece47ac36ce42ddd285b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.SightAwareness
+  _memory: 4
 --- !u!114 &2106879138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21143,19 +21365,6 @@ MonoBehaviour:
   _obstacles:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &2106879139
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2106879125}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9a90ce8a11cece47ac36ce42ddd285b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.SightAwareness
-  _memory: 4
 --- !u!1 &2112497040
 GameObject:
   m_ObjectHideFlags: 0
@@ -21185,8 +21394,8 @@ Transform:
   m_GameObject: {fileID: 2112497040}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.85, y: 2.00887, z: 9.68}
-  m_LocalScale: {x: 11.908399, y: 0.18932, z: 18.792002}
+  m_LocalPosition: {x: 13.1882, y: 2.00887, z: 9.6048}
+  m_LocalScale: {x: 22.58497, y: 0.18932, z: 18.942776}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1743081529}
@@ -21563,6 +21772,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractableHighlight
   _renderers: []
+  _sources: []
   _tint: {r: 1, g: 0.85, b: 0.6, a: 1}
   _minIntensity: 0.05
   _maxIntensity: 0.4
