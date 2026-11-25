@@ -9,15 +9,11 @@ namespace Actors.AI
     [RequireComponent(typeof(Walk))]
     [RequireComponent(typeof(Run))]
     [RequireComponent(typeof(Turn))]
-    [RequireComponent(typeof(ConeVision))]
     [RequireComponent(typeof(PatrolRoute))]
     public class Follower : Actor, IHunter, INoiseListener
     {
         [SerializeField] private Transform _prey;
         [SerializeField] private float _facingTolerance = 5f;
-
-        [Tooltip("Segundos que sigue persiguiendo despues de perder de vista al jugador.")]
-        [SerializeField] private float _memory = 4f;
 
         [Header("Investigar ruidos")]
         [SerializeField, Min(0.1f)] private float _investigateRadius = 1.5f;
@@ -27,24 +23,30 @@ namespace Actors.AI
         [SerializeField, Min(0.1f)] private float _investigateGiveUp = 12f;
 
         public Transform Prey => _prey;
-        public bool IsHunting => Time.time - _lastSighting <= _memory;
+        public bool IsHunting { get; private set; }
 
         private EnemyStats _enemyStats;
-        private IVision _vision;
+        private IAwareness _awareness;
         private Steering _steering;
         private IAIState _patrol;
         private IAIState _chase;
         private IAIState _attack;
         private InvestigateState _investigate;
-        private float _lastSighting = float.NegativeInfinity;
-        private bool _wasHunting;
 
         protected override void Awake()
         {
             base.Awake();
             _enemyStats = (EnemyStats)Stats;
 
-            _vision = GetComponent<ConeVision>();
+            _awareness = GetComponent<IAwareness>();
+            if (_awareness == null)
+            {
+                Debug.LogError($"{nameof(Follower)} on '{name}' needs an {nameof(IAwareness)} component " +
+                               $"(e.g. {nameof(SightAwareness)}).", this);
+                enabled = false;
+                return;
+            }
+
             _steering = new Steering(transform, GetComponent<Turn>(), _facingTolerance);
 
             var target = _prey != null ? _prey.GetComponent<IDamageable>() : null;
@@ -72,13 +74,13 @@ namespace Actors.AI
 
         private void Update()
         {
-            if (_vision.CanSee(_prey)) _lastSighting = Time.time;
+            var hunting = _awareness.Track(_prey);
 
-            if (IsHunting != _wasHunting)
+            if (hunting != IsHunting)
             {
-                _wasHunting = IsHunting;
-                if (_wasHunting) _investigate.Cancel();
-                ActionsManager.instance.ActionHuntingChanged(this, _wasHunting);
+                IsHunting = hunting;
+                if (IsHunting) _investigate.Cancel();
+                ActionsManager.instance.ActionHuntingChanged(this, IsHunting);
             }
 
             Current.Tick();
@@ -94,9 +96,9 @@ namespace Actors.AI
         private void OnDisable()
         {
             Noise.Unregister(this);
-            if (!_wasHunting) return;
+            if (!IsHunting) return;
 
-            _wasHunting = false;
+            IsHunting = false;
             if (ActionsManager.instance != null) ActionsManager.instance.ActionHuntingChanged(this, false);
         }
 

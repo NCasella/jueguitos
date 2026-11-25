@@ -1771,6 +1771,7 @@ GameObject:
   - component: {fileID: 147981487}
   - component: {fileID: 147981486}
   - component: {fileID: 147981485}
+  - component: {fileID: 147981496}
   m_Layer: 0
   m_Name: Final Boss
   m_TagString: Untagged
@@ -1843,10 +1844,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20722b7560a84f6197267237869db15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.Follower
-  _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
+  _stats: {fileID: 11400000, guid: 5667db397111a49f89f6a57d272e689a, type: 2}
   _prey: {fileID: 2069956404}
   _facingTolerance: 5
-  _memory: 4
   _investigateRadius: 1.5
   _investigateLinger: 4
   _investigateGiveUp: 12
@@ -1952,6 +1952,18 @@ Transform:
   - {fileID: 1009878664}
   m_Father: {fileID: 496194702}
   m_LocalEulerAnglesHint: {x: 0, y: 180.145, z: 0}
+--- !u!114 &147981496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 147981484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b94c1fea91b8474d851ac19a7b502f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.RelentlessAwareness
 --- !u!1001 &151806247
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3174,6 +3186,7 @@ GameObject:
   - component: {fileID: 273486476}
   - component: {fileID: 273486475}
   - component: {fileID: 273486474}
+  - component: {fileID: 273486484}
   m_Layer: 0
   m_Name: Vampire 3
   m_TagString: Untagged
@@ -3265,7 +3278,6 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
   _prey: {fileID: 2069956404}
   _facingTolerance: 5
-  _memory: 4
   _investigateRadius: 1.5
   _investigateLinger: 4
   _investigateGiveUp: 12
@@ -3353,6 +3365,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Life.BasicLife
   _life: 100
+--- !u!114 &273486484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273486472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a90ce8a11cece47ac36ce42ddd285b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.SightAwareness
+  _memory: 4
 --- !u!1 &276836521
 GameObject:
   m_ObjectHideFlags: 0
@@ -14154,6 +14179,7 @@ GameObject:
   - component: {fileID: 1681587654}
   - component: {fileID: 1681587653}
   - component: {fileID: 1681587652}
+  - component: {fileID: 1681587655}
   m_Layer: 0
   m_Name: Follower
   m_TagString: Untagged
@@ -14193,7 +14219,6 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: d54f725666e72e3439546b7a84920779, type: 2}
   _prey: {fileID: 2069956404}
   _facingTolerance: 5
-  _memory: 4
   _investigateRadius: 1.5
   _investigateLinger: 4
   _investigateGiveUp: 12
@@ -14326,6 +14351,19 @@ MonoBehaviour:
   _obstacles:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &1681587655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681587644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a90ce8a11cece47ac36ce42ddd285b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.SightAwareness
+  _memory: 4
 --- !u!1 &1688036231 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604787153274538242, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -14540,18 +14578,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzles.OpenWhenSolved
   _objective: {fileID: 1735346375}
---- !u!114 &1702446915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1702446912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone
 --- !u!114 &1702446916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16830,6 +16856,7 @@ GameObject:
   - component: {fileID: 1907729159}
   - component: {fileID: 1907729160}
   - component: {fileID: 1907729161}
+  - component: {fileID: 1907729163}
   m_Layer: 0
   m_Name: Vampire
   m_TagString: Untagged
@@ -16868,7 +16895,6 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
   _prey: {fileID: 2069956404}
   _facingTolerance: 5
-  _memory: 4
   _investigateRadius: 1.5
   _investigateLinger: 4
   _investigateGiveUp: 12
@@ -17011,6 +17037,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Actors.LocomotionAnimatorDriver
   _animator: {fileID: 853186025}
   _damping: 0.1
+--- !u!114 &1907729163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907729147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a90ce8a11cece47ac36ce42ddd285b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.SightAwareness
+  _memory: 4
 --- !u!1 &1908463014
 GameObject:
   m_ObjectHideFlags: 0
@@ -17711,6 +17750,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8604725143090690082, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8604842251446419608, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
@@ -18131,9 +18174,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8604700770285963400, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1702446916}
-    - targetCorrespondingSourceObject: {fileID: 8604700770285963400, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1702446915}
     - targetCorrespondingSourceObject: {fileID: 8604700770285963400, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1702446914}
@@ -20903,6 +20943,8 @@ GameObject:
   - component: {fileID: 2106879129}
   - component: {fileID: 2106879128}
   - component: {fileID: 2106879127}
+  - component: {fileID: 2106879139}
+  - component: {fileID: 2106879138}
   m_Layer: 0
   m_Name: Vampire 2
   m_TagString: Untagged
@@ -20994,7 +21036,6 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: 533b5db9451475743af16c95a6c3190c, type: 2}
   _prey: {fileID: 2069956404}
   _facingTolerance: 5
-  _memory: 4
   _investigateRadius: 1.5
   _investigateLinger: 4
   _investigateGiveUp: 12
@@ -21083,6 +21124,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Life.BasicLife
   _life: 100
+--- !u!114 &2106879138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106879125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51339c8ab1f684c918e9f3a8e9ea00bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.ConeVision
+  _range: 14
+  _fieldOfView: 80
+  _eyeHeight: 1.6
+  _targetHeight: 1.2
+  _obstacles:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &2106879139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106879125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a90ce8a11cece47ac36ce42ddd285b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Actors.AI.SightAwareness
+  _memory: 4
 --- !u!1 &2112497040
 GameObject:
   m_ObjectHideFlags: 0

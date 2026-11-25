@@ -75,6 +75,7 @@ namespace JueguitosEditor
             SceneEdit.GetOrAdd<Turn>(follower);
 
             SetupVision(SceneEdit.GetOrAdd<ConeVision>(follower));
+            SceneEdit.GetOrAdd<SightAwareness>(follower);
             AssignWaypoints(SceneEdit.GetOrAdd<PatrolRoute>(follower), route);
 
             var followerComponent = SceneEdit.GetOrAdd<Follower>(follower);
