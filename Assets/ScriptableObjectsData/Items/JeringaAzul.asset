@@ -17,3 +17,4 @@ MonoBehaviour:
   _previewModel: {fileID: 2863639191003523123, guid: b17a45f9d55bed34bbc858708240c764, type: 3}
   _stackable: 0
   _pickUpSound: {fileID: 0}
+  _pickUpMessage: Una jeringa con un liquido azul

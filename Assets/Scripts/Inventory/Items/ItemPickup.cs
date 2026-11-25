@@ -1,4 +1,5 @@
 using Audio;
+using Core;
 using Interaction;
 using UnityEngine;
 
@@ -16,6 +17,7 @@ namespace Inventory.Items
             if (provider?.Inventory == null || !provider.Inventory.TryAdd(_definition, _amount)) return;
 
             AudioManager.instance.Play(_definition.PickUpSound, transform.position);
+            ActionsManager.instance.ActionMessageRequested(_definition.PickUpMessage);
             Destroy(gameObject);
         }
     }

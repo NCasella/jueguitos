@@ -17,3 +17,4 @@ MonoBehaviour:
   _previewModel: {fileID: 4025412072617430364, guid: 0aaede3669fc23a4dbea08aba1721181, type: 3}
   _stackable: 0
   _pickUpSound: {fileID: 0}
+  _pickUpMessage: Una jeringa con un liquido verde

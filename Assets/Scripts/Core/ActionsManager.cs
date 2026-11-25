@@ -40,5 +40,8 @@ namespace Core
 
         public event Action<bool> OnPlayerControlSuspended;
         public void ActionPlayerControlSuspended(bool isSuspended) => OnPlayerControlSuspended?.Invoke(isSuspended);
+
+        public event Action<string> OnMessageRequested;
+        public void ActionMessageRequested(string message) => OnMessageRequested?.Invoke(message);
     }
 }
