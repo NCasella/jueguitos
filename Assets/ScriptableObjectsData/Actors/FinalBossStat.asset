@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FinalBossStat
   m_EditorClassIdentifier: Assembly-CSharp::Flyweight.EnemyStats
   _actorStruct:
-    MaxLife: 200
+    MaxLife: 500
     WalkSpeed: 0.5
     RunSpeed: 1
     TurnSpeed: 220
