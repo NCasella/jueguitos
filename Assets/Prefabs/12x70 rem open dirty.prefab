@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 6481712102582639842}
   - component: {fileID: 6481712102586031298}
   - component: {fileID: 6481712102584933890}
-  - component: {fileID: 7761818455463028077}
   - component: {fileID: 36957626069202233}
   - component: {fileID: 1851908338105047015}
+  - component: {fileID: 993634901957546818}
   m_Layer: 0
   m_Name: 12x70 rem open dirty
   m_TagString: Untagged
@@ -103,28 +103,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7761818455463028077
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6481712102582927554}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 8c6f1711cf49f654cb671321e418b824, type: 3}
 --- !u!114 &36957626069202233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151,6 +129,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c13da4e69819044e88f1b95001e03a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.InteractionZone
+--- !u!65 &993634901957546818
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481712102582927554}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.16183099, y: 0.15458994, z: 0.19411427}
+  m_Center: {x: 0.00015707151, y: 0.07729497, z: -0.01910963}
 --- !u!1001 &244165898379919934
 PrefabInstance:
   m_ObjectHideFlags: 0
