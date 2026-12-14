@@ -8,6 +8,9 @@ namespace Gamemodes
         [SerializeField] private GameObject _thirdPersonWorld;
         [SerializeField] private GameObject _firstPersonWorld;
 
+        public GameObject ThirdPersonWorld => _thirdPersonWorld;
+        public GameObject FirstPersonWorld => _firstPersonWorld;
+
         private void Start()
         {
             ActionsManager.instance.OnModeChanged += Apply;
