@@ -437,7 +437,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You have escaped, for now...
+  m_text: The past cannot be changed...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
   m_sharedMaterial: {fileID: 3919441240337005588, guid: 726fb1e8b9725c64ba721f399f820960, type: 2}
